@@ -46,6 +46,8 @@ let deferredInstallPrompt=null;
 const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
+// Bump this value whenever artwork files are replaced in the Vercel project.
+const ARTWORK_CACHE_VERSION="20261130-1558";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -110,14 +112,14 @@ function showPage(nextPage){
  musicToggle.hidden=isCover;
  $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork;$("monthPage").hidden=!isMonth;
  if(month){
-  $("monthPage").style.setProperty("--month-artwork", `url("assets/artworks/${month.file}")`);
+  $("monthPage").style.setProperty("--month-artwork", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
   const title=`${month.name} <small>2027</small>`;
   $("artPageMonth").innerHTML=title;$("monthTitle").innerHTML=title;
   $("artworkTitle").textContent=month.title;$("artistCredit").textContent=month.artist;
   $("ageCategory").textContent=month.age;$("quoteText").textContent=month.quote;
   const frame=$("artworkFrame"),image=$("artworkImage");
   const placeholder=$("artworkPlaceholder");
-  frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}")`);
+  frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
   // Apply the gentle motion assigned to each month in MONTHS.
   // The image itself remains uncropped and keeps its original aspect ratio.
@@ -140,9 +142,9 @@ function showPage(nextPage){
    image.style.display="none";
   };
   image.alt=`${month.name} 2027 featured artwork from Vidul Art Competition 2026`;
-  // Use an absolute same-origin URL and a version query to bypass stale
-  // relative-path/service-worker image entries from earlier deployments.
-  image.src=`/assets/artworks/${encodeURIComponent(month.file)}?v=20271130`;
+  // Use an absolute same-origin URL and a new version token to bypass stale
+  // browser/CDN image entries after replacing artwork in the deployed project.
+  image.src=`/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}`;
   if(image.complete && image.naturalWidth>0) image.onload();
   $("pageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("monthPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
@@ -226,6 +228,6 @@ $("calendarCard").addEventListener("touchend",event=>{
  const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>65)showPage(pageIndex+(delta<0?1:-1));
 },{passive:true});
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Service worker registration failed",error)));
+ window.addEventListener("load",()=>navigator.serviceWorker.register(`./sw.js?v=${ARTWORK_CACHE_VERSION}`,{updateViaCache:"none"}).then(registration=>registration.update()).catch(error=>console.warn("Service worker registration failed",error)));
 }
 showPage(0);
