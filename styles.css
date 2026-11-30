@@ -3,7 +3,7 @@
   --ink:#183f35;--muted:#78958a;--gold:#efa14a;--paper:#fffefa;--line:#dcebe2;
   font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f8f5
 }
-*{box-sizing:border-box} 
+*{box-sizing:border-box}
 html,body{margin:0;min-height:100%;}
 body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 4% 12%,#d9f1df 0,transparent 26%),radial-gradient(ellipse at 96% 80%,#d9eff8 0,transparent 28%),linear-gradient(135deg,#f8fbf8,#edf7f4)}
 button{font:inherit;cursor:pointer}
@@ -524,3 +524,94 @@ button{font:inherit;cursor:pointer}
   border-color: #07804c !important;
   color: #ffffff !important;
 }
+
+/* =========================================================
+   FINAL ORIGINAL-SIZE ARTWORK DISPLAY
+   Preserve each artwork's natural aspect ratio. The image
+   scales down only when needed to fit the available area;
+   it is never stretched, cropped, or enlarged beyond its
+   source dimensions. Existing background and calendar UI
+   remain unchanged.
+   ========================================================= */
+
+.artwork-page {
+  gap: 8px;
+}
+
+.artwork-page .artwork-stage,
+#artworkFrame.artwork-stage {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* Natural image dimensions/aspect ratio; no forced 100% width+height. */
+#artworkFrame #artworkImage,
+#artworkFrame.artwork-stage.has-image #artworkImage {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  image-rendering: auto !important;
+}
+
+/* Placeholder remains visible only while the image is loading or unavailable. */
+#artworkFrame #artworkPlaceholder {
+  z-index: 2 !important;
+}
+
+#artworkFrame.has-image #artworkPlaceholder {
+  display: none !important;
+}
+
+/* Keep the original pale floral background and the existing caption design. */
+.artwork-page::before {
+  background-image: url("./vidullanka-floral-background-light.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 700px) {
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    flex: 1 1 auto !important;
+    min-height: 48vh !important;
+  }
+
+  #artworkFrame #artworkImage,
+  #artworkFrame.artwork-stage.has-image #artworkImage {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artworkFrame #artworkImage {
+    animation: none !important;
+  }
+}
+
