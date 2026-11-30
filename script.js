@@ -12,7 +12,7 @@ const MONTHS = [
  {name:"November",file:"november.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",music:"november.wav",quote:"The earth is our shared home; let every choice show that we care."},
  {name:"December",file:"december.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"december.wav",quote:"Carry the beauty of nature into every new beginning."}
 ];
- 
+
 const HOLIDAYS = {
  "2027-01-15":{name:"Tamil Thai Pongal Day",public:true,bank:true,mercantile:true},
  "2027-01-22":{name:"Duruthu Full Moon Poya Day",public:true,bank:true,poya:true},
@@ -121,7 +121,7 @@ function showPage(nextPage){
 
   // Apply the gentle motion assigned to each month in MONTHS.
   // The image itself remains uncropped and keeps its original aspect ratio.
-  image.className = `artwork-image ${month.motion || "motion-drift"}`;
+  image.className = "artwork-image";
   image.decoding = "async";
   image.loading = "eager";
   if ("fetchPriority" in image) image.fetchPriority = "high";
@@ -142,7 +142,7 @@ function showPage(nextPage){
   image.alt=`${month.name} 2027 featured artwork from Vidul Art Competition 2026`;
   // Use an absolute same-origin URL and a version query to bypass stale
   // relative-path/service-worker image entries from earlier deployments.
-  image.src=`/assets/artworks/${encodeURIComponent(month.file)}?v=20271126`;
+  image.src=`/assets/artworks/${encodeURIComponent(month.file)}?v=20271130`;
   if(image.complete && image.naturalWidth>0) image.onload();
   $("pageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("monthPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
