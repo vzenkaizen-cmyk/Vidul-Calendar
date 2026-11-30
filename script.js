@@ -227,7 +227,52 @@ $("calendarCard").addEventListener("touchstart",event=>{touchStartX=event.change
 $("calendarCard").addEventListener("touchend",event=>{
  const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>65)showPage(pageIndex+(delta<0?1:-1));
 },{passive:true});
-if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
- window.addEventListener("load",()=>navigator.serviceWorker.register(`./sw.js?v=${ARTWORK_CACHE_VERSION}`,{updateViaCache:"none"}).then(registration=>registration.update()).catch(error=>console.warn("Service worker registration failed",error)));
+// Register the Service Worker and actively check for updates on iOS and Android.
+if (
+  "serviceWorker" in navigator &&
+  (location.protocol === "https:" ||
+    location.hostname === "localhost" ||
+    location.hostname === "127.0.0.1")
+) {
+  let refreshingAfterServiceWorkerUpdate = false;
+
+  // Reload once when a newly activated Service Worker takes control.
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (refreshingAfterServiceWorkerUpdate) return;
+    refreshingAfterServiceWorkerUpdate = true;
+    window.location.reload();
+  });
+
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        `./sw.js?v=${ARTWORK_CACHE_VERSION}`,
+        { updateViaCache: "none" }
+      );
+
+      // Check the deployed version whenever the installed app is opened.
+      await registration.update();
+
+      // Check again when connectivity returns.
+      window.addEventListener("online", () => {
+        registration.update().catch(error =>
+          console.warn("Service Worker online update check failed.", error)
+        );
+      });
+
+      // Check when the user returns to the app.
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          registration.update().catch(error =>
+            console.warn("Service Worker foreground update check failed.", error)
+          );
+        }
+      });
+
+      console.log("Vidullanka Calendar Service Worker is registered.");
+    } catch (error) {
+      console.warn("Service Worker registration failed.", error);
+    }
+  });
 }
 showPage(0);
