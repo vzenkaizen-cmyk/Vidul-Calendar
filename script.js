@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261201-boc-pageflip-v2";
+const ARTWORK_CACHE_VERSION="20261201-artwork-visible-v3";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -128,13 +128,13 @@ function animateQuote(text){
 function animatePageTurn(forward){
  const card=$("calendarCard");
  // Remove an interrupted flip before capturing the page currently underneath.
- card.querySelectorAll(".page-turn-overlay").forEach(node=>node.remove());
+ card.querySelectorAll(".page-flip-overlay").forEach(node=>node.remove());
  const activePage=Array.from(card.children).find(node=>
   ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
  );
  if(!activePage)return;
  const overlay=document.createElement("div");
- overlay.className=`page-turn-overlay ${forward?"turn-forward":"turn-backward"}`;
+ overlay.className=`page-flip-overlay ${forward?"turn-forward":"turn-backward"}`;
  const snapshot=activePage.cloneNode(true);
  snapshot.removeAttribute("hidden");
  snapshot.setAttribute("aria-hidden","true");
@@ -179,40 +179,59 @@ function showPage(nextPage){
   const placeholder=$("artworkPlaceholder");
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
-  // Apply the configured gentle motion to the portrait artwork.
-  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan");
+  // Apply the monthly motion class to the full-size artwork stage.
+  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
   frame.classList.add(month.motion || "motion-drift");
 
-  // Reveal the quote word by word when the monthly artwork is opened.
+  // Animate the quote whenever the monthly artwork page opens.
   animateQuote(month.quote);
 
-  // Apply the gentle motion assigned to each month in MONTHS.
-  // The image itself remains uncropped and keeps its original aspect ratio.
+  // Reset the image state before loading the selected month's artwork.
   image.className = "artwork-image";
+  image.alt = `${month.name} 2027 featured artwork from Vidul Art Competition 2026`;
   image.decoding = "async";
   image.loading = "eager";
+  image.style.display = "block";
+  image.style.visibility = "visible";
+  image.style.opacity = "1";
   if ("fetchPriority" in image) image.fetchPriority = "high";
 
-  placeholder.hidden=false;
-  image.onload=()=>{
-   placeholder.hidden=true;
-   frame.classList.add("has-image");
-   image.style.display="block";
-   image.classList.remove("artwork-motion-active");
-   void image.offsetWidth;
-   image.classList.add("artwork-motion-active");
+  placeholder.hidden = false;
+  placeholder.style.display = "flex";
+
+  const artworkUrl = `/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}`;
+
+  const revealArtwork = () => {
+    if (!image.naturalWidth) return;
+    placeholder.hidden = true;
+    placeholder.style.display = "none";
+    frame.classList.add("has-image");
+    image.style.display = "block";
+    image.style.visibility = "visible";
+    image.style.opacity = "1";
+    image.classList.remove("artwork-motion-active");
+    void image.offsetWidth;
+    image.classList.add("artwork-motion-active");
   };
-  image.onerror=()=>{
-   placeholder.hidden=false;
-   frame.classList.remove("has-image");
-   image.classList.remove("artwork-motion-active");
-   image.style.display="none";
+
+  image.onload = revealArtwork;
+  image.onerror = () => {
+    frame.classList.remove("has-image");
+    image.classList.remove("artwork-motion-active");
+    image.style.display = "none";
+    placeholder.hidden = false;
+    placeholder.style.display = "flex";
+    console.error(`Could not load artwork: ${artworkUrl}`);
   };
-  image.alt=`${month.name} 2027 featured artwork from Vidul Art Competition 2026`;
-  // Use an absolute same-origin URL and a new version token to bypass stale
-  // browser/CDN image entries after replacing artwork in the deployed project.
-  image.src=`/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}`;
-  if(image.complete && image.naturalWidth>0) image.onload();
+
+  // Set the source only after handlers and visibility styles are ready.
+  image.src = artworkUrl;
+
+  // Handle images already available from the browser cache.
+  if (image.complete && image.naturalWidth > 0) {
+    revealArtwork();
+  }
+
   $("pageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("monthPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("nextBtn").textContent=`View ${month.name} Calendar ›`;
