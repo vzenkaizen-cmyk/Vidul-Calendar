@@ -1,4 +1,4 @@
-const MONTHS = [  
+const MONTHS = [ 
  {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
  {name:"February",file:"february.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"february.wav",quote:"Like raindrops, little acts of kindness help our world grow."},
  {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"march.wav",quote:"Let the wind remind us that change can bring new life."},
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261201-portrait-motion";
+const ARTWORK_CACHE_VERSION="20261201-boc-pageflip-v2";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -98,7 +98,65 @@ function buildCalendar(monthIndex){
    const name=document.createElement("span");name.textContent=item.name;card.append(day,name);list.appendChild(card);});
  }else{const empty=document.createElement("div");empty.className="holiday-item no-holiday";empty.textContent="No additional public or Poya holidays listed for this month.";list.appendChild(empty);}
 }
+
+function animateQuote(text){
+ const quote=$("artworkPage").querySelector(".artwork-meta blockquote");
+ const quoteText=$("quoteText");
+ if(!quote || !quoteText)return;
+ quote.classList.remove("quote-reveal");
+ quoteText.replaceChildren();
+ quoteText.setAttribute("aria-label",text);
+ quoteText.setAttribute("aria-live","polite");
+ const words=text.split(/(\s+)/);
+ let wordIndex=0;
+ words.forEach(part=>{
+  if(!part)return;
+  if(/^\s+$/.test(part)){
+   quoteText.appendChild(document.createTextNode(part));
+   return;
+  }
+  const word=document.createElement("span");
+  word.className="quote-word";
+  word.textContent=part;
+  word.style.setProperty("--word-index",String(wordIndex++));
+  quoteText.appendChild(word);
+ });
+ void quote.offsetWidth;
+ quote.classList.add("quote-reveal");
+}
+
+function animatePageTurn(forward){
+ const card=$("calendarCard");
+ // Remove an interrupted flip before capturing the page currently underneath.
+ card.querySelectorAll(".page-turn-overlay").forEach(node=>node.remove());
+ const activePage=Array.from(card.children).find(node=>
+  ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
+ );
+ if(!activePage)return;
+ const overlay=document.createElement("div");
+ overlay.className=`page-turn-overlay ${forward?"turn-forward":"turn-backward"}`;
+ const snapshot=activePage.cloneNode(true);
+ snapshot.removeAttribute("hidden");
+ snapshot.setAttribute("aria-hidden","true");
+ snapshot.querySelectorAll("button,a,input,select,textarea").forEach(control=>{
+  control.setAttribute("tabindex","-1");
+ });
+ overlay.appendChild(snapshot);
+ card.appendChild(overlay);
+ overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
+}
+
 function showPage(nextPage){
+ const previousPageIndex=pageIndex;
+ const hasVisiblePage=Array.from($("calendarCard").children).some(node=>
+  ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
+ );
+ if(nextPage!==previousPageIndex && hasVisiblePage &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const movingForward = nextPage>previousPageIndex ||
+   (previousPageIndex===TOTAL_PAGES-1 && nextPage===0);
+  animatePageTurn(movingForward);
+ }
  pageIndex=((nextPage%TOTAL_PAGES)+TOTAL_PAGES)%TOTAL_PAGES;
  const isCover=pageIndex===0,isArtwork=!isCover&&pageIndex%2===1,isMonth=!isCover&&!isArtwork;
  const monthIndex=isCover?-1:Math.floor((pageIndex-1)/2),month=monthIndex>=0?MONTHS[monthIndex]:null;
@@ -125,13 +183,8 @@ function showPage(nextPage){
   frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan");
   frame.classList.add(month.motion || "motion-drift");
 
-  // Replay the quote entrance animation whenever a new artwork page is opened.
-  const quote = $("artworkPage").querySelector(".artwork-meta blockquote");
-  if (quote) {
-   quote.classList.remove("quote-arrive");
-   void quote.offsetWidth;
-   quote.classList.add("quote-arrive");
-  }
+  // Reveal the quote word by word when the monthly artwork is opened.
+  animateQuote(month.quote);
 
   // Apply the gentle motion assigned to each month in MONTHS.
   // The image itself remains uncropped and keeps its original aspect ratio.
@@ -145,6 +198,8 @@ function showPage(nextPage){
    placeholder.hidden=true;
    frame.classList.add("has-image");
    image.style.display="block";
+   image.classList.remove("artwork-motion-active");
+   void image.offsetWidth;
    image.classList.add("artwork-motion-active");
   };
   image.onerror=()=>{
