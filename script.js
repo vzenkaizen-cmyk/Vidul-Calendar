@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261201-artwork-visible-v3";
+const ARTWORK_CACHE_VERSION="20261201-portrait-motion-layers-v4";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -125,6 +125,42 @@ function animateQuote(text){
  quote.classList.add("quote-reveal");
 }
 
+
+function animateArtworkDetails(){
+ const meta=$("artworkPage").querySelector(".artwork-meta");
+ if(!meta)return;
+ meta.classList.remove("details-reveal");
+ void meta.offsetWidth;
+ meta.classList.add("details-reveal");
+}
+
+function ensureArtworkAtmosphere(frame){
+ if(frame.querySelector(".artwork-atmosphere"))return;
+ const atmosphere=document.createElement("div");
+ atmosphere.className="artwork-atmosphere";
+ atmosphere.setAttribute("aria-hidden","true");
+ const particles=[
+  ["❧","12%","78%","0s","11s"],
+  ["✦","82%","20%","1.4s","8s"],
+  ["❧","88%","68%","2.2s","12s"],
+  ["✧","22%","18%","3s","9s"],
+  ["·","65%","84%","1s","7s"],
+  ["❧","43%","10%","4s","13s"],
+  ["✦","8%","45%","2.8s","10s"]
+ ];
+ particles.forEach(([symbol,left,top,delay,duration],index)=>{
+  const particle=document.createElement("span");
+  particle.className=`artwork-particle particle-${index+1}`;
+  particle.textContent=symbol;
+  particle.style.left=left;
+  particle.style.top=top;
+  particle.style.animationDelay=delay;
+  particle.style.animationDuration=duration;
+  atmosphere.appendChild(particle);
+ });
+ frame.appendChild(atmosphere);
+}
+
 function animatePageTurn(forward){
  const card=$("calendarCard");
  // Remove an interrupted flip before capturing the page currently underneath.
@@ -179,16 +215,18 @@ function showPage(nextPage){
   const placeholder=$("artworkPlaceholder");
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
-  // Apply the monthly motion class to the full-size artwork stage.
+  // Apply the selected month's motion style to the portrait artwork stage.
   frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
   frame.classList.add(month.motion || "motion-drift");
+  ensureArtworkAtmosphere(frame);
 
-  // Animate the quote whenever the monthly artwork page opens.
+  // Animate the quote, artist name and age category on every artwork visit.
   animateQuote(month.quote);
+  animateArtworkDetails();
 
-  // Reset the image state before loading the selected month's artwork.
+  // Reset the image before loading the selected month.
   image.className = "artwork-image";
-  image.alt = `${month.name} 2027 featured artwork from Vidul Art Competition 2026`;
+  image.alt = `${month.name} 2027 featured artwork by ${month.artist}`;
   image.decoding = "async";
   image.loading = "eager";
   image.style.display = "block";
@@ -199,7 +237,12 @@ function showPage(nextPage){
   placeholder.hidden = false;
   placeholder.style.display = "flex";
 
-  const artworkUrl = `/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}`;
+  const encodedFile = encodeURIComponent(month.file);
+  const artworkSources = [
+    `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
+    `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
+  ];
+  let artworkSourceIndex = 0;
 
   const revealArtwork = () => {
     if (!image.naturalWidth) return;
@@ -216,21 +259,24 @@ function showPage(nextPage){
 
   image.onload = revealArtwork;
   image.onerror = () => {
+    artworkSourceIndex += 1;
+    if (artworkSourceIndex < artworkSources.length) {
+      image.src = artworkSources[artworkSourceIndex];
+      return;
+    }
     frame.classList.remove("has-image");
     image.classList.remove("artwork-motion-active");
     image.style.display = "none";
     placeholder.hidden = false;
     placeholder.style.display = "flex";
-    console.error(`Could not load artwork: ${artworkUrl}`);
+    const placeholderText = placeholder.querySelector("span:not(.placeholder-leaf)");
+    if (placeholderText) placeholderText.textContent = `Artwork could not be loaded: ${month.file}`;
+    console.error(`Could not load artwork from: ${artworkSources.join(" or ")}`);
   };
 
-  // Set the source only after handlers and visibility styles are ready.
-  image.src = artworkUrl;
-
-  // Handle images already available from the browser cache.
-  if (image.complete && image.naturalWidth > 0) {
-    revealArtwork();
-  }
+  // Relative path first supports deployments hosted below a domain root.
+  image.src = artworkSources[0];
+  if (image.complete && image.naturalWidth > 0) revealArtwork();
 
   $("pageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("monthPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
