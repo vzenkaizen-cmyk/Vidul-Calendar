@@ -1,4 +1,4 @@
-const MONTHS = [  
+const MONTHS = [ 
  {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
  {name:"February",file:"february.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"february.wav",quote:"Like raindrops, little acts of kindness help our world grow."},
  {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"march.wav",quote:"Let the wind remind us that change can bring new life."},
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261130-1558";
+const ARTWORK_CACHE_VERSION="20261201-portrait-motion";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -120,6 +120,18 @@ function showPage(nextPage){
   const frame=$("artworkFrame"),image=$("artworkImage");
   const placeholder=$("artworkPlaceholder");
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
+
+  // Apply the configured gentle motion to the portrait artwork.
+  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan");
+  frame.classList.add(month.motion || "motion-drift");
+
+  // Replay the quote entrance animation whenever a new artwork page is opened.
+  const quote = $("artworkPage").querySelector(".artwork-meta blockquote");
+  if (quote) {
+   quote.classList.remove("quote-arrive");
+   void quote.offsetWidth;
+   quote.classList.add("quote-arrive");
+  }
 
   // Apply the gentle motion assigned to each month in MONTHS.
   // The image itself remains uncropped and keeps its original aspect ratio.
