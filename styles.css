@@ -1096,3 +1096,244 @@ button{font:inherit;cursor:pointer}
   }
 }
 
+
+
+/* ============================================================
+   FINAL FIX — LARGE ARTWORK CANVAS + VISIBLE MOTION
+   The artwork canvas now fills the main calendar viewer area
+   (the blue-marked region), while the original image keeps its
+   aspect ratio and is never stretched or cropped.
+   ============================================================ */
+
+/* Make the artwork page use the full viewer width and height. */
+#calendarCard > #artworkPage:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 10px 20px 9px !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* The artwork canvas fills the large central area instead of
+   being restricted to the previous 440px portrait card. */
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 6px solid rgba(255,255,255,.94) !important;
+  border-radius: 16px !important;
+  background: rgba(247,252,247,.20) !important;
+  box-shadow: 0 8px 25px rgba(22,73,48,.13) !important;
+}
+
+/* Remove the enlarged blurred duplicate that was visible when
+   the actual image was hidden behind the loading placeholder. */
+#calendarCard > #artworkPage #artworkFrame::before {
+  display: none !important;
+  content: none !important;
+}
+#calendarCard > #artworkPage #artworkFrame::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 4 !important;
+  inset: -40% -70% !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  background: linear-gradient(
+    110deg,
+    transparent 42%,
+    rgba(255,255,255,.48) 50%,
+    transparent 58%
+  ) !important;
+  transform: translateX(-100%) !important;
+}
+#calendarCard > #artworkPage #artworkFrame.has-image::after {
+  opacity: 1 !important;
+  animation: vidulanka-artwork-shine 1.5s .25s ease-out both !important;
+}
+@keyframes vidulanka-artwork-shine {
+  0% { transform: translateX(-100%); opacity: 0; }
+  18% { opacity: .85; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Always show the real artwork element. Keep its original proportions
+   and scale it to the largest size that fits inside the canvas. */
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame.has-image #artworkImage {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  display: block !important;
+  visibility: visible !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform-origin: center center !important;
+  animation: vidulanka-artwork-float 14s ease-in-out infinite alternate !important;
+  will-change: transform, filter !important;
+}
+
+/* Make the movement visible but calm: slow zoom, drift and gentle sway. */
+#calendarCard > #artworkPage #artworkFrame.motion-drift #artworkImage {
+  animation-name: vidulanka-artwork-drift !important;
+  animation-duration: 16s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-float #artworkImage {
+  animation-name: vidulanka-artwork-float !important;
+  animation-duration: 12s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-sway #artworkImage {
+  animation-name: vidulanka-artwork-sway !important;
+  animation-duration: 15s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-zoom #artworkImage {
+  animation-name: vidulanka-artwork-zoom !important;
+  animation-duration: 18s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-pan #artworkImage {
+  animation-name: vidulanka-artwork-pan !important;
+  animation-duration: 14s !important;
+}
+
+@keyframes vidulanka-artwork-float {
+  0% { transform: translate3d(0, 5px, 0) scale(1); filter: saturate(1); }
+  100% { transform: translate3d(0, -7px, 0) scale(1.045); filter: saturate(1.08); }
+}
+@keyframes vidulanka-artwork-drift {
+  0% { transform: translate3d(-5px, 4px, 0) scale(1.005); filter: saturate(1); }
+  100% { transform: translate3d(5px, -5px, 0) scale(1.045); filter: saturate(1.08); }
+}
+@keyframes vidulanka-artwork-sway {
+  0% { transform: translate3d(-8px, 1px, 0) scale(1.015); }
+  100% { transform: translate3d(8px, -3px, 0) scale(1.04); }
+}
+@keyframes vidulanka-artwork-zoom {
+  0% { transform: scale(1); filter: brightness(1) saturate(1); }
+  100% { transform: scale(1.055); filter: brightness(1.035) saturate(1.1); }
+}
+@keyframes vidulanka-artwork-pan {
+  0% { transform: translate3d(-8px, 0, 0) scale(1.035); }
+  100% { transform: translate3d(8px, -2px, 0) scale(1.035); }
+}
+
+/* Keep the artist name, age category and quote in one compact footer. */
+#calendarCard > #artworkPage .artwork-caption {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+}
+#calendarCard > #artworkPage .artwork-meta {
+  display: grid !important;
+  grid-template-columns: minmax(110px,.8fr) minmax(110px,.8fr) minmax(200px,2fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+#calendarCard > #artworkPage .artwork-meta blockquote {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Keep previous/next controls inside the viewer's blue-marked region. */
+#calendarCard > #artworkPage .page-controls {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 2px 0 0 !important;
+}
+
+/* Fix the BOC-style page-turn overlay class and give it enough depth. */
+#calendarCard {
+  perspective: 1700px !important;
+  perspective-origin: 50% 50% !important;
+  transform-style: preserve-3d !important;
+}
+#calendarCard > .page-flip-overlay {
+  z-index: 100 !important;
+  backface-visibility: hidden !important;
+  transform-style: preserve-3d !important;
+}
+
+/* Responsive layout: retain a large image area on phones and tablets. */
+@media (max-width: 850px) {
+  #calendarCard > #artworkPage:not([hidden]) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 9px 10px !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width: 100% !important;
+    min-height: min(68vh, 680px) !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame #artworkImage {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (max-width: 480px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    min-height: 56vh !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+  #calendarCard > #artworkPage .artwork-caption {
+    padding: 7px 8px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote p {
+    font-size: 10px !important;
+  }
+}
+
+/* Respect the visitor's reduced-motion accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  #calendarCard > #artworkPage #artworkFrame #artworkImage,
+  #calendarCard > #artworkPage #artworkFrame.has-image::after,
+  #calendarCard > .page-flip-overlay,
+  #calendarCard > .page-flip-overlay::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
