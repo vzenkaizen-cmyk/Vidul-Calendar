@@ -2,7 +2,7 @@
   --green:#087d50;--deep:#07543f;--leaf:#4eaa43;--mint:#e8f5eb;--sky:#e9f6fa;
   --ink:#183f35;--muted:#78958a;--gold:#efa14a;--paper:#fffefa;--line:#dcebe2;
   font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f8f5
-} 
+}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;}
 body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 4% 12%,#d9f1df 0,transparent 26%),radial-gradient(ellipse at 96% 80%,#d9eff8 0,transparent 28%),linear-gradient(135deg,#f8fbf8,#edf7f4)}
@@ -615,3 +615,184 @@ button{font:inherit;cursor:pointer}
   }
 }
 
+
+/* =========================================================
+   PORTRAIT ARTWORK + BOC-STYLE QUOTE REVEAL
+   Final overrides: preserve original image proportions,
+   use a centered portrait presentation, and animate the
+   monthly quote into view. No calendar or user-detail logic
+   is changed.
+   ========================================================= */
+
+.artwork-page {
+  align-items: stretch;
+  gap: 9px;
+}
+
+.artwork-page .artwork-stage,
+#artworkFrame.artwork-stage {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-self: center !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: min(100%, 470px) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  margin: 0 auto !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+  border: 7px solid rgba(255,255,255,.97) !important;
+  border-radius: 15px !important;
+  background: rgba(247,252,247,.78) !important;
+  box-shadow: 0 8px 26px rgba(33,78,55,.15) !important;
+}
+
+/* Keep the source image undistorted and uncropped.
+   Landscape source files will be letterboxed within the portrait frame. */
+#artworkFrame #artworkImage,
+#artworkFrame.artwork-stage.has-image #artworkImage {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 auto !important;
+  transform-origin: center center !important;
+  animation: portrait-artwork-breathe 17s ease-in-out infinite alternate !important;
+  will-change: transform;
+}
+
+@keyframes portrait-artwork-breathe {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.018) translate3d(0, -2px, 0); }
+}
+
+#artworkFrame.motion-float #artworkImage {
+  animation-duration: 13s !important;
+}
+#artworkFrame.motion-sway #artworkImage {
+  animation-name: portrait-artwork-sway !important;
+  animation-duration: 15s !important;
+}
+#artworkFrame.motion-zoom #artworkImage {
+  animation-duration: 20s !important;
+}
+#artworkFrame.motion-pan #artworkImage {
+  animation-name: portrait-artwork-pan !important;
+  animation-duration: 18s !important;
+}
+#artworkFrame.motion-drift #artworkImage {
+  animation-duration: 17s !important;
+}
+
+@keyframes portrait-artwork-sway {
+  0%   { transform: translate3d(-1px, 0, 0) scale(1); }
+  100% { transform: translate3d(1px, -2px, 0) scale(1.012); }
+}
+@keyframes portrait-artwork-pan {
+  0%   { transform: translate3d(-1px, 0, 0) scale(1.008); }
+  100% { transform: translate3d(1px, -1px, 0) scale(1.018); }
+}
+
+/* Quote enters softly, then receives a short warm shimmer. */
+.artwork-page .artwork-meta blockquote {
+  position: relative;
+  overflow: hidden;
+  transform-origin: left center;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive {
+  animation: quote-arrive 1.15s cubic-bezier(.2,.75,.25,1) both;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive p {
+  animation: quote-text-arrive 1.35s ease-out both;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 35%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(239,190,104,.32), transparent);
+  animation: quote-shimmer 1.5s .25s ease-out both;
+}
+@keyframes quote-arrive {
+  from { opacity: 0; transform: translateY(13px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes quote-text-arrive {
+  0%   { opacity: 0; letter-spacing: .015em; }
+  100% { opacity: 1; letter-spacing: normal; }
+}
+@keyframes quote-shimmer {
+  from { left: -45%; }
+  to   { left: 125%; }
+}
+
+/* Retain artist name, age category and quote in the existing details strip. */
+.artwork-page .artwork-caption {
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 8px 12px !important;
+}
+.artwork-page .artwork-meta {
+  grid-template-columns: minmax(105px,.8fr) minmax(105px,.8fr) minmax(180px,2fr) !important;
+  align-items: center;
+}
+
+@media (min-width: 701px) {
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    max-height: min(68vh, 620px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .artwork-page {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 10px 9px !important;
+    gap: 9px !important;
+  }
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    flex: 0 0 auto !important;
+    width: min(100%, 390px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 3 / 4 !important;
+    margin: 0 auto !important;
+  }
+  .artwork-page .artwork-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .artwork-page .artwork-meta blockquote {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artworkFrame #artworkImage,
+  #artworkFrame.motion-float #artworkImage,
+  #artworkFrame.motion-sway #artworkImage,
+  #artworkFrame.motion-zoom #artworkImage,
+  #artworkFrame.motion-pan #artworkImage,
+  #artworkFrame.motion-drift #artworkImage,
+  .artwork-page .artwork-meta blockquote.quote-arrive,
+  .artwork-page .artwork-meta blockquote.quote-arrive p,
+  .artwork-page .artwork-meta blockquote.quote-arrive::after {
+    animation: none !important;
+  }
+}
