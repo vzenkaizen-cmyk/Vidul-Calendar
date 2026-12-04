@@ -1661,3 +1661,146 @@ button{font:inherit;cursor:pointer}
     transform:none !important;
   }
 }
+
+
+/* ============================================================
+   JANUARY — INDEPENDENT TRANSPARENT OBJECT ANIMATION LAYERS
+   Asset folder: assets/animations/january/
+   All layer PNGs are full-canvas 1684x1192 and align exactly
+   over january.jpg. Movements are deliberately very subtle.
+   ============================================================ */
+
+#calendarCard > #artworkPage #artworkFrame {
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+}
+
+/* The original artwork remains the base image. The separate
+   transparent PNGs sit directly above it. */
+#calendarCard > #artworkPage #artworkFrame #artworkImage {
+  position:relative !important;
+  z-index:1 !important;
+}
+
+#calendarCard > #artworkPage #artworkFrame .january-motion-layers {
+  position:absolute !important;
+  z-index:3 !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+  transition:opacity .6s ease !important;
+}
+#calendarCard > #artworkPage #artworkFrame.has-image .january-motion-layers.layers-ready {
+  opacity:1 !important;
+}
+
+#calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  opacity:1 !important;
+  transform-origin:center center !important;
+  will-change:transform,filter !important;
+  backface-visibility:hidden !important;
+}
+
+/* Each object receives its own timing, direction and pivot. */
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-left {
+  transform-origin:27% 48% !important;
+  animation:jan-elephant-left 6.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-right {
+  transform-origin:57% 30% !important;
+  animation:jan-elephant-right 7.4s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-left {
+  transform-origin:81% 76% !important;
+  animation:jan-deer-left 5.2s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-right {
+  transform-origin:91% 75% !important;
+  animation:jan-deer-right 5.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-water-lilies {
+  transform-origin:58% 72% !important;
+  animation:jan-water-lilies 4.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-flower-patch {
+  transform-origin:16% 80% !important;
+  animation:jan-flower-patch 6.1s ease-in-out infinite alternate !important;
+}
+
+@keyframes jan-elephant-left {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,-1.6px,0) rotate(.18deg); }
+}
+@keyframes jan-elephant-right {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,1.4px,0) rotate(-.16deg); }
+}
+@keyframes jan-deer-left {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(1px,-1.2px,0) rotate(.35deg); }
+}
+@keyframes jan-deer-right {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(-1px,-1px,0) rotate(-.3deg); }
+}
+@keyframes jan-water-lilies {
+  0% { transform:translate3d(0,0,0) scale(1); }
+  100% { transform:translate3d(0,-1.8px,0) scale(1.006); }
+}
+@keyframes jan-flower-patch {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,-1px,0) rotate(.45deg); }
+}
+
+/* Keep the image presentation portrait while preserving the complete
+   landscape drawing inside it (no cropping or distortion). */
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  width:min(420px,50vh,100%) !important;
+  max-width:min(420px,50vh,100%) !important;
+  aspect-ratio:3 / 4 !important;
+  height:auto !important;
+  flex:1 1 auto !important;
+}
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+  object-fit:contain !important;
+}
+
+@media (max-width:850px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(78vw,390px,46vh) !important;
+    max-width:min(78vw,390px,46vh) !important;
+    aspect-ratio:3 / 4 !important;
+    flex:0 0 auto !important;
+  }
+}
+@media (max-width:480px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(82vw,360px,43vh) !important;
+    max-width:min(82vw,360px,43vh) !important;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+    animation:none !important;
+    transform:none !important;
+  }
+}
