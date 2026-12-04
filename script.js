@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261201-portrait-motion-layers-v4";
+const ARTWORK_CACHE_VERSION="20261201-january-independent-layers-v6";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -161,6 +161,44 @@ function ensureArtworkAtmosphere(frame){
  frame.appendChild(atmosphere);
 }
 
+
+function mountJanuaryMotionLayers(frame, month){
+ const existing=frame.querySelector(".january-motion-layers");
+ if(existing)existing.remove();
+ if(!month || month.name!=="January")return;
+
+ const layerFiles=[
+  ["elephant-left.png","layer-elephant-left"],
+  ["elephant-right.png","layer-elephant-right"],
+  ["deer-left.png","layer-deer-left"],
+  ["deer-right.png","layer-deer-right"],
+  ["water-lilies-and-pads.png","layer-water-lilies"],
+  ["left-flower-patch.png","layer-flower-patch"]
+ ];
+ const wrapper=document.createElement("div");
+ wrapper.className="january-motion-layers";
+ wrapper.setAttribute("aria-hidden","true");
+ let loaded=0;
+ layerFiles.forEach(([file,className])=>{
+  const layer=document.createElement("img");
+  layer.className=`january-motion-layer ${className}`;
+  layer.alt="";
+  layer.draggable=false;
+  layer.decoding="async";
+  layer.src=`assets/animations/january/${file}?v=${ARTWORK_CACHE_VERSION}`;
+  layer.onload=()=>{
+   loaded++;
+   if(loaded===layerFiles.length)wrapper.classList.add("layers-ready");
+  };
+  layer.onerror=()=>{
+   layer.remove();
+   console.warn(`January animation layer unavailable: ${file}`);
+  };
+  wrapper.appendChild(layer);
+ });
+ frame.appendChild(wrapper);
+}
+
 function animatePageTurn(forward){
  const card=$("calendarCard");
  // Remove an interrupted flip before capturing the page currently underneath.
@@ -219,6 +257,7 @@ function showPage(nextPage){
   frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
   frame.classList.add(month.motion || "motion-drift");
   ensureArtworkAtmosphere(frame);
+  mountJanuaryMotionLayers(frame, month);
 
   // Animate the quote, artist name and age category on every artwork visit.
   animateQuote(month.quote);
@@ -238,10 +277,16 @@ function showPage(nextPage){
   placeholder.style.display = "flex";
 
   const encodedFile = encodeURIComponent(month.file);
-  const artworkSources = [
-    `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
-    `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
-  ];
+  const artworkSources = month.name === "January"
+    ? [
+        `assets/animations/january/january-background-clean.png?v=${ARTWORK_CACHE_VERSION}`,
+        `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
+        `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
+      ]
+    : [
+        `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
+        `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
+      ];
   let artworkSourceIndex = 0;
 
   const revealArtwork = () => {
