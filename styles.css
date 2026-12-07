@@ -1910,3 +1910,109 @@ button{font:inherit;cursor:pointer}
     transform:none !important;
   }
 }
+
+/* A different, quiet seasonal color wash for each month's artwork. */
+#calendarCard > #artworkPage {
+  --month-glow:rgba(122,203,134,.14);
+  --month-glow-two:rgba(128,220,227,.12);
+}
+#calendarCard > #artworkPage::after {
+  content:"" !important;
+  position:absolute !important;
+  z-index:0 !important;
+  inset:-18% !important;
+  pointer-events:none !important;
+  opacity:.78 !important;
+  background:
+    radial-gradient(ellipse at 16% 76%,var(--month-glow),transparent 42%),
+    radial-gradient(ellipse at 84% 20%,var(--month-glow-two),transparent 40%) !important;
+  animation:seasonal-artwork-wash 26s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage[data-month="february"] {--month-glow:rgba(93,184,224,.2);--month-glow-two:rgba(132,220,207,.18)}
+#calendarCard > #artworkPage[data-month="march"] {--month-glow:rgba(146,196,92,.2);--month-glow-two:rgba(78,193,151,.16)}
+#calendarCard > #artworkPage[data-month="april"] {--month-glow:rgba(239,174,65,.24);--month-glow-two:rgba(229,113,57,.16)}
+#calendarCard > #artworkPage[data-month="may"] {--month-glow:rgba(243,210,134,.25);--month-glow-two:rgba(170,143,211,.18)}
+#calendarCard > #artworkPage[data-month="june"] {--month-glow:rgba(63,153,198,.23);--month-glow-two:rgba(73,202,190,.17)}
+#calendarCard > #artworkPage[data-month="july"] {--month-glow:rgba(203,129,69,.22);--month-glow-two:rgba(183,78,74,.14)}
+#calendarCard > #artworkPage[data-month="august"] {--month-glow:rgba(221,175,70,.24);--month-glow-two:rgba(97,174,94,.16)}
+#calendarCard > #artworkPage[data-month="september"] {--month-glow:rgba(221,153,88,.2);--month-glow-two:rgba(83,185,162,.16)}
+#calendarCard > #artworkPage[data-month="october"] {--month-glow:rgba(225,138,47,.23);--month-glow-two:rgba(153,108,187,.19)}
+#calendarCard > #artworkPage[data-month="november"] {--month-glow:rgba(89,137,188,.22);--month-glow-two:rgba(81,168,154,.16)}
+#calendarCard > #artworkPage[data-month="december"] {--month-glow:rgba(175,72,69,.2);--month-glow-two:rgba(212,173,83,.23)}
+@keyframes seasonal-artwork-wash {
+  from {transform:translate3d(-1.2%,.8%,0) scale(1)}
+  to {transform:translate3d(1.2%,-.8%,0) scale(1.06)}
+}
+#calendarCard > #artworkPage .artwork-particle {
+  opacity:.45 !important;
+  color:var(--month-glow-two) !important;
+  text-shadow:0 1px 8px rgba(255,255,255,.7) !important;
+}
+
+/* January animal sprites dip gently toward the river, then pause to drink. */
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-left {
+  animation:jan-elephant-drink-left 7.4s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-right {
+  animation:jan-elephant-drink-right 8.2s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-left {
+  animation:jan-deer-drink-left 6.6s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-right {
+  animation:jan-deer-drink-right 7.1s ease-in-out infinite !important;
+}
+@keyframes jan-elephant-drink-left {
+  0%,18%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  35%,54% {transform:translate3d(0,2.4px,0) rotate(.12deg)}
+  68% {transform:translate3d(0,-.5px,0) rotate(-.08deg)}
+}
+@keyframes jan-elephant-drink-right {
+  0%,22%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  40%,59% {transform:translate3d(0,2.1px,0) rotate(-.1deg)}
+  73% {transform:translate3d(0,-.4px,0) rotate(.06deg)}
+}
+@keyframes jan-deer-drink-left {
+  0%,16%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  34%,51% {transform:translate3d(0,2.8px,0) rotate(.18deg)}
+  66% {transform:translate3d(0,-.4px,0) rotate(-.1deg)}
+}
+@keyframes jan-deer-drink-right {
+  0%,25%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  44%,62% {transform:translate3d(0,2.5px,0) rotate(-.16deg)}
+  76% {transform:translate3d(0,-.3px,0) rotate(.1deg)}
+}
+#calendarCard > #artworkPage #artworkFrame .january-water-ripples {
+  position:absolute !important;
+  z-index:4 !important;
+  inset:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+}
+#calendarCard > #artworkPage #artworkFrame .water-ripple {
+  position:absolute !important;
+  display:block !important;
+  width:19px !important;
+  height:7px !important;
+  margin-left:-9px !important;
+  margin-top:-3px !important;
+  border:1px solid rgba(226,255,250,.9) !important;
+  border-radius:50% !important;
+  box-shadow:0 0 7px rgba(172,242,233,.6) !important;
+  opacity:0 !important;
+  transform:scale(.48) !important;
+  animation:water-ripple-expand 3.1s ease-out infinite !important;
+}
+@keyframes water-ripple-expand {
+  0% {opacity:0;transform:scale(.48)}
+  18% {opacity:.78}
+  82%,100% {opacity:0;transform:scale(2.2)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage::after,
+  #calendarCard > #artworkPage #artworkFrame .january-water-ripples,
+  #calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+    animation:none !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame .water-ripple {opacity:.3 !important;transform:none !important}
+}

@@ -6,8 +6,8 @@
 - Saturdays and Sundays do not display the bank-holiday marker. Public, mercantile and Poya markers remain shown when applicable.
 - Date numbers and holiday markers use separate fixed rows inside each date cell to prevent overlap.
 - Artwork page uses a large artwork-only presentation with a compact artist, age-category and quote strip below it.
-- Artwork has a gentle movement animation (automatically reduced for users who prefer reduced motion).
-- Each month has its own soft instrumental audio file. Use the music-note button in the top bar to play or pause the selected month's track. Browsers require a user click before audio can start.
+- January's two elephants and two deer make a slow drinking motion, with small water ripples at the river. Other months use their own softly drifting seasonal artwork colors and decorations. Motion respects reduced-motion preferences.
+- Each month has its own original, soft instrumental loop. The music-note button follows the selected month: January evokes Thai Pongal and harvest, February Independence, April the Sinhala and Tamil New Year, May Vesak, June Poson, July Esala, August and September their full-moon observances, October Deepavali and December Christmas. Browsers require a user click before music can start.
 - PWA install support, offline caching and the original Vidullanka branding are retained.
 
 ## Project files

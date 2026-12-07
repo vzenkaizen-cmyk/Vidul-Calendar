@@ -47,7 +47,22 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261207-january-layer-path-fix-v7";
+const ARTWORK_CACHE_VERSION="20261207-month-motions-and-music-v8";
+
+const MONTH_THEMES = {
+ January:{music:"Thai Pongal and harvest dawn",colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},
+ February:{music:"A gentle Independence morning",colors:["#82c5dc","#a7d9cb"],particles:["·","❧","✦","·"]},
+ March:{music:"A reflective full-moon evening",colors:["#a7cf7a","#82d9c0"],particles:["❧","✧","·","✦"]},
+ April:{music:"Sinhala and Tamil New Year",colors:["#f1b94f","#e98c48"],particles:["✿","✦","❀","✧"]},
+ May:{music:"Peaceful Vesak lanterns",colors:["#f2d78d","#b7a4df"],particles:["✧","☼","✦","✧"]},
+ June:{music:"Peaceful Poson reflections",colors:["#63abc9","#75d0c0"],particles:["·","❧","·","✦"]},
+ July:{music:"A gentle Esala procession",colors:["#d69554","#c86a60"],particles:["✦","❧","✧","✦"]},
+ August:{music:"A calm Nikini full moon",colors:["#dfba64","#86bd73"],particles:["❀","✦","❧","✧"]},
+ September:{music:"A serene Binara moonlight",colors:["#e5b982","#82c9b7"],particles:["✧","❧","✦","·"]},
+ October:{music:"Deepavali lights",colors:["#e7a34d","#a883c3"],particles:["✦","✧","☼","✦"]},
+ November:{music:"A gentle Il full-moon evening",colors:["#789cc0","#7ab9ac"],particles:["·","❧","✦","·"]},
+ December:{music:"Christmas bells and warmth",colors:["#bd695d","#d4af64"],particles:["✦","✧","❀","✦"]}
+};
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -134,11 +149,14 @@ function animateArtworkDetails(){
  meta.classList.add("details-reveal");
 }
 
-function ensureArtworkAtmosphere(frame){
- if(frame.querySelector(".artwork-atmosphere"))return;
+function ensureArtworkAtmosphere(frame,month){
+ const existing=frame.querySelector(".artwork-atmosphere");
+ if(existing)existing.remove();
+ const theme=MONTH_THEMES[month.name]||MONTH_THEMES.January;
  const atmosphere=document.createElement("div");
  atmosphere.className="artwork-atmosphere";
  atmosphere.setAttribute("aria-hidden","true");
+ atmosphere.dataset.month=month.name.toLowerCase();
  const particles=[
   ["❧","12%","78%","0s","11s"],
   ["✦","82%","20%","1.4s","8s"],
@@ -151,7 +169,7 @@ function ensureArtworkAtmosphere(frame){
  particles.forEach(([symbol,left,top,delay,duration],index)=>{
   const particle=document.createElement("span");
   particle.className=`artwork-particle particle-${index+1}`;
-  particle.textContent=symbol;
+  particle.textContent=theme.particles[index%theme.particles.length]||symbol;
   particle.style.left=left;
   particle.style.top=top;
   particle.style.animationDelay=delay;
@@ -199,6 +217,24 @@ function mountJanuaryMotionLayers(frame, month){
  frame.appendChild(wrapper);
 }
 
+function mountJanuaryWaterRipples(frame,month){
+ const existing=frame.querySelector(".january-water-ripples");
+ if(existing)existing.remove();
+ if(!month||month.name!=="January")return;
+ const ripples=document.createElement("div");
+ ripples.className="january-water-ripples";
+ ripples.setAttribute("aria-hidden","true");
+ [[39,"59","0s"],[52,"56","1.1s"],[77,"63",".6s"],[86,"58","1.7s"]].forEach(([left,top,delay],index)=>{
+  const ring=document.createElement("span");
+  ring.className=`water-ripple ripple-${index+1}`;
+  ring.style.left=`${left}%`;
+  ring.style.top=`${top}%`;
+  ring.style.animationDelay=delay;
+  ripples.appendChild(ring);
+ });
+ frame.appendChild(ripples);
+}
+
 function animatePageTurn(forward){
  const card=$("calendarCard");
  // Remove an interrupted flip before capturing the page currently underneath.
@@ -240,6 +276,10 @@ function showPage(nextPage){
   monthAudio.src=month?`assets/audio/${month.music}`:"";
   musicToggle.setAttribute("aria-pressed","false");
   musicToggle.textContent="♫";
+  const theme=month&&MONTH_THEMES[month.name];
+  const musicLabel=month?`Play ${month.name}: ${theme?.music||"soft instrumental"}`:"Play monthly instrumental";
+  musicToggle.title=musicLabel;
+  musicToggle.setAttribute("aria-label",musicLabel);
  }
  musicToggle.hidden=isCover;
  $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork;$("monthPage").hidden=!isMonth;
@@ -250,14 +290,17 @@ function showPage(nextPage){
   $("artworkTitle").textContent=month.title;$("artistCredit").textContent=month.artist;
   $("ageCategory").textContent=month.age;$("quoteText").textContent=month.quote;
   const frame=$("artworkFrame"),image=$("artworkImage");
+  frame.dataset.month=month.name.toLowerCase();
+  $("artworkPage").dataset.month=month.name.toLowerCase();
   const placeholder=$("artworkPlaceholder");
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
   // Apply the selected month's motion style to the portrait artwork stage.
   frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
   frame.classList.add(month.motion || "motion-drift");
-  ensureArtworkAtmosphere(frame);
+  ensureArtworkAtmosphere(frame,month);
   mountJanuaryMotionLayers(frame, month);
+  mountJanuaryWaterRipples(frame,month);
 
   // Animate the quote, artist name and age category on every artwork visit.
   animateQuote(month.quote);
@@ -348,8 +391,9 @@ musicToggle.addEventListener("click",async()=>{
    await monthAudio.play();
    musicToggle.setAttribute("aria-pressed","true");
    musicToggle.textContent="Ⅱ";
-   musicToggle.title=`Pause ${MONTHS[loadedAudioMonth].name} instrumental`;
-   musicToggle.setAttribute("aria-label",`Pause ${MONTHS[loadedAudioMonth].name} instrumental`);
+   const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
+   musicToggle.title=`Pause ${month.name}: ${theme?.music||"soft instrumental"}`;
+   musicToggle.setAttribute("aria-label",musicToggle.title);
   }catch(error){
    console.warn("Monthly music could not be played.",error);
    musicToggle.setAttribute("aria-pressed","false");
@@ -358,8 +402,9 @@ musicToggle.addEventListener("click",async()=>{
   monthAudio.pause();
   musicToggle.setAttribute("aria-pressed","false");
   musicToggle.textContent="♫";
-  musicToggle.title=`Play ${MONTHS[loadedAudioMonth].name} instrumental`;
-  musicToggle.setAttribute("aria-label",`Play ${MONTHS[loadedAudioMonth].name} instrumental`);
+  const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
+  musicToggle.title=`Play ${month.name}: ${theme?.music||"soft instrumental"}`;
+  musicToggle.setAttribute("aria-label",musicToggle.title);
  }
 });
 monthAudio.addEventListener("ended",()=>{
