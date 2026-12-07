@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261201-january-independent-layers-v6";
+const ARTWORK_CACHE_VERSION="20261207-january-layer-path-fix-v7";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -185,7 +185,7 @@ function mountJanuaryMotionLayers(frame, month){
   layer.alt="";
   layer.draggable=false;
   layer.decoding="async";
-  layer.src=`assets/animations/january/${file}?v=${ARTWORK_CACHE_VERSION}`;
+  layer.src=`assets/animations/${file}?v=${ARTWORK_CACHE_VERSION}`;
   layer.onload=()=>{
    loaded++;
    if(loaded===layerFiles.length)wrapper.classList.add("layers-ready");
@@ -277,16 +277,10 @@ function showPage(nextPage){
   placeholder.style.display = "flex";
 
   const encodedFile = encodeURIComponent(month.file);
-  const artworkSources = month.name === "January"
-    ? [
-        `assets/animations/january/january-background-clean.png?v=${ARTWORK_CACHE_VERSION}`,
-        `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
-        `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
-      ]
-    : [
-        `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
-        `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
-      ];
+  const artworkSources = [
+    `assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`,
+    `/assets/artworks/${encodedFile}?v=${ARTWORK_CACHE_VERSION}`
+  ];
   let artworkSourceIndex = 0;
 
   const revealArtwork = () => {
