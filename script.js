@@ -1,6 +1,6 @@
 const MONTHS = [ 
- {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-cinematic",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
- {name:"February",file:"february.jpg",artist:"Indusavi Sandupama",title:"Aruna",age:"13-18 years",motion:"motion-cinematic",music:"february.wav",quote:"Protecting wildlife and planting trees help nature thrive."},
+ {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
+ {name:"February",file:"february.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"february.wav",quote:"Like raindrops, little acts of kindness help our world grow."},
  {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"march.wav",quote:"Let the wind remind us that change can bring new life."},
  {name:"April",file:"april.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",music:"april.wav",quote:"A greener tomorrow begins with the seeds we plant today."},
  {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",music:"may.wav",quote:"The beauty of nature is a gift worth protecting together."},
@@ -47,7 +47,22 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261209-artwork-focus-animation-v1";
+const ARTWORK_CACHE_VERSION="20261207-month-motions-and-music-v8";
+
+const MONTH_THEMES = {
+ January:{music:"Thai Pongal and harvest dawn",colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},
+ February:{music:"A gentle Independence morning",colors:["#82c5dc","#a7d9cb"],particles:["·","❧","✦","·"]},
+ March:{music:"A reflective full-moon evening",colors:["#a7cf7a","#82d9c0"],particles:["❧","✧","·","✦"]},
+ April:{music:"Sinhala and Tamil New Year",colors:["#f1b94f","#e98c48"],particles:["✿","✦","❀","✧"]},
+ May:{music:"Peaceful Vesak lanterns",colors:["#f2d78d","#b7a4df"],particles:["✧","☼","✦","✧"]},
+ June:{music:"Peaceful Poson reflections",colors:["#63abc9","#75d0c0"],particles:["·","❧","·","✦"]},
+ July:{music:"A gentle Esala procession",colors:["#d69554","#c86a60"],particles:["✦","❧","✧","✦"]},
+ August:{music:"A calm Nikini full moon",colors:["#dfba64","#86bd73"],particles:["❀","✦","❧","✧"]},
+ September:{music:"A serene Binara moonlight",colors:["#e5b982","#82c9b7"],particles:["✧","❧","✦","·"]},
+ October:{music:"Deepavali lights",colors:["#e7a34d","#a883c3"],particles:["✦","✧","☼","✦"]},
+ November:{music:"A gentle Il full-moon evening",colors:["#789cc0","#7ab9ac"],particles:["·","❧","✦","·"]},
+ December:{music:"Christmas bells and warmth",colors:["#bd695d","#d4af64"],particles:["✦","✧","❀","✦"]}
+};
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -134,11 +149,14 @@ function animateArtworkDetails(){
  meta.classList.add("details-reveal");
 }
 
-function ensureArtworkAtmosphere(frame){
- if(frame.querySelector(".artwork-atmosphere"))return;
+function ensureArtworkAtmosphere(frame,month){
+ const existing=frame.querySelector(".artwork-atmosphere");
+ if(existing)existing.remove();
+ const theme=MONTH_THEMES[month.name]||MONTH_THEMES.January;
  const atmosphere=document.createElement("div");
  atmosphere.className="artwork-atmosphere";
  atmosphere.setAttribute("aria-hidden","true");
+ atmosphere.dataset.month=month.name.toLowerCase();
  const particles=[
   ["❧","12%","78%","0s","11s"],
   ["✦","82%","20%","1.4s","8s"],
@@ -151,7 +169,7 @@ function ensureArtworkAtmosphere(frame){
  particles.forEach(([symbol,left,top,delay,duration],index)=>{
   const particle=document.createElement("span");
   particle.className=`artwork-particle particle-${index+1}`;
-  particle.textContent=symbol;
+  particle.textContent=theme.particles[index%theme.particles.length]||symbol;
   particle.style.left=left;
   particle.style.top=top;
   particle.style.animationDelay=delay;
@@ -161,42 +179,81 @@ function ensureArtworkAtmosphere(frame){
  frame.appendChild(atmosphere);
 }
 
+
+function mountJanuaryMotionLayers(frame, month){
+ const existing=frame.querySelector(".january-motion-layers");
+ if(existing)existing.remove();
+ if(!month || month.name!=="January")return;
+
+ const layerFiles=[
+  ["elephant-left.png","layer-elephant-left"],
+  ["elephant-right.png","layer-elephant-right"],
+  ["deer-left.png","layer-deer-left"],
+  ["deer-right.png","layer-deer-right"],
+  ["water-lilies-and-pads.png","layer-water-lilies"],
+  ["left-flower-patch.png","layer-flower-patch"]
+ ];
+ const wrapper=document.createElement("div");
+ wrapper.className="january-motion-layers";
+ wrapper.setAttribute("aria-hidden","true");
+ let loaded=0;
+ layerFiles.forEach(([file,className])=>{
+  const layer=document.createElement("img");
+  layer.className=`january-motion-layer ${className}`;
+  layer.alt="";
+  layer.draggable=false;
+  layer.decoding="async";
+  layer.src=`assets/animations/${file}?v=${ARTWORK_CACHE_VERSION}`;
+  layer.onload=()=>{
+   loaded++;
+   if(loaded===layerFiles.length)wrapper.classList.add("layers-ready");
+  };
+  layer.onerror=()=>{
+   layer.remove();
+   console.warn(`January animation layer unavailable: ${file}`);
+  };
+  wrapper.appendChild(layer);
+ });
+ frame.appendChild(wrapper);
+}
+
+function mountJanuaryWaterRipples(frame,month){
+ const existing=frame.querySelector(".january-water-ripples");
+ if(existing)existing.remove();
+ if(!month||month.name!=="January")return;
+ const ripples=document.createElement("div");
+ ripples.className="january-water-ripples";
+ ripples.setAttribute("aria-hidden","true");
+ [[39,"59","0s"],[52,"56","1.1s"],[77,"63",".6s"],[86,"58","1.7s"]].forEach(([left,top,delay],index)=>{
+  const ring=document.createElement("span");
+  ring.className=`water-ripple ripple-${index+1}`;
+  ring.style.left=`${left}%`;
+  ring.style.top=`${top}%`;
+  ring.style.animationDelay=delay;
+  ripples.appendChild(ring);
+ });
+ frame.appendChild(ripples);
+}
+
 function animatePageTurn(forward){
  const card=$("calendarCard");
- // Clear any interrupted turn so rapid navigation never leaves stale layers.
+ // Remove an interrupted flip before capturing the page currently underneath.
  card.querySelectorAll(".page-flip-overlay").forEach(node=>node.remove());
  const activePage=Array.from(card.children).find(node=>
   ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
  );
  if(!activePage)return;
-
  const overlay=document.createElement("div");
  overlay.className=`page-flip-overlay ${forward?"turn-forward":"turn-backward"}`;
- overlay.setAttribute("aria-hidden","true");
-
- // The captured page is the printed/front side of the turning sheet.
  const snapshot=activePage.cloneNode(true);
  snapshot.removeAttribute("hidden");
- snapshot.classList.add("page-flip-front");
  snapshot.setAttribute("aria-hidden","true");
  snapshot.querySelectorAll("button,a,input,select,textarea").forEach(control=>{
   control.setAttribute("tabindex","-1");
-  control.setAttribute("aria-hidden","true");
  });
-
- // A warm paper-coloured reverse side becomes visible as the sheet turns.
- const reverse=document.createElement("div");
- reverse.className="page-flip-backface";
- reverse.setAttribute("aria-hidden","true");
- reverse.innerHTML='<span class="page-paper-grain"></span><span class="page-paper-edge"></span>';
-
- overlay.append(snapshot,reverse);
+ overlay.appendChild(snapshot);
  card.appendChild(overlay);
- const removeOverlay=()=>{
-  if(overlay.isConnected)overlay.remove();
- };
- overlay.addEventListener("animationend",removeOverlay,{once:true});
- overlay.addEventListener("animationcancel",removeOverlay,{once:true});
+ overlay.addEventListener("animationend",()=>overlay.remove(),{once:true});
 }
 
 function showPage(nextPage){
@@ -219,6 +276,10 @@ function showPage(nextPage){
   monthAudio.src=month?`assets/audio/${month.music}`:"";
   musicToggle.setAttribute("aria-pressed","false");
   musicToggle.textContent="♫";
+  const theme=month&&MONTH_THEMES[month.name];
+  const musicLabel=month?`Play ${month.name}: ${theme?.music||"soft instrumental"}`:"Play monthly instrumental";
+  musicToggle.title=musicLabel;
+  musicToggle.setAttribute("aria-label",musicLabel);
  }
  musicToggle.hidden=isCover;
  $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork;$("monthPage").hidden=!isMonth;
@@ -229,13 +290,17 @@ function showPage(nextPage){
   $("artworkTitle").textContent=month.title;$("artistCredit").textContent=month.artist;
   $("ageCategory").textContent=month.age;$("quoteText").textContent=month.quote;
   const frame=$("artworkFrame"),image=$("artworkImage");
+  frame.dataset.month=month.name.toLowerCase();
+  $("artworkPage").dataset.month=month.name.toLowerCase();
   const placeholder=$("artworkPlaceholder");
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
   // Apply the selected month's motion style to the portrait artwork stage.
-  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","motion-cinematic","has-image");
+  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
   frame.classList.add(month.motion || "motion-drift");
-  ensureArtworkAtmosphere(frame);
+  ensureArtworkAtmosphere(frame,month);
+  mountJanuaryMotionLayers(frame, month);
+  mountJanuaryWaterRipples(frame,month);
 
   // Animate the quote, artist name and age category on every artwork visit.
   animateQuote(month.quote);
@@ -326,8 +391,9 @@ musicToggle.addEventListener("click",async()=>{
    await monthAudio.play();
    musicToggle.setAttribute("aria-pressed","true");
    musicToggle.textContent="Ⅱ";
-   musicToggle.title=`Pause ${MONTHS[loadedAudioMonth].name} instrumental`;
-   musicToggle.setAttribute("aria-label",`Pause ${MONTHS[loadedAudioMonth].name} instrumental`);
+   const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
+   musicToggle.title=`Pause ${month.name}: ${theme?.music||"soft instrumental"}`;
+   musicToggle.setAttribute("aria-label",musicToggle.title);
   }catch(error){
    console.warn("Monthly music could not be played.",error);
    musicToggle.setAttribute("aria-pressed","false");
@@ -336,8 +402,9 @@ musicToggle.addEventListener("click",async()=>{
   monthAudio.pause();
   musicToggle.setAttribute("aria-pressed","false");
   musicToggle.textContent="♫";
-  musicToggle.title=`Play ${MONTHS[loadedAudioMonth].name} instrumental`;
-  musicToggle.setAttribute("aria-label",`Play ${MONTHS[loadedAudioMonth].name} instrumental`);
+  const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
+  musicToggle.title=`Play ${month.name}: ${theme?.music||"soft instrumental"}`;
+  musicToggle.setAttribute("aria-label",musicToggle.title);
  }
 });
 monthAudio.addEventListener("ended",()=>{
