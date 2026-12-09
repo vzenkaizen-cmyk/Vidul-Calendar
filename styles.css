@@ -1825,3 +1825,56 @@ button{font:inherit;cursor:pointer}
     transform: none !important;
   }
 }
+
+
+/* Artwork focus and layout refinement. */
+@media (min-width: 851px) {
+  .calendar-layout {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .month-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .viewer {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Keep the month list below the viewer on narrow screens. */
+@media (max-width: 850px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.artwork-page::before {
+  opacity: .42 !important;
+  filter: saturate(.62) brightness(1.12) !important;
+}
+
+/* January and February get a gentle cinematic pan and zoom. */
+#calendarCard > #artworkPage #artworkFrame.motion-cinematic #artworkImage.artwork-motion-active {
+  animation: vidullanka-artwork-cinematic 17s ease-in-out infinite alternate !important;
+  transform-origin: center center !important;
+}
+
+@keyframes vidullanka-artwork-cinematic {
+  0% {
+    transform: translate3d(-.45%, .3%, 0) scale(1.01);
+    filter: saturate(1) brightness(1);
+  }
+  100% {
+    transform: translate3d(.45%, -.3%, 0) scale(1.055);
+    filter: saturate(1.06) brightness(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #calendarCard > #artworkPage #artworkFrame.motion-cinematic #artworkImage.artwork-motion-active {
+    animation: none !important;
+    transform: none !important;
+  }
+}

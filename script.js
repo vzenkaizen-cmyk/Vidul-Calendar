@@ -1,6 +1,6 @@
 const MONTHS = [ 
- {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
- {name:"February",file:"february.jpg",artist:"Indusavi Sandupama",title:"Aruna",age:"13-18 years",motion:"motion-float",music:"february.wav",quote:"Protecting wildlife and planting trees help nature thrive."},
+ {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-cinematic",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
+ {name:"February",file:"february.jpg",artist:"Indusavi Sandupama",title:"Aruna",age:"13-18 years",motion:"motion-cinematic",music:"february.wav",quote:"Protecting wildlife and planting trees help nature thrive."},
  {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"march.wav",quote:"Let the wind remind us that change can bring new life."},
  {name:"April",file:"april.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",music:"april.wav",quote:"A greener tomorrow begins with the seeds we plant today."},
  {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",music:"may.wav",quote:"The beauty of nature is a gift worth protecting together."},
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261209-february-artwork-v1";
+const ARTWORK_CACHE_VERSION="20261209-artwork-focus-animation-v1";
 const monthAudio=$("monthAudio");
 const musicToggle=$("musicToggle");
 let loadedAudioMonth=-1;
@@ -233,7 +233,7 @@ function showPage(nextPage){
   frame.style.setProperty("--artwork-backdrop", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
 
   // Apply the selected month's motion style to the portrait artwork stage.
-  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","has-image");
+  frame.classList.remove("motion-drift","motion-float","motion-sway","motion-zoom","motion-pan","motion-cinematic","has-image");
   frame.classList.add(month.motion || "motion-drift");
   ensureArtworkAtmosphere(frame);
 
