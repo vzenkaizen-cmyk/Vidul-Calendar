@@ -12,7 +12,7 @@ const MONTHS = [
  {name:"November",file:"november.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",music:"november.wav",quote:"The earth is our shared home; let every choice show that we care."},
  {name:"December",file:"december.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"december.wav",quote:"Carry the beauty of nature into every new beginning."}
 ];
-
+ 
 const HOLIDAYS = {
  "2027-01-15":{name:"Tamil Thai Pongal Day",public:true,bank:true,mercantile:true},
  "2027-01-22":{name:"Duruthu Full Moon Poya Day",public:true,bank:true,poya:true},
