@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 7018)
-Total output lines: 221
-
 :root{
   --green:#087d50;--deep:#07543f;--leaf:#4eaa43;--mint:#e8f5eb;--sky:#e9f6fa;
   --ink:#183f35;--muted:#78958a;--gold:#efa14a;--paper:#fffefa;--line:#dcebe2;
@@ -79,7 +76,21 @@ button{font:inherit;cursor:pointer}
 .art-quote{position:relative;margin:6px 0 5px;padding:7px 8px 6px 17px;border-left:2px solid #e7ad57;background:#fff9ed;border-radius:0 7px 7px 0;min-height:0}
 .quote-mark{position:absolute;left:5px;top:2px;font:700 20px Georgia;color:#d99542}.art-quote p{font:italic 10px/1.35 Georgia,serif;color:#456b58;margin:0 0 3px}.art-quote cite{font:700 6px Arial,sans-serif;letter-spacing:.08em;color:#a87942;font-style:normal}
 .music-control-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0 4px}.month-music-btn{border:1px solid #b9d9c4;border-radius:16px;background:#fff;color:#1b7548;padding:5px 9px;font-size:8px;font-weight:800}.month-music-btn[aria-pressed="true"]{background:#e3f5e8;border-color:#64b47b}.music-caption{font-size:7px;color:#8ba397}
-.motion-indicator{display:flex;align-items:center;gap:5px;color:…1018 tokens truncated…dding:5px 7px 4px 15px}.art-quote p{font-size:9px}.music-control-row{margin:2px 0}.calendar-grid{grid-auto-rows:minmax(19px,1fr);gap:2px}.date-cell{font-size:12px}.holiday-legend{padding-top:4px;gap:9px}.holiday-list{max-height:24px}.page-controls{margin-top:3px;padding-top:2px}
+.motion-indicator{display:flex;align-items:center;gap:5px;color:#438b57;font-size:7px;margin-top:auto}.pulse-dot{width:6px;height:6px;border-radius:50%;background:#36aa58;box-shadow:0 0 0 0 #36aa5860;animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 6px #36aa5800}100%{box-shadow:0 0 0 0 #36aa5800}}
+.dates-panel{border-top:1px solid var(--line);padding-top:7px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.dates-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex:0 0 auto}.dates-heading .eyebrow{font-size:7px;margin-bottom:2px}.dates-heading strong{font-size:10px;letter-spacing:.13em;color:#075b43}.dates-heading>span{font:italic 11px Georgia;color:#91b3a4}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(22px,1fr);gap:3px;flex:1 1 auto;min-height:0}
+.weekday,.date-cell{display:flex;align-items:center;justify-content:center;border-radius:4px;position:relative;min-height:0}
+.weekday{background:#eaf4ed;color:#668b79;font-weight:800;font-size:8px}.date-cell{background:#fff;border:1px solid #edf2ed;color:#355b4a;font-size:14px;font-weight:650;flex-direction:column;gap:0}
+.date-cell.weekend{background:#f7f5ed;color:#9a7860}.date-cell.holiday{background:#fff0df;border-color:#efd2ad;color:#9a5529}.date-cell.empty{background:transparent;border-color:transparent}
+.date-markers{display:flex;gap:2px;align-items:center;justify-content:center;font-size:7px;line-height:1;color:#b56b2e;font-weight:900}.date-cell.weekend .date-markers{color:#8e9b79}.date-cell .poya-marker{color:#8b62ad}
+.holiday-legend{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;flex:0 0 auto;padding:6px 1px 2px;color:#748f82;font-size:7px}.holiday-legend span{white-space:nowrap}.holiday-legend b{font-size:10px;color:#a65e2b;margin-right:2px}.holiday-legend span:last-child b{color:#8b62ad}
+.holiday-list{display:flex;flex-wrap:wrap;gap:3px;flex:0 0 auto;max-height:30px;overflow:hidden;padding-bottom:2px}.holiday-chip{font-size:7px;color:#8b5b32;background:#fff4e8;border:1px solid #f1ddc5;border-radius:9px;padding:3px 5px;white-space:nowrap}
+.page-controls{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:4px;flex:0 0 auto}.page-controls>span{font-size:8px;font-weight:800;letter-spacing:.12em;color:#78958a}.page-btn{border:1px solid #cfe2d5;border-radius:18px;padding:6px 12px;background:#fff;color:#246345;font-size:8px;font-weight:700}.page-btn:hover,.next-page-btn{background:#087d50;color:white;border-color:#087d50}
+.install-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#082d22a8;backdrop-filter:blur(5px)}.install-modal[hidden]{display:none}.install-dialog{width:min(470px,100%);position:relative;border-radius:18px;padding:27px;background:#fffefa;box-shadow:0 20px 70px #001d1440;color:#234b3b}.install-close{position:absolute;right:12px;top:9px;border:0;background:transparent;font-size:26px;color:#6f8b7c}.install-dialog-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e7f5e9;color:#087d50;font-size:27px}.install-dialog h2{font:700 23px Georgia,serif;color:#075b43;margin:13px 0}.install-instructions p{font-size:12px;line-height:1.55;color:#557267}.install-hint{padding:10px;border-radius:9px;background:#f0f8f1;color:#46735a!important}
+[hidden]{display:none!important}
+@media(max-height:720px) and (min-width:761px){
+ .app-shell{min-height:0;padding-top:6px}.topbar{height:54px;flex-basis:54px}.calendar-layout{padding-top:8px;gap:10px;grid-template-columns:minmax(0,1fr) 235px}.month-sidebar{padding:9px}.sidebar-heading{padding:8px 10px;margin-bottom:7px;font-size:16px}.month-navigation{gap:4px}.month-tab{min-height:29px;padding:4px 9px;font-size:11px}.sidebar-bottom{padding-top:6px}.month-page{padding:10px 18px 7px}.month-feature{flex-basis:174px;margin:7px 0}.artwork-frame{height:174px}.artist-panel{padding:8px 10px}.artist-panel h2{font-size:17px}.artist-info{padding:3px 0}.art-quote{margin:3px 0;padding:5px 7px 4px 15px}.art-quote p{font-size:9px}.music-control-row{margin:2px 0}.calendar-grid{grid-auto-rows:minmax(19px,1fr);gap:2px}.date-cell{font-size:12px}.holiday-legend{padding-top:4px;gap:9px}.holiday-list{max-height:24px}.page-controls{margin-top:3px;padding-top:2px}
 }
 @media(max-width:900px) and (min-width:701px){.calendar-layout{grid-template-columns:minmax(0,1fr) 210px;gap:10px}.month-page{padding:12px 15px 8px}.month-feature{grid-template-columns:minmax(0,1.35fr) minmax(185px,.85fr);gap:9px}.artist-panel{padding:8px}.art-quote p{font-size:9px}.month-tab{font-size:10px}.brand img{width:150px}}
 @media(max-width:700px){
@@ -207,7 +218,6 @@ button{font:inherit;cursor:pointer}
 .music-toggle[hidden]{display:none!important}
 .artwork-page{padding:10px 22px 10px!important;gap:8px}
 .artwork-page .artwork-stage{flex:1 1 auto;min-height:0;margin:0;border:0;border-radius:12px;background:transparent;box-shadow:none}
-
 .artwork-page .artwork-stage img{object-fit:contain;animation:artwork-gentle-motion 18s ease-in-out infinite alternate;transform-origin:center center}
 @keyframes artwork-gentle-motion{0%{transform:scale(1.005) translate3d(-.25%,.15%,0)}100%{transform:scale(1.035) translate3d(.25%,-.25%,0)}}
 .artwork-page .artwork-placeholder{border-radius:12px;background:linear-gradient(135deg,#e8f5ec,#e8f3f7)}
@@ -427,7 +437,6 @@ button{font:inherit;cursor:pointer}
   position: relative;
   z-index: 1;
 }
-
 
 /* Keep the original artwork clear while allowing the new background
    to show around the artwork and through the information section. */
@@ -649,7 +658,6 @@ button{font:inherit;cursor:pointer}
   position: relative !important;
   inset: auto !important;
   display: block !important;
-
   flex: 0 1 auto !important;
   width: auto !important;
   height: auto !important;
@@ -870,7 +878,6 @@ button{font:inherit;cursor:pointer}
 @keyframes boc-page-shadow-backward {
   0%,100% { opacity: 0; }
   45% { opacity: .78; }
-
 }
 
 /* Current page softly settles after the old sheet flips away. */
@@ -1088,7 +1095,6 @@ button{font:inherit;cursor:pointer}
     transform: none !important;
   }
 }
-
 
 
 
@@ -1312,7 +1318,6 @@ button{font:inherit;cursor:pointer}
   #calendarCard > #artworkPage #artworkFrame.artwork-stage {
     min-height: 56vh !important;
     aspect-ratio: 3 / 4 !important;
-
   }
   #calendarCard > #artworkPage .artwork-caption {
     padding: 7px 8px !important;
@@ -1533,7 +1538,6 @@ button{font:inherit;cursor:pointer}
   margin:0 !important;
   padding:7px 12px !important;
   border-radius:12px !important;
-
   overflow:hidden !important;
 }
 #calendarCard > #artworkPage .artwork-meta {
@@ -1754,7 +1758,6 @@ button{font:inherit;cursor:pointer}
   0% { transform:translate3d(0,0,0) rotate(0deg); }
   100% { transform:translate3d(-1px,-1px,0) rotate(-.3deg); }
 }
-
 @keyframes jan-water-lilies {
   0% { transform:translate3d(0,0,0) scale(1); }
   100% { transform:translate3d(0,-1.8px,0) scale(1.006); }
@@ -1975,7 +1978,6 @@ button{font:inherit;cursor:pointer}
 }
 @keyframes jan-deer-drink-right {
   0%,25%,100% {transform:translate3d(0,0,0) rotate(0deg)}
-
   44%,62% {transform:translate3d(0,2.5px,0) rotate(-.16deg)}
   76% {transform:translate3d(0,-.3px,0) rotate(.1deg)}
 }
@@ -2085,4 +2087,53 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce) {
   .february-heading,.february-video-shell,.february-leaf {animation:none!important}
 }
+
+/* February opens as an immersive, full-viewport film while retaining the app controls. */
+body.february-cinema {overflow:hidden;background:#03130f}
+body.february-cinema .app-shell {width:100%;height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden}
+body.february-cinema .calendar-layout {position:fixed;z-index:40;inset:0;display:block;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;background:#03130f}
+body.february-cinema .viewer {width:100%;height:100%;min-height:0}
+body.february-cinema #calendarCard {width:100%;height:100%;border:0;border-radius:0;box-shadow:none;animation:none}
+body.february-cinema .month-sidebar,body.february-cinema .site-footer {display:none!important}
+body.february-cinema .topbar {position:fixed;z-index:60;top:0;left:0;right:0;width:100%;height:66px;flex-basis:66px;padding:7px clamp(14px,2.5vw,34px);border:0;background:linear-gradient(180deg,rgba(3,20,15,.72),transparent)}
+body.february-cinema .topbar .brand img {filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+body.february-cinema .topbar .header-title {color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.65)}
+body.february-cinema .topbar .header-title span {color:#d4e8dc}
+body.february-cinema .topbar .round-control {border-color:#ffffff70;background:#0b3029b8;color:#fff;box-shadow:0 4px 18px #0003;backdrop-filter:blur(8px)}
+body.february-cinema .february-video-page:not([hidden]) {position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;gap:0;border-radius:0;background:#03130f}
+body.february-cinema .february-video-shell {position:absolute;inset:0;width:100%;height:100%;min-height:0;flex:none;border:0;border-radius:0;background:#020806;box-shadow:none;animation:none}
+body.february-cinema .february-video-shell video {width:100%;height:100%;object-fit:contain;background:#020806}
+body.february-cinema .february-heading {position:absolute;z-index:4;left:clamp(18px,4vw,60px);bottom:clamp(84px,12vh,132px);max-width:min(480px,75vw);text-align:left;padding:14px 20px 14px 0;background:linear-gradient(90deg,rgba(3,19,15,.68),transparent);animation:cinema-caption-in .55s ease both}
+body.february-cinema .february-eyebrow {color:#b9dfc5;text-shadow:0 2px 8px #0008}
+body.february-cinema .february-eyebrow::before,body.february-cinema .february-eyebrow::after {background:#b9dfc5a8}
+body.february-cinema .february-heading h1 {margin-top:6px;color:#fff;font-size:clamp(34px,5vw,58px);text-shadow:0 3px 16px #000b}
+body.february-cinema .february-heading h1 small {color:#d4eadc}
+body.february-cinema .february-heading p {color:#e0eee6;text-shadow:0 2px 9px #000b}
+body.february-cinema .video-controls {top:78px;right:clamp(16px,3vw,42px);bottom:auto;opacity:1}
+body.february-cinema .video-controls button {width:42px;height:42px;border-color:#ffffff80;background:#06271fd1;box-shadow:0 5px 20px #0005}
+body.february-cinema .february-footerline {display:none}
+body.february-cinema .february-video-page .page-controls {position:absolute;z-index:5;left:clamp(14px,3vw,42px);right:clamp(14px,3vw,42px);bottom:max(14px,env(safe-area-inset-bottom));width:auto;padding:0}
+body.february-cinema .february-video-page .page-controls>span {color:#fff;text-shadow:0 2px 7px #000a}
+body.february-cinema .february-video-page .page-btn {border-color:#ffffff8a;background:#06271fc9;color:#fff;box-shadow:0 4px 18px #0004;backdrop-filter:blur(8px)}
+body.february-cinema .february-video-page .page-btn.next-page-btn {border-color:#07804c;background:#07804c}
+body.february-cinema .february-leaf {color:#d1ead32a}
+@keyframes cinema-caption-in {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:600px) {
+  body.february-cinema .topbar {height:58px;flex-basis:58px;padding:5px 11px}
+  body.february-cinema .topbar .brand img {width:118px;max-height:38px}
+  body.february-cinema .topbar .header-title {display:none}
+  body.february-cinema .topbar .top-actions {margin-left:auto}
+  body.february-cinema .topbar .round-control {width:36px;height:36px}
+  body.february-cinema .february-heading {left:14px;bottom:78px;max-width:80vw;padding:10px 14px 8px 0}
+  body.february-cinema .february-eyebrow {font-size:8px;letter-spacing:.14em}
+  body.february-cinema .february-heading h1 {font-size:32px}
+  body.february-cinema .february-heading p {display:none}
+  body.february-cinema .video-controls {top:68px;right:12px;gap:6px}
+  body.february-cinema .video-controls button {width:38px;height:38px}
+  body.february-cinema .february-video-page .page-controls {left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:5px}
+  body.february-cinema .february-video-page .page-btn {padding:7px 10px;font-size:10px}
+  body.february-cinema .february-video-page #februaryPageNumber {font-size:8px;letter-spacing:.08em}
+  body.february-cinema .february-leaf {display:none}
+}
+@media (prefers-reduced-motion:reduce) {body.february-cinema .february-heading {animation:none}}
 

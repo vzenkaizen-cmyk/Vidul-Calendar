@@ -65,6 +65,7 @@ const MONTH_THEMES = {
 };
 const februaryVideo=$("februaryVideo");
 const videoPlayToggle=$("videoPlayToggle");
+const videoSoundToggle=$("videoSoundToggle");
 
 MONTHS.forEach((month,index)=>{
  const button=document.createElement("button");
@@ -271,7 +272,11 @@ function showPage(nextPage){
  const monthIndex=isCover?-1:Math.floor((pageIndex-1)/2),month=monthIndex>=0?MONTHS[monthIndex]:null;
  const isFebruaryMonth=month?.name==="February";
  const isFebruaryVideo=isArtwork&&isFebruaryMonth;
- if(!isFebruaryVideo){februaryVideo.pause();}
+ document.body.classList.toggle("february-cinema",isFebruaryVideo);
+ if(!isFebruaryVideo){
+  februaryVideo.pause();
+  if(document.fullscreenElement===februaryVideo)document.exitFullscreen().catch(()=>{});
+ }
  $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork||isFebruaryVideo;$("februaryVideoPage").hidden=!isFebruaryVideo;$("monthPage").hidden=!isMonth;
  if(month){
   $("monthPage").style.setProperty("--month-artwork", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
@@ -282,10 +287,15 @@ function showPage(nextPage){
    $("februaryNextBtn").textContent=`View ${month.name} Calendar ›`;
    videoPlayToggle.textContent=februaryVideo.paused?"▶":"Ⅱ";
    videoPlayToggle.setAttribute("aria-label",februaryVideo.paused?"Play video":"Pause video");
-   februaryVideo.play().then(()=>{
-    videoPlayToggle.textContent="Ⅱ";
-    videoPlayToggle.setAttribute("aria-label","Pause video");
-   }).catch(error=>console.warn("February video autoplay was blocked.",error));
+   februaryVideo.muted=false;
+   februaryVideo.play().catch(()=>{
+    // If browser policy blocks audible autoplay, keep the film playing muted
+    // and let the viewer enable its soundtrack with the visible sound button.
+    februaryVideo.muted=true;
+    updateVideoSoundControl();
+    februaryVideo.play().catch(error=>console.warn("February video could not be played.",error));
+   });
+   updateVideoSoundControl();
   }
   if(!isFebruaryMonth){
   $("artPageMonth").innerHTML=title;
@@ -383,6 +393,21 @@ $("prevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("nextBtn").addEventListener("click",()=>showPage(pageIndex+1));
 $("februaryPrevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("februaryNextBtn").addEventListener("click",()=>showPage(pageIndex+1));
+function updateVideoSoundControl(){
+ const isMuted=februaryVideo.muted;
+ videoSoundToggle.textContent=isMuted?"♪":"♫";
+ videoSoundToggle.setAttribute("aria-label",isMuted?"Enable video sound":"Mute video sound");
+ videoSoundToggle.title=isMuted?"Enable video sound":"Mute video sound";
+ videoSoundToggle.setAttribute("aria-pressed",String(!isMuted));
+}
+videoSoundToggle.addEventListener("click",async()=>{
+ februaryVideo.muted=!februaryVideo.muted;
+ if(!februaryVideo.paused){
+  try{await februaryVideo.play();}catch(error){februaryVideo.muted=true;console.warn("Video sound could not be enabled.",error);}
+ }
+ updateVideoSoundControl();
+});
+februaryVideo.addEventListener("volumechange",updateVideoSoundControl);
 videoPlayToggle.addEventListener("click",async()=>{
  if(februaryVideo.paused){
   try{await februaryVideo.play();}catch(error){console.warn("February video could not be played.",error);}
