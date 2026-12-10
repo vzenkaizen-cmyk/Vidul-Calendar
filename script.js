@@ -65,7 +65,6 @@ const MONTH_THEMES = {
 };
 const februaryVideo=$("februaryVideo");
 const videoPlayToggle=$("videoPlayToggle");
-const videoSoundToggle=$("videoSoundToggle");
 const musicToggle=$("musicToggle");
 
 MONTHS.forEach((month,index)=>{
@@ -396,10 +395,6 @@ $("februaryPrevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("februaryNextBtn").addEventListener("click",()=>showPage(pageIndex+1));
 function updateVideoSoundControl(){
  const isMuted=februaryVideo.muted;
- videoSoundToggle.textContent=isMuted?"♪":"♫";
- videoSoundToggle.setAttribute("aria-label",isMuted?"Enable video sound":"Mute video sound");
- videoSoundToggle.title=isMuted?"Enable video sound":"Mute video sound";
- videoSoundToggle.setAttribute("aria-pressed",String(!isMuted));
  musicToggle.textContent=isMuted?"♪":"♫";
  musicToggle.setAttribute("aria-label",isMuted?"Enable video sound":"Mute video sound");
  musicToggle.title=isMuted?"Enable video sound":"Mute video sound";
@@ -412,7 +407,6 @@ async function setVideoSound(enabled){
  }
  updateVideoSoundControl();
 }
-videoSoundToggle.addEventListener("click",()=>setVideoSound(februaryVideo.muted));
 musicToggle.addEventListener("click",()=>setVideoSound(februaryVideo.muted));
 februaryVideo.addEventListener("volumechange",updateVideoSoundControl);
 videoPlayToggle.addEventListener("click",async()=>{

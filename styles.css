@@ -2096,20 +2096,23 @@ body.february-cinema .viewer {width:100%;height:100%;min-height:0}
 body.february-cinema #calendarCard {width:100%;height:100%;border:0;border-radius:0;box-shadow:none;animation:none}
 body.february-cinema .month-sidebar,body.february-cinema .site-footer {display:none!important}
 body.february-cinema .topbar {position:fixed;z-index:60;top:0;left:0;right:0;width:100%;height:66px;flex-basis:66px;padding:7px clamp(14px,2.5vw,34px);border:0;background:linear-gradient(180deg,rgba(3,20,15,.72),transparent)}
-body.february-cinema .topbar .brand img {filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+body.february-cinema .topbar .brand {flex:none;padding:5px 10px;border:1px solid #ffffffc9;border-radius:10px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px #0004}
+body.february-cinema .topbar .brand img {filter:none}
 body.february-cinema .topbar .header-title {color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.65)}
 body.february-cinema .topbar .header-title span {color:#d4e8dc}
 body.february-cinema .topbar .round-control {border-color:#ffffff70;background:#0b3029b8;color:#fff;box-shadow:0 4px 18px #0003;backdrop-filter:blur(8px)}
 body.february-cinema .february-video-page:not([hidden]) {position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;gap:0;border-radius:0;background:#03130f}
-body.february-cinema .february-video-shell {position:absolute;inset:0;width:100%;height:100%;min-height:0;flex:none;border:0;border-radius:0;background:#020806;box-shadow:none;animation:none}
-body.february-cinema .february-video-shell video {width:100%;height:100%;object-fit:contain;background:#020806}
+body.february-cinema .february-video-shell {position:absolute;isolation:isolate;overflow:hidden;inset:0;width:100%;height:100%;min-height:0;flex:none;border:0;border-radius:0;background:#153a2d;box-shadow:none;animation:none}
+body.february-cinema .february-video-shell::before {content:"";position:absolute;z-index:-2;inset:-28px;background:url("/assets/artworks/february.jpg") center/cover no-repeat;filter:blur(18px) saturate(1.28);transform:scale(1.06);opacity:.76}
+body.february-cinema .february-video-shell::after {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(5,39,29,.22),rgba(5,39,29,.04) 30%,rgba(5,39,29,.04) 70%,rgba(5,39,29,.22))}
+body.february-cinema .february-video-shell video {position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent}
 body.february-cinema .february-heading {position:absolute;z-index:4;left:clamp(18px,4vw,60px);bottom:clamp(84px,12vh,132px);max-width:min(480px,75vw);text-align:left;padding:14px 20px 14px 0;background:linear-gradient(90deg,rgba(3,19,15,.68),transparent);animation:cinema-caption-in .55s ease both}
 body.february-cinema .february-eyebrow {color:#b9dfc5;text-shadow:0 2px 8px #0008}
 body.february-cinema .february-eyebrow::before,body.february-cinema .february-eyebrow::after {background:#b9dfc5a8}
 body.february-cinema .february-heading h1 {margin-top:6px;color:#fff;font-size:clamp(34px,5vw,58px);text-shadow:0 3px 16px #000b}
 body.february-cinema .february-heading h1 small {color:#d4eadc}
 body.february-cinema .february-heading p {color:#e0eee6;text-shadow:0 2px 9px #000b}
-body.february-cinema .video-controls {top:78px;right:clamp(16px,3vw,42px);bottom:auto;opacity:1}
+body.february-cinema .video-controls {z-index:4;top:78px;right:clamp(16px,3vw,42px);bottom:auto;opacity:1}
 body.february-cinema .video-controls button {width:42px;height:42px;border-color:#ffffff80;background:#06271fd1;box-shadow:0 5px 20px #0005}
 body.february-cinema .february-footerline {display:none}
 body.february-cinema .february-video-page .page-controls {position:absolute;z-index:5;left:clamp(14px,3vw,42px);right:clamp(14px,3vw,42px);bottom:max(14px,env(safe-area-inset-bottom));width:auto;padding:0}
@@ -2120,6 +2123,7 @@ body.february-cinema .february-leaf {color:#d1ead32a}
 @keyframes cinema-caption-in {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media (max-width:600px) {
   body.february-cinema .topbar {height:58px;flex-basis:58px;padding:5px 11px}
+  body.february-cinema .topbar .brand {padding:3px 7px;border-radius:8px}
   body.february-cinema .topbar .brand img {width:118px;max-height:38px}
   body.february-cinema .topbar .header-title {display:none}
   body.february-cinema .topbar .top-actions {margin-left:auto}
