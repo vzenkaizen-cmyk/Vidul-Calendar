@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261210-february-video-v9";
+const ARTWORK_CACHE_VERSION="20261210-month-nav-v10";
 
 const MONTH_THEMES = {
  January:{colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},

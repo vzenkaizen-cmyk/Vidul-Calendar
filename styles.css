@@ -1804,44 +1804,43 @@ button{font:inherit;cursor:pointer}
   }
 }
 
-/* Modern gallery calendar: keep month browsing beside the featured art. */
-@media (min-width:701px) {
+/* Put month navigation beside the calendar on desktop; keep compact layouts on tablets and phones. */
+@media (min-width:851px) {
   .calendar-layout {
-    grid-template-columns:minmax(0,1fr) !important;
-    grid-template-rows:minmax(0,1fr) auto !important;
-    gap:8px !important;
+    grid-template-columns:minmax(0,1fr) 236px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:12px !important;
   }
   .month-sidebar {
-    display:grid !important;
-    grid-template-columns:auto minmax(0,1fr) !important;
-    align-items:center !important;
-    gap:12px !important;
-    padding:7px 10px !important;
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    padding:9px 8px !important;
     border-radius:15px !important;
     background:rgba(255,255,255,.94) !important;
   }
   .sidebar-heading {
-    margin:0 !important;
-    padding:8px 12px !important;
+    margin:0 0 7px !important;
+    padding:7px 9px !important;
     white-space:nowrap !important;
-    font-size:14px !important;
+    font-size:15px !important;
   }
   .month-navigation {
     display:flex !important;
-    flex-direction:row !important;
-    gap:6px !important;
-    overflow-x:auto !important;
-    overscroll-behavior-x:contain !important;
-    scrollbar-width:thin !important;
-    padding:2px 1px 5px !important;
+    flex-direction:column !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    gap:3px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:0 !important;
   }
   .month-tab {
-    width:auto !important;
-    min-width:max-content !important;
-    min-height:34px !important;
-    padding:6px 11px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:31px !important;
+    padding:4px 9px !important;
   }
-  .sidebar-bottom { display:none !important; }
 }
 
 /* Use a calm, richer backdrop so the art retains its color and contrast. */
