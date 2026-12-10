@@ -9,7 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
 <link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <link rel="preload" as="image" href="/assets/artworks/january.jpg" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/artworks/february.jpg" fetchpriority="low">
 <link rel="stylesheet" href="styles.css">
 <style id="artwork-display-enhancements">
 /* Artwork-only layout enhancements: keep the existing calendar UI unchanged. */
@@ -90,7 +89,7 @@
 <header class="topbar">
 <a class="brand" href="#" id="homeLink" aria-label="Vidullanka calendar cover"><img src="assets/vidullanka-logo.svg" alt="Vidullanka PLC logo"></a>
 <div class="header-title"><strong>VIDULLANKA DIGITAL CALENDAR</strong><span>CREATIVITY FROM EVERY SITE · 2027</span></div>
-<div class="top-actions"><button class="round-control music-toggle" id="musicToggle" type="button" title="Play monthly instrumental" aria-label="Play monthly instrumental" aria-pressed="false">♫</button><button class="round-control install-control" id="installBtn" type="button" title="Install calendar app" aria-label="Install calendar app">＋</button><button class="round-control" id="fullBtn" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div>
+<div class="top-actions"><button class="round-control install-control" id="installBtn" type="button" title="Install calendar app" aria-label="Install calendar app">＋</button><button class="round-control" id="fullBtn" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div>
 </header>
 <main class="calendar-layout">
 <section class="viewer" aria-live="polite">
@@ -105,6 +104,13 @@
 <div class="artwork-stage" id="artworkFrame"><img id="artworkImage" src="" alt="Featured artwork by Chamindu Chathumina"><div class="artwork-placeholder" id="artworkPlaceholder"><span class="placeholder-leaf">✦</span><span>Artwork will appear here</span></div></div>
 <div class="artwork-caption"><span id="artworkTitle" hidden>Nature and Wildlife</span><div class="artwork-meta"><div><span>ARTIST</span><strong id="artistCredit">Chamindu Chathumina</strong></div><div><span>AGE CATEGORY</span><strong id="ageCategory">10 years</strong></div><blockquote><p id="quoteText">Protecting wildlife and natural habitats keeps our world beautiful.</p></blockquote></div></div>
 <div class="page-controls"><button class="page-btn" id="prevBtn" type="button">‹ Previous</button><span id="pageNumber">02 / 25</span><button class="page-btn next-page-btn" id="nextBtn" type="button">View January Calendar ›</button></div>
+</section>
+<section class="february-video-page" id="februaryVideoPage" data-month="february" hidden aria-label="February environmental awareness video">
+<div class="february-leaf leaf-one" aria-hidden="true">❧</div><div class="february-leaf leaf-two" aria-hidden="true">✦</div><div class="february-leaf leaf-three" aria-hidden="true">❧</div>
+<header class="february-heading"><span class="february-eyebrow">ENVIRONMENTAL AWARENESS</span><h1>February <small>2027</small></h1><p>A shared promise to care for the world around us.</p></header>
+<div class="february-video-shell"><video id="februaryVideo" src="assets/video/Indusavi%20-%20February.mp4" autoplay muted loop playsinline preload="metadata" aria-label="February environmental awareness film"></video><div class="video-controls"><button id="videoPlayToggle" type="button" aria-label="Pause video" title="Pause video">Ⅱ</button><button id="videoFullscreenBtn" type="button" aria-label="View video full screen" title="View full screen">⛶</button></div></div>
+<div class="february-footerline"><span><i></i> A greener future begins together</span><span>VIDULLANKA PLC · DIGITAL CALENDAR</span></div>
+<div class="page-controls"><button class="page-btn" id="februaryPrevBtn" type="button">‹ Previous</button><span id="februaryPageNumber">04 / 25</span><button class="page-btn next-page-btn" id="februaryNextBtn" type="button">View February Calendar ›</button></div>
 </section>
 <section class="month-page" id="monthPage" hidden>
 <header class="month-page-header"><h1 id="monthTitle">January <small>2027</small></h1></header>
@@ -125,6 +131,6 @@
 <button class="install-close" id="installClose" type="button" aria-label="Close">×</button><div class="install-dialog-icon">＋</div><h2 id="installTitle">Add Vidullanka Calendar to your device</h2>
 <div id="installInstructions" class="install-instructions"><p><strong>On iPhone or iPad:</strong> Open this website in Safari, tap the Share button, then choose <b>Add to Home Screen</b>.</p><p><strong>On Android:</strong> Open the website in Chrome, tap the three-dot menu, then choose <b>Install app</b> or <b>Add to Home screen</b>.</p><p><strong>On a laptop:</strong> In Chrome or Edge, use the install icon in the address bar or browser menu and choose <b>Install Vidullanka Digital Calendar</b>.</p><p class="install-hint">After installation, open the calendar from its new home-screen or desktop icon. Visit once while online first so the calendar can be saved for offline use.</p></div>
 </div></div>
-<audio id="monthAudio" preload="none" loop></audio>
 <script src="script.js"></script>
 </body></html>
+

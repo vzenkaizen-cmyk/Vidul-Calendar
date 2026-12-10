@@ -4,7 +4,7 @@
  * Offline fallback is retained for previously cached resources.
  */
 
-const CACHE_NAME = "vidullanka-calendar-2027-v10";
+const CACHE_NAME = "vidullanka-calendar-2027-v11";
 const CACHE_PREFIX = "vidullanka-calendar-";
 
 const APP_FILES = [
@@ -32,19 +32,6 @@ const APP_FILES = [
   "./assets/artworks/november.jpg",
   "./assets/artworks/december.jpg",
 
-  // Monthly instrumental audio.
-  "./assets/audio/january.wav",
-  "./assets/audio/february.wav",
-  "./assets/audio/march.wav",
-  "./assets/audio/april.wav",
-  "./assets/audio/may.wav",
-  "./assets/audio/june.wav",
-  "./assets/audio/july.wav",
-  "./assets/audio/august.wav",
-  "./assets/audio/september.wav",
-  "./assets/audio/october.wav",
-  "./assets/audio/november.wav",
-  "./assets/audio/december.wav"
 ];
 
 self.addEventListener("install", event => {
@@ -155,3 +142,4 @@ self.addEventListener("fetch", event => {
     }
   })());
 });
+

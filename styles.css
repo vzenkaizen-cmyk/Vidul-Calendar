@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 7018)
+Total output lines: 221
+
 :root{
   --green:#087d50;--deep:#07543f;--leaf:#4eaa43;--mint:#e8f5eb;--sky:#e9f6fa;
   --ink:#183f35;--muted:#78958a;--gold:#efa14a;--paper:#fffefa;--line:#dcebe2;
@@ -76,21 +79,7 @@ button{font:inherit;cursor:pointer}
 .art-quote{position:relative;margin:6px 0 5px;padding:7px 8px 6px 17px;border-left:2px solid #e7ad57;background:#fff9ed;border-radius:0 7px 7px 0;min-height:0}
 .quote-mark{position:absolute;left:5px;top:2px;font:700 20px Georgia;color:#d99542}.art-quote p{font:italic 10px/1.35 Georgia,serif;color:#456b58;margin:0 0 3px}.art-quote cite{font:700 6px Arial,sans-serif;letter-spacing:.08em;color:#a87942;font-style:normal}
 .music-control-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0 4px}.month-music-btn{border:1px solid #b9d9c4;border-radius:16px;background:#fff;color:#1b7548;padding:5px 9px;font-size:8px;font-weight:800}.month-music-btn[aria-pressed="true"]{background:#e3f5e8;border-color:#64b47b}.music-caption{font-size:7px;color:#8ba397}
-.motion-indicator{display:flex;align-items:center;gap:5px;color:#438b57;font-size:7px;margin-top:auto}.pulse-dot{width:6px;height:6px;border-radius:50%;background:#36aa58;box-shadow:0 0 0 0 #36aa5860;animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 6px #36aa5800}100%{box-shadow:0 0 0 0 #36aa5800}}
-.dates-panel{border-top:1px solid var(--line);padding-top:7px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.dates-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex:0 0 auto}.dates-heading .eyebrow{font-size:7px;margin-bottom:2px}.dates-heading strong{font-size:10px;letter-spacing:.13em;color:#075b43}.dates-heading>span{font:italic 11px Georgia;color:#91b3a4}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(22px,1fr);gap:3px;flex:1 1 auto;min-height:0}
-.weekday,.date-cell{display:flex;align-items:center;justify-content:center;border-radius:4px;position:relative;min-height:0}
-.weekday{background:#eaf4ed;color:#668b79;font-weight:800;font-size:8px}.date-cell{background:#fff;border:1px solid #edf2ed;color:#355b4a;font-size:14px;font-weight:650;flex-direction:column;gap:0}
-.date-cell.weekend{background:#f7f5ed;color:#9a7860}.date-cell.holiday{background:#fff0df;border-color:#efd2ad;color:#9a5529}.date-cell.empty{background:transparent;border-color:transparent}
-.date-markers{display:flex;gap:2px;align-items:center;justify-content:center;font-size:7px;line-height:1;color:#b56b2e;font-weight:900}.date-cell.weekend .date-markers{color:#8e9b79}.date-cell .poya-marker{color:#8b62ad}
-.holiday-legend{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;flex:0 0 auto;padding:6px 1px 2px;color:#748f82;font-size:7px}.holiday-legend span{white-space:nowrap}.holiday-legend b{font-size:10px;color:#a65e2b;margin-right:2px}.holiday-legend span:last-child b{color:#8b62ad}
-.holiday-list{display:flex;flex-wrap:wrap;gap:3px;flex:0 0 auto;max-height:30px;overflow:hidden;padding-bottom:2px}.holiday-chip{font-size:7px;color:#8b5b32;background:#fff4e8;border:1px solid #f1ddc5;border-radius:9px;padding:3px 5px;white-space:nowrap}
-.page-controls{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:4px;flex:0 0 auto}.page-controls>span{font-size:8px;font-weight:800;letter-spacing:.12em;color:#78958a}.page-btn{border:1px solid #cfe2d5;border-radius:18px;padding:6px 12px;background:#fff;color:#246345;font-size:8px;font-weight:700}.page-btn:hover,.next-page-btn{background:#087d50;color:white;border-color:#087d50}
-.install-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#082d22a8;backdrop-filter:blur(5px)}.install-modal[hidden]{display:none}.install-dialog{width:min(470px,100%);position:relative;border-radius:18px;padding:27px;background:#fffefa;box-shadow:0 20px 70px #001d1440;color:#234b3b}.install-close{position:absolute;right:12px;top:9px;border:0;background:transparent;font-size:26px;color:#6f8b7c}.install-dialog-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e7f5e9;color:#087d50;font-size:27px}.install-dialog h2{font:700 23px Georgia,serif;color:#075b43;margin:13px 0}.install-instructions p{font-size:12px;line-height:1.55;color:#557267}.install-hint{padding:10px;border-radius:9px;background:#f0f8f1;color:#46735a!important}
-[hidden]{display:none!important}
-@media(max-height:720px) and (min-width:761px){
- .app-shell{min-height:0;padding-top:6px}.topbar{height:54px;flex-basis:54px}.calendar-layout{padding-top:8px;gap:10px;grid-template-columns:minmax(0,1fr) 235px}.month-sidebar{padding:9px}.sidebar-heading{padding:8px 10px;margin-bottom:7px;font-size:16px}.month-navigation{gap:4px}.month-tab{min-height:29px;padding:4px 9px;font-size:11px}.sidebar-bottom{padding-top:6px}.month-page{padding:10px 18px 7px}.month-feature{flex-basis:174px;margin:7px 0}.artwork-frame{height:174px}.artist-panel{padding:8px 10px}.artist-panel h2{font-size:17px}.artist-info{padding:3px 0}.art-quote{margin:3px 0;padding:5px 7px 4px 15px}.art-quote p{font-size:9px}.music-control-row{margin:2px 0}.calendar-grid{grid-auto-rows:minmax(19px,1fr);gap:2px}.date-cell{font-size:12px}.holiday-legend{padding-top:4px;gap:9px}.holiday-list{max-height:24px}.page-controls{margin-top:3px;padding-top:2px}
+.motion-indicator{display:flex;align-items:center;gap:5px;color:…1018 tokens truncated…dding:5px 7px 4px 15px}.art-quote p{font-size:9px}.music-control-row{margin:2px 0}.calendar-grid{grid-auto-rows:minmax(19px,1fr);gap:2px}.date-cell{font-size:12px}.holiday-legend{padding-top:4px;gap:9px}.holiday-list{max-height:24px}.page-controls{margin-top:3px;padding-top:2px}
 }
 @media(max-width:900px) and (min-width:701px){.calendar-layout{grid-template-columns:minmax(0,1fr) 210px;gap:10px}.month-page{padding:12px 15px 8px}.month-feature{grid-template-columns:minmax(0,1.35fr) minmax(185px,.85fr);gap:9px}.artist-panel{padding:8px}.art-quote p{font-size:9px}.month-tab{font-size:10px}.brand img{width:150px}}
 @media(max-width:700px){
@@ -218,6 +207,7 @@ button{font:inherit;cursor:pointer}
 .music-toggle[hidden]{display:none!important}
 .artwork-page{padding:10px 22px 10px!important;gap:8px}
 .artwork-page .artwork-stage{flex:1 1 auto;min-height:0;margin:0;border:0;border-radius:12px;background:transparent;box-shadow:none}
+
 .artwork-page .artwork-stage img{object-fit:contain;animation:artwork-gentle-motion 18s ease-in-out infinite alternate;transform-origin:center center}
 @keyframes artwork-gentle-motion{0%{transform:scale(1.005) translate3d(-.25%,.15%,0)}100%{transform:scale(1.035) translate3d(.25%,-.25%,0)}}
 .artwork-page .artwork-placeholder{border-radius:12px;background:linear-gradient(135deg,#e8f5ec,#e8f3f7)}
@@ -437,6 +427,7 @@ button{font:inherit;cursor:pointer}
   position: relative;
   z-index: 1;
 }
+
 
 /* Keep the original artwork clear while allowing the new background
    to show around the artwork and through the information section. */
@@ -658,6 +649,7 @@ button{font:inherit;cursor:pointer}
   position: relative !important;
   inset: auto !important;
   display: block !important;
+
   flex: 0 1 auto !important;
   width: auto !important;
   height: auto !important;
@@ -878,6 +870,7 @@ button{font:inherit;cursor:pointer}
 @keyframes boc-page-shadow-backward {
   0%,100% { opacity: 0; }
   45% { opacity: .78; }
+
 }
 
 /* Current page softly settles after the old sheet flips away. */
@@ -1095,6 +1088,7 @@ button{font:inherit;cursor:pointer}
     transform: none !important;
   }
 }
+
 
 
 
@@ -1318,6 +1312,7 @@ button{font:inherit;cursor:pointer}
   #calendarCard > #artworkPage #artworkFrame.artwork-stage {
     min-height: 56vh !important;
     aspect-ratio: 3 / 4 !important;
+
   }
   #calendarCard > #artworkPage .artwork-caption {
     padding: 7px 8px !important;
@@ -1538,6 +1533,7 @@ button{font:inherit;cursor:pointer}
   margin:0 !important;
   padding:7px 12px !important;
   border-radius:12px !important;
+
   overflow:hidden !important;
 }
 #calendarCard > #artworkPage .artwork-meta {
@@ -1662,7 +1658,6 @@ button{font:inherit;cursor:pointer}
   }
 }
 
-
 /* ============================================================
    JANUARY — INDEPENDENT TRANSPARENT OBJECT ANIMATION LAYERS
    Asset folder: assets/animations/january/
@@ -1759,6 +1754,7 @@ button{font:inherit;cursor:pointer}
   0% { transform:translate3d(0,0,0) rotate(0deg); }
   100% { transform:translate3d(-1px,-1px,0) rotate(-.3deg); }
 }
+
 @keyframes jan-water-lilies {
   0% { transform:translate3d(0,0,0) scale(1); }
   100% { transform:translate3d(0,-1.8px,0) scale(1.006); }
@@ -1979,6 +1975,7 @@ button{font:inherit;cursor:pointer}
 }
 @keyframes jan-deer-drink-right {
   0%,25%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+
   44%,62% {transform:translate3d(0,2.5px,0) rotate(-.16deg)}
   76% {transform:translate3d(0,-.3px,0) rotate(.1deg)}
 }
@@ -2016,3 +2013,76 @@ button{font:inherit;cursor:pointer}
   }
   #calendarCard > #artworkPage #artworkFrame .water-ripple {opacity:.3 !important;transform:none !important}
 }
+
+/* Dedicated February environmental film presentation. */
+.february-video-page[hidden] { display:none !important; }
+.february-video-page {
+  position:relative; isolation:isolate; overflow:hidden;
+  height:100%; min-height:0; padding:clamp(16px,2.5vh,28px) clamp(18px,3vw,42px) 12px;
+  display:flex; flex-direction:column; align-items:center; gap:clamp(10px,1.7vh,18px);
+  background:radial-gradient(ellipse at 16% 82%,rgba(133,204,161,.24),transparent 42%),
+    radial-gradient(ellipse at 88% 12%,rgba(172,224,205,.48),transparent 38%),
+    linear-gradient(145deg,#fbfefa 0%,#eff8f1 48%,#e4f1e9 100%);
+}
+.february-video-page > * {position:relative;z-index:1}
+.february-heading {text-align:center;flex:0 0 auto;animation:february-arrive .7s cubic-bezier(.2,.75,.25,1) both}
+.february-eyebrow {display:inline-flex;align-items:center;gap:8px;color:#398b67;font-size:9px;font-weight:800;letter-spacing:.22em}
+.february-eyebrow::before,.february-eyebrow::after {content:"";width:20px;height:1px;background:#9bc8ad}
+.february-heading h1 {margin:4px 0 0;color:#164d37;font:600 clamp(26px,4vh,38px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.february-heading h1 small {font-size:.48em;font-weight:500;font-family:inherit;color:#629276;letter-spacing:.02em}
+.february-heading p {margin:5px 0 0;color:#638472;font:italic clamp(11px,1.5vh,14px)/1.4 Georgia,serif}
+.february-video-shell {
+  position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;
+  overflow:hidden;border:1px solid rgba(255,255,255,.92);border-radius:clamp(16px,2vw,24px);
+  background:linear-gradient(135deg,#143e30,#0d2e27 60%,#205943);
+  box-shadow:0 22px 54px rgba(24,75,51,.22),0 0 0 5px rgba(255,255,255,.45);
+  animation:february-arrive .85s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+.february-video-shell video {display:block;width:100%;height:100%;object-fit:contain;background:#102f27}
+.video-controls {position:absolute;right:14px;bottom:14px;display:flex;gap:8px;opacity:.74;transition:opacity .2s ease}
+.february-video-shell:hover .video-controls,.video-controls:focus-within {opacity:1}
+.video-controls button {width:38px;height:38px;border:1px solid rgba(255,255,255,.56);border-radius:50%;color:#fff;background:rgba(14,54,39,.72);backdrop-filter:blur(8px);font-size:16px;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.video-controls button:hover {transform:translateY(-2px);background:rgba(20,91,61,.92)}
+.february-footerline {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex:0 0 auto;color:#668876;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.february-footerline span:first-child {display:flex;align-items:center;gap:8px;color:#397b59;font-size:10px;letter-spacing:.02em;text-transform:none;font-family:Georgia,serif;font-style:italic}
+.february-footerline i {width:7px;height:7px;border-radius:50%;background:#61aa78;box-shadow:0 0 0 4px #61aa7820}
+.february-video-page .page-controls {width:100%;margin-top:0}
+.february-video-page #februaryPageNumber {color:#468164}
+.february-leaf {position:absolute;z-index:0;color:rgba(51,125,83,.12);pointer-events:none;animation:leaf-drift 12s ease-in-out infinite alternate}
+.leaf-one {left:4%;top:18%;font-size:44px;transform:rotate(-25deg)}
+.leaf-two {right:7%;top:27%;font-size:25px;animation-delay:-4s}
+.leaf-three {right:12%;bottom:13%;font-size:34px;transform:rotate(32deg);animation-delay:-7s}
+@keyframes february-arrive {from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes leaf-drift {from{translate:0 0;rotate:-4deg}to{translate:5px -9px;rotate:5deg}}
+
+@media (min-width:851px) {
+  .calendar-layout {grid-template-columns:minmax(0,1fr) 236px;grid-template-rows:minmax(0,1fr);gap:12px}
+  .month-sidebar {display:flex;flex-direction:column;min-height:0;padding:9px 8px;overflow:hidden}
+  .sidebar-heading {margin:0 0 7px;padding:7px 9px;font-size:15px}
+  .month-navigation {display:flex;flex-direction:column;flex:1;min-height:0;gap:3px;overflow:visible;padding:0}
+  .month-tab {width:100%;min-height:30px;padding:4px 9px;font-size:11px}
+  .sidebar-bottom {padding-top:7px}
+}
+@media (max-width:850px) {
+  .calendar-layout {display:flex;flex-direction:column}
+  .month-sidebar {order:2;max-height:none}
+  .month-navigation {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .sidebar-bottom {display:none}
+  .february-video-page {height:auto;min-height:68vh;padding:16px 12px 10px}
+  .february-video-shell {flex:0 1 auto;width:100%;aspect-ratio:16/9;min-height:220px}
+  .february-video-shell video {width:100%;height:100%}
+}
+@media (max-width:480px) {
+  .february-video-page {min-height:62vh;padding:14px 9px 9px;gap:11px}
+  .february-heading h1 {font-size:29px}
+  .february-heading p {font-size:11px}
+  .february-video-shell {min-height:190px;border-radius:15px}
+  .february-footerline {font-size:7px}
+  .february-footerline span:first-child {font-size:9px}
+  .video-controls {right:9px;bottom:9px}
+  .video-controls button {width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .february-heading,.february-video-shell,.february-leaf {animation:none!important}
+}
+

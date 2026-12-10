@@ -1,16 +1,16 @@
-const MONTHS = [ 
- {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",music:"january.wav",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
- {name:"February",file:"february.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"february.wav",quote:"Like raindrops, little acts of kindness help our world grow."},
- {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"march.wav",quote:"Let the wind remind us that change can bring new life."},
- {name:"April",file:"april.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",music:"april.wav",quote:"A greener tomorrow begins with the seeds we plant today."},
- {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",music:"may.wav",quote:"The beauty of nature is a gift worth protecting together."},
- {name:"June",file:"june.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",music:"june.wav",quote:"Keep our rivers flowing clear, and life will continue to flourish."},
- {name:"July",file:"july.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"july.wav",quote:"Reach for the sky while keeping your roots close to nature."},
- {name:"August",file:"august.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",music:"august.wav",quote:"Every leaf tells a story; let us make it one of renewal."},
- {name:"September",file:"september.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",music:"september.wav",quote:"A world full of colour begins with a healthy natural world."},
- {name:"October",file:"october.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",music:"october.wav",quote:"Protect the places where wildlife, wonder and imagination belong."},
- {name:"November",file:"november.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",music:"november.wav",quote:"The earth is our shared home; let every choice show that we care."},
- {name:"December",file:"december.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",music:"december.wav",quote:"Carry the beauty of nature into every new beginning."}
+const MONTHS = [
+ {name:"January",file:"january.jpg",artist:"Chamindu Chathumina",title:"Let’s Protect the Beauty of Nature",age:"9-12 years",motion:"motion-drift",quote:"Protecting wildlife and natural habitats keeps our world beautiful."},
+ {name:"February",file:"february.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Like raindrops, little acts of kindness help our world grow."},
+ {name:"March",file:"march.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Let the wind remind us that change can bring new life."},
+ {name:"April",file:"april.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A greener tomorrow begins with the seeds we plant today."},
+ {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together."},
+ {name:"June",file:"june.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish."},
+ {name:"July",file:"july.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Reach for the sky while keeping your roots close to nature."},
+ {name:"August",file:"august.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Every leaf tells a story; let us make it one of renewal."},
+ {name:"September",file:"september.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A world full of colour begins with a healthy natural world."},
+ {name:"October",file:"october.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"Protect the places where wildlife, wonder and imagination belong."},
+ {name:"November",file:"november.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"The earth is our shared home; let every choice show that we care."},
+ {name:"December",file:"december.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Carry the beauty of nature into every new beginning."}
 ];
 
 const HOLIDAYS = {
@@ -47,25 +47,24 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261207-month-motions-and-music-v8";
+const ARTWORK_CACHE_VERSION="20261210-february-video-v9";
 
 const MONTH_THEMES = {
- January:{music:"Thai Pongal and harvest dawn",colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},
- February:{music:"A gentle Independence morning",colors:["#82c5dc","#a7d9cb"],particles:["·","❧","✦","·"]},
- March:{music:"A reflective full-moon evening",colors:["#a7cf7a","#82d9c0"],particles:["❧","✧","·","✦"]},
- April:{music:"Sinhala and Tamil New Year",colors:["#f1b94f","#e98c48"],particles:["✿","✦","❀","✧"]},
- May:{music:"Peaceful Vesak lanterns",colors:["#f2d78d","#b7a4df"],particles:["✧","☼","✦","✧"]},
- June:{music:"Peaceful Poson reflections",colors:["#63abc9","#75d0c0"],particles:["·","❧","·","✦"]},
- July:{music:"A gentle Esala procession",colors:["#d69554","#c86a60"],particles:["✦","❧","✧","✦"]},
- August:{music:"A calm Nikini full moon",colors:["#dfba64","#86bd73"],particles:["❀","✦","❧","✧"]},
- September:{music:"A serene Binara moonlight",colors:["#e5b982","#82c9b7"],particles:["✧","❧","✦","·"]},
- October:{music:"Deepavali lights",colors:["#e7a34d","#a883c3"],particles:["✦","✧","☼","✦"]},
- November:{music:"A gentle Il full-moon evening",colors:["#789cc0","#7ab9ac"],particles:["·","❧","✦","·"]},
- December:{music:"Christmas bells and warmth",colors:["#bd695d","#d4af64"],particles:["✦","✧","❀","✦"]}
+ January:{colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},
+ February:{colors:["#82c5dc","#a7d9cb"],particles:["·","❧","✦","·"]},
+ March:{colors:["#a7cf7a","#82d9c0"],particles:["❧","✧","·","✦"]},
+ April:{colors:["#f1b94f","#e98c48"],particles:["✿","✦","❀","✧"]},
+ May:{colors:["#f2d78d","#b7a4df"],particles:["✧","☼","✦","✧"]},
+ June:{colors:["#63abc9","#75d0c0"],particles:["·","❧","·","✦"]},
+ July:{colors:["#d69554","#c86a60"],particles:["✦","❧","✧","✦"]},
+ August:{colors:["#dfba64","#86bd73"],particles:["❀","✦","❧","✧"]},
+ September:{colors:["#e5b982","#82c9b7"],particles:["✧","❧","✦","·"]},
+ October:{colors:["#e7a34d","#a883c3"],particles:["✦","✧","☼","✦"]},
+ November:{colors:["#789cc0","#7ab9ac"],particles:["·","❧","✦","·"]},
+ December:{colors:["#bd695d","#d4af64"],particles:["✦","✧","❀","✦"]}
 };
-const monthAudio=$("monthAudio");
-const musicToggle=$("musicToggle");
-let loadedAudioMonth=-1;
+const februaryVideo=$("februaryVideo");
+const videoPlayToggle=$("videoPlayToggle");
 
 MONTHS.forEach((month,index)=>{
  const button=document.createElement("button");
@@ -240,7 +239,7 @@ function animatePageTurn(forward){
  // Remove an interrupted flip before capturing the page currently underneath.
  card.querySelectorAll(".page-flip-overlay").forEach(node=>node.remove());
  const activePage=Array.from(card.children).find(node=>
-  ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
+  ["coverPage","artworkPage","februaryVideoPage","monthPage"].includes(node.id) && !node.hidden
  );
  if(!activePage)return;
  const overlay=document.createElement("div");
@@ -259,7 +258,7 @@ function animatePageTurn(forward){
 function showPage(nextPage){
  const previousPageIndex=pageIndex;
  const hasVisiblePage=Array.from($("calendarCard").children).some(node=>
-  ["coverPage","artworkPage","monthPage"].includes(node.id) && !node.hidden
+  ["coverPage","artworkPage","februaryVideoPage","monthPage"].includes(node.id) && !node.hidden
  );
  if(nextPage!==previousPageIndex && hasVisiblePage &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -270,23 +269,26 @@ function showPage(nextPage){
  pageIndex=((nextPage%TOTAL_PAGES)+TOTAL_PAGES)%TOTAL_PAGES;
  const isCover=pageIndex===0,isArtwork=!isCover&&pageIndex%2===1,isMonth=!isCover&&!isArtwork;
  const monthIndex=isCover?-1:Math.floor((pageIndex-1)/2),month=monthIndex>=0?MONTHS[monthIndex]:null;
- if(monthIndex!==loadedAudioMonth){
-  if(!monthAudio.paused){monthAudio.pause();monthAudio.currentTime=0;}
-  loadedAudioMonth=monthIndex;
-  monthAudio.src=month?`assets/audio/${month.music}`:"";
-  musicToggle.setAttribute("aria-pressed","false");
-  musicToggle.textContent="♫";
-  const theme=month&&MONTH_THEMES[month.name];
-  const musicLabel=month?`Play ${month.name}: ${theme?.music||"soft instrumental"}`:"Play monthly instrumental";
-  musicToggle.title=musicLabel;
-  musicToggle.setAttribute("aria-label",musicLabel);
- }
- musicToggle.hidden=isCover;
- $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork;$("monthPage").hidden=!isMonth;
+ const isFebruaryMonth=month?.name==="February";
+ const isFebruaryVideo=isArtwork&&isFebruaryMonth;
+ if(!isFebruaryVideo){februaryVideo.pause();}
+ $("coverPage").hidden=!isCover;$("artworkPage").hidden=!isArtwork||isFebruaryVideo;$("februaryVideoPage").hidden=!isFebruaryVideo;$("monthPage").hidden=!isMonth;
  if(month){
   $("monthPage").style.setProperty("--month-artwork", `url("/assets/artworks/${encodeURIComponent(month.file)}?v=${ARTWORK_CACHE_VERSION}")`);
   const title=`${month.name} <small>2027</small>`;
-  $("artPageMonth").innerHTML=title;$("monthTitle").innerHTML=title;
+  $("monthTitle").innerHTML=title;
+  if(isFebruaryVideo){
+   $("februaryPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
+   $("februaryNextBtn").textContent=`View ${month.name} Calendar ›`;
+   videoPlayToggle.textContent=februaryVideo.paused?"▶":"Ⅱ";
+   videoPlayToggle.setAttribute("aria-label",februaryVideo.paused?"Play video":"Pause video");
+   februaryVideo.play().then(()=>{
+    videoPlayToggle.textContent="Ⅱ";
+    videoPlayToggle.setAttribute("aria-label","Pause video");
+   }).catch(error=>console.warn("February video autoplay was blocked.",error));
+  }
+  if(!isFebruaryMonth){
+  $("artPageMonth").innerHTML=title;
   $("artworkTitle").textContent=month.title;$("artistCredit").textContent=month.artist;
   $("ageCategory").textContent=month.age;$("quoteText").textContent=month.quote;
   const frame=$("artworkFrame"),image=$("artworkImage");
@@ -363,6 +365,7 @@ function showPage(nextPage){
   $("pageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("monthPageNumber").textContent=`${String(pageIndex+1).padStart(2,"0")} / ${TOTAL_PAGES}`;
   $("nextBtn").textContent=`View ${month.name} Calendar ›`;
+  }
   $("monthNextBtn").textContent=monthIndex===11?"Back to Cover ›":"Next month ›";
   $("monthPrevBtn").textContent=`‹ ${month.name} Artwork`;
   if(isMonth)buildCalendar(monthIndex);
@@ -378,37 +381,31 @@ $("exploreBtn").addEventListener("click",()=>showPage(1));
 $("homeLink").addEventListener("click",event=>{event.preventDefault();showPage(0);});
 $("prevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("nextBtn").addEventListener("click",()=>showPage(pageIndex+1));
+$("februaryPrevBtn").addEventListener("click",()=>showPage(pageIndex-1));
+$("februaryNextBtn").addEventListener("click",()=>showPage(pageIndex+1));
+videoPlayToggle.addEventListener("click",async()=>{
+ if(februaryVideo.paused){
+  try{await februaryVideo.play();}catch(error){console.warn("February video could not be played.",error);}
+ }else februaryVideo.pause();
+});
+februaryVideo.addEventListener("play",()=>{
+ videoPlayToggle.textContent="Ⅱ";videoPlayToggle.setAttribute("aria-label","Pause video");
+});
+februaryVideo.addEventListener("pause",()=>{
+ videoPlayToggle.textContent="▶";videoPlayToggle.setAttribute("aria-label","Play video");
+});
+$("videoFullscreenBtn").addEventListener("click",async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(februaryVideo.requestFullscreen)await februaryVideo.requestFullscreen();
+  else if(februaryVideo.webkitEnterFullscreen)februaryVideo.webkitEnterFullscreen();
+ }catch(error){console.warn("Video full screen is not available.",error);}
+});
 $("monthPrevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("monthNextBtn").addEventListener("click",()=>showPage(pageIndex===24?0:pageIndex+1));
 $("fullBtn").addEventListener("click",async()=>{
  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
  catch(error){console.warn("Fullscreen is not available.",error);}
-});
-musicToggle.addEventListener("click",async()=>{
- if(loadedAudioMonth<0)return;
- if(monthAudio.paused){
-  try{
-   await monthAudio.play();
-   musicToggle.setAttribute("aria-pressed","true");
-   musicToggle.textContent="Ⅱ";
-   const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
-   musicToggle.title=`Pause ${month.name}: ${theme?.music||"soft instrumental"}`;
-   musicToggle.setAttribute("aria-label",musicToggle.title);
-  }catch(error){
-   console.warn("Monthly music could not be played.",error);
-   musicToggle.setAttribute("aria-pressed","false");
-  }
- }else{
-  monthAudio.pause();
-  musicToggle.setAttribute("aria-pressed","false");
-  musicToggle.textContent="♫";
-  const month=MONTHS[loadedAudioMonth],theme=MONTH_THEMES[month.name];
-  musicToggle.title=`Play ${month.name}: ${theme?.music||"soft instrumental"}`;
-  musicToggle.setAttribute("aria-label",musicToggle.title);
- }
-});
-monthAudio.addEventListener("ended",()=>{
- musicToggle.setAttribute("aria-pressed","false");musicToggle.textContent="♫";
 });
 const installModal=$("installModal");
 function openInstallHelp(){installModal.hidden=false;document.body.classList.add("modal-open");}
@@ -492,3 +489,4 @@ if (
   });
 }
 showPage(0);
+
