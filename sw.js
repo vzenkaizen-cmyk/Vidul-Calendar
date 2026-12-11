@@ -8,7 +8,7 @@ const CACHE_NAME = "vidullanka-calendar-2027-v13";
 const CACHE_PREFIX = "vidullanka-calendar-";
 
 const APP_FILES = [
-  "./",
+  "./", 
   "./index.html",
   "./styles.css",
   "./script.js",
