@@ -1,0 +1,2142 @@
+:root{
+  --green:#087d50;--deep:#07543f;--leaf:#4eaa43;--mint:#e8f5eb;--sky:#e9f6fa;
+  --ink:#183f35;--muted:#78958a;--gold:#efa14a;--paper:#fffefa;--line:#dcebe2;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#f3f8f5
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 4% 12%,#d9f1df 0,transparent 26%),radial-gradient(ellipse at 96% 80%,#d9eff8 0,transparent 28%),linear-gradient(135deg,#f8fbf8,#edf7f4)}
+button{font:inherit;cursor:pointer}
+.app-shell{width:min(1600px,100%);height:100vh;min-height:650px;margin:auto;padding:10px 20px 6px;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:62px;flex:0 0 62px;display:flex;align-items:center;gap:18px;padding:0 10px 8px;border-bottom:1px solid #dcebe3}
+.brand{display:flex;align-items:center;min-width:0}.brand img{width:178px;max-height:48px;object-fit:contain;object-position:left center}
+.header-title{margin-left:auto;display:flex;flex-direction:column;gap:4px;text-align:right;color:var(--deep);letter-spacing:.15em;font-size:10px}
+.header-title span{font-size:8px;color:#78978b;letter-spacing:.19em}
+.top-actions{display:flex;gap:8px;margin-left:8px}
+.round-control{width:40px;height:40px;border:1px solid #d4e8db;border-radius:50%;background:#fff;color:var(--deep);font-size:21px;box-shadow:0 4px 13px #174c3210;transition:.2s}
+.round-control:hover,.round-control[aria-pressed="true"]{background:#e6f5e9;border-color:#9ccbaa;transform:translateY(-2px)}
+.install-control{font-size:25px;font-weight:400}
+.calendar-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:15px;padding:12px 0 7px}
+.viewer{min-width:0;min-height:0;display:flex;align-items:stretch}
+.calendar-card{width:100%;height:100%;min-height:0;position:relative;overflow:hidden;border:1px solid #e0ece4;border-radius:20px;background:var(--paper);box-shadow:0 12px 38px #1c50331b;animation:card-enter .4s ease}
+@keyframes card-enter{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cover-page{height:100%;min-height:0;position:relative;display:grid;grid-template-columns:54% 46%;overflow:hidden;background:linear-gradient(125deg,#f4fbf2,#fff 53%,#eff9f7)}
+.cover-art-panel{position:relative;overflow:hidden;min-height:0;background:#dff1e4}
+.cover-art-panel img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;animation:cover-pan 22s ease-in-out infinite alternate;transform-origin:center}
+@keyframes cover-pan{from{transform:scale(1.02) translateX(-.4%)}to{transform:scale(1.12) translateX(1.5%)}}
+.cover-art-panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#f9fcf7 100%);pointer-events:none}
+.art-glow{position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 42%,#ffffff30 50%,transparent 58%);transform:translateX(-100%);animation:cover-shine 13s ease-in-out infinite;pointer-events:none}
+@keyframes cover-shine{0%,35%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+.cover-copy-panel{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:38px clamp(22px,3.4vw,52px) 30px 12px}
+.cover-year{position:absolute;right:32px;top:20px;font:italic 42px Georgia,serif;color:#16834d}
+.eyebrow{margin:0 0 9px;color:var(--green);font-size:9px;font-weight:850;letter-spacing:.19em}
+.cover-copy-panel h1{font:700 clamp(38px,4.8vw,68px)/.98 Georgia,serif;color:#075b43;letter-spacing:-.05em;margin:0 0 17px}
+.cover-copy-panel h1 em{display:block;color:#ed7d20;font-weight:400}
+.title-accent{height:5px;width:82px;border-radius:8px;background:linear-gradient(90deg,#60b948,#efb44d,#38a9a0);margin:0 0 18px}
+.cover-copy-panel h2{font:700 clamp(18px,2vw,26px) Georgia,serif;color:#155c48;margin:0 0 8px}
+.cover-theme{font:italic 16px Georgia,serif;color:#315e4e;margin:0 0 10px}
+.cover-description{font-size:11px;line-height:1.55;color:#759087;max-width:350px;margin:0 0 20px}
+.primary-btn{border:0;border-radius:26px;padding:11px 22px;background:linear-gradient(110deg,#07854e,#00643e);color:#fff;font-size:13px;font-weight:750;box-shadow:0 7px 17px #087d5033;transition:.2s}
+.primary-btn span{font-size:19px;margin-left:12px}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #087d5040}
+.cover-install-link{border:0;background:transparent;color:#26764c;font-size:10px;font-weight:700;padding:12px 2px 0;text-decoration:underline;text-underline-offset:3px}
+.cover-leaf{position:absolute;z-index:2;color:#77ba55;opacity:.65;pointer-events:none}.leaf-a{font-size:40px;right:5%;bottom:8%;animation:leaf-float 7s ease-in-out infinite}.leaf-b{font-size:24px;left:48%;top:8%;animation:leaf-float 9s ease-in-out infinite reverse}
+@keyframes leaf-float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-12px) rotate(12deg)}}
+.month-sidebar{min-width:0;display:flex;flex-direction:column;padding:12px 11px 10px;border:1px solid #e0ece4;border-radius:20px;background:#ffffffdf;box-shadow:0 12px 35px #1c503317;min-height:0;overflow:hidden}
+.sidebar-heading{display:flex;align-items:center;gap:10px;padding:11px 13px;margin-bottom:10px;border-radius:12px;background:linear-gradient(110deg,#178a49,#00663d);color:white;font-size:18px;box-shadow:0 5px 13px #0c75402a}
+.sidebar-calendar-icon{font-size:23px}.month-navigation{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.month-tab{width:100%;min-height:34px;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 11px;border:1px solid #a9d0ac;border-radius:11px;background:#fff;color:#174c31;font-weight:700;font-size:12px;transition:background .2s,border .2s,transform .2s,box-shadow .2s}
+.month-tab:hover{background:#eef8ed;transform:translateX(2px);box-shadow:0 4px 12px #1c7b3212}.month-tab.active{background:linear-gradient(100deg,#28a92c,#078043);color:white;border-color:#128644;box-shadow:0 5px 12px #148a3a2a}
+.tab-icon{width:19px;text-align:center;font-size:17px;color:#54a947}.month-tab.active .tab-icon{color:white}
+.sidebar-bottom{border-top:1px solid #e0eee5;margin-top:9px;padding:9px 3px 0;display:flex;flex-direction:column;align-items:center;gap:4px;color:#8ba399;font-size:7px;letter-spacing:.15em;text-align:center}
+.sidebar-year{font:italic 22px Georgia;color:#14804b;letter-spacing:0}.sidebar-install{margin-top:5px;border:1px solid #b8d8c2;border-radius:16px;padding:6px 13px;background:#f2faf4;color:#1c7546;font-size:9px;font-weight:800}
+.sound-note{text-align:center;font-size:9px;color:#82998f;margin:0 0 4px;min-height:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-footer{text-align:center;border-top:1px solid #deebe4;padding:5px 0 0;color:#93a79d;font-size:8px;flex:0 0 17px}
+
+/* Each month is deliberately arranged to fit in the visible calendar card. */
+.month-page{height:100%;min-height:0;padding:14px 24px 10px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(135deg,#fffefa,#f5fbf6)}
+.month-page-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.month-page-header .eyebrow{font-size:8px;margin-bottom:4px}.month-page-header h1{font:700 clamp(28px,3vw,39px) Georgia,serif;color:#075b43;margin:0}.month-page-header h1 small{font:400 17px Arial;color:#7eaa98;margin-left:6px}
+.month-mark{display:flex;flex-direction:column;align-items:flex-end;font:italic 24px Georgia;color:#17834e}.month-mark span{font:800 7px Arial;letter-spacing:.18em;color:#8aa99b}
+.month-feature{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(210px,.8fr);gap:13px;margin:10px 0 9px;min-height:0;flex:0 0 205px}
+.artwork-frame{height:205px;min-height:0;position:relative;overflow:hidden;border:6px solid white;border-radius:12px;background:linear-gradient(135deg,#d9f1e2,#d9eef7);box-shadow:0 6px 20px #214e3718;isolation:isolate}
+.artwork-frame img{display:none;width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transform-origin:center;will-change:transform}.artwork-frame.has-image img{display:block}
+.artwork-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;text-align:center;color:#39796a;background:radial-gradient(circle at 18% 20%,#ffffffb8 0 12%,transparent 28%),radial-gradient(circle at 80% 80%,#ffffffb8 0 12%,transparent 28%)}
+.artwork-placeholder[hidden]{display:none}.placeholder-leaf{font-size:32px;color:#e6a64a;animation:leaf-float 4s ease-in-out infinite}.artwork-placeholder strong{font:700 21px Georgia,serif}.artwork-placeholder span{font-size:11px}.artwork-placeholder small{font-size:9px;color:#70998d}
+.artwork-label{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:8px;padding:7px 9px;background:#064a39dd;color:white;font-size:7px;letter-spacing:.1em}
+.artwork-shimmer{position:absolute;z-index:3;inset:-30%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#ffffff35 50%,transparent 58%);transform:translateX(-100%);animation:art-shimmer 14s ease-in-out infinite}@keyframes art-shimmer{0%,40%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
+.artwork-frame:before{content:"";position:absolute;z-index:2;width:100px;height:100px;border-radius:50%;top:-42px;right:-30px;background:#ffffff35;filter:blur(8px);animation:glow-drift 8s ease-in-out infinite alternate;pointer-events:none}@keyframes glow-drift{from{transform:translate(-20px,5px) scale(.8)}to{transform:translate(12px,25px) scale(1.25)}}
+.motion-drift img{animation:art-drift 17s ease-in-out infinite alternate}@keyframes art-drift{from{transform:scale(1.015) translate(-.5%,0)}to{transform:scale(1.10) translate(.7%,-.7%)}}
+.motion-float img{animation:art-float 12s ease-in-out infinite alternate}@keyframes art-float{from{transform:scale(1.04) translateY(1%)}to{transform:scale(1.08) translateY(-1.4%)}}
+.motion-sway img{animation:art-sway 14s ease-in-out infinite alternate}@keyframes art-sway{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.08) translateX(1%)}}
+.motion-zoom img{animation:art-zoom 19s ease-in-out infinite alternate}@keyframes art-zoom{from{transform:scale(1)}to{transform:scale(1.13)}}
+.motion-pan img{animation:art-pan 16s ease-in-out infinite alternate}@keyframes art-pan{from{transform:scale(1.08) translateX(1.2%)}to{transform:scale(1.08) translateX(-1.2%)}}
+.artist-panel{border:1px solid #d9eadf;border-radius:12px;padding:11px 13px;background:linear-gradient(145deg,#f0f8f0,#f7fbf7);display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden}
+.artist-panel>.eyebrow{font-size:7px;line-height:1.35;margin-bottom:5px}.artist-panel h2{font:700 19px/1.08 Georgia,serif;color:#145b46;margin:0 0 7px}
+.artist-info{display:flex;flex-direction:column;gap:2px;border-top:1px solid #dbe9df;padding:5px 0}.artist-info span{font-size:7px;letter-spacing:.14em;color:#7e9b8d}.artist-info strong{font-size:10px;color:#315b49}
+.art-quote{position:relative;margin:6px 0 5px;padding:7px 8px 6px 17px;border-left:2px solid #e7ad57;background:#fff9ed;border-radius:0 7px 7px 0;min-height:0}
+.quote-mark{position:absolute;left:5px;top:2px;font:700 20px Georgia;color:#d99542}.art-quote p{font:italic 10px/1.35 Georgia,serif;color:#456b58;margin:0 0 3px}.art-quote cite{font:700 6px Arial,sans-serif;letter-spacing:.08em;color:#a87942;font-style:normal}
+.music-control-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0 4px}.month-music-btn{border:1px solid #b9d9c4;border-radius:16px;background:#fff;color:#1b7548;padding:5px 9px;font-size:8px;font-weight:800}.month-music-btn[aria-pressed="true"]{background:#e3f5e8;border-color:#64b47b}.music-caption{font-size:7px;color:#8ba397}
+.motion-indicator{display:flex;align-items:center;gap:5px;color:#438b57;font-size:7px;margin-top:auto}.pulse-dot{width:6px;height:6px;border-radius:50%;background:#36aa58;box-shadow:0 0 0 0 #36aa5860;animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 6px #36aa5800}100%{box-shadow:0 0 0 0 #36aa5800}}
+.dates-panel{border-top:1px solid var(--line);padding-top:7px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.dates-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex:0 0 auto}.dates-heading .eyebrow{font-size:7px;margin-bottom:2px}.dates-heading strong{font-size:10px;letter-spacing:.13em;color:#075b43}.dates-heading>span{font:italic 11px Georgia;color:#91b3a4}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(22px,1fr);gap:3px;flex:1 1 auto;min-height:0}
+.weekday,.date-cell{display:flex;align-items:center;justify-content:center;border-radius:4px;position:relative;min-height:0}
+.weekday{background:#eaf4ed;color:#668b79;font-weight:800;font-size:8px}.date-cell{background:#fff;border:1px solid #edf2ed;color:#355b4a;font-size:14px;font-weight:650;flex-direction:column;gap:0}
+.date-cell.weekend{background:#f7f5ed;color:#9a7860}.date-cell.holiday{background:#fff0df;border-color:#efd2ad;color:#9a5529}.date-cell.empty{background:transparent;border-color:transparent}
+.date-markers{display:flex;gap:2px;align-items:center;justify-content:center;font-size:7px;line-height:1;color:#b56b2e;font-weight:900}.date-cell.weekend .date-markers{color:#8e9b79}.date-cell .poya-marker{color:#8b62ad}
+.holiday-legend{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;flex:0 0 auto;padding:6px 1px 2px;color:#748f82;font-size:7px}.holiday-legend span{white-space:nowrap}.holiday-legend b{font-size:10px;color:#a65e2b;margin-right:2px}.holiday-legend span:last-child b{color:#8b62ad}
+.holiday-list{display:flex;flex-wrap:wrap;gap:3px;flex:0 0 auto;max-height:30px;overflow:hidden;padding-bottom:2px}.holiday-chip{font-size:7px;color:#8b5b32;background:#fff4e8;border:1px solid #f1ddc5;border-radius:9px;padding:3px 5px;white-space:nowrap}
+.page-controls{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:4px;flex:0 0 auto}.page-controls>span{font-size:8px;font-weight:800;letter-spacing:.12em;color:#78958a}.page-btn{border:1px solid #cfe2d5;border-radius:18px;padding:6px 12px;background:#fff;color:#246345;font-size:8px;font-weight:700}.page-btn:hover,.next-page-btn{background:#087d50;color:white;border-color:#087d50}
+.install-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#082d22a8;backdrop-filter:blur(5px)}.install-modal[hidden]{display:none}.install-dialog{width:min(470px,100%);position:relative;border-radius:18px;padding:27px;background:#fffefa;box-shadow:0 20px 70px #001d1440;color:#234b3b}.install-close{position:absolute;right:12px;top:9px;border:0;background:transparent;font-size:26px;color:#6f8b7c}.install-dialog-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e7f5e9;color:#087d50;font-size:27px}.install-dialog h2{font:700 23px Georgia,serif;color:#075b43;margin:13px 0}.install-instructions p{font-size:12px;line-height:1.55;color:#557267}.install-hint{padding:10px;border-radius:9px;background:#f0f8f1;color:#46735a!important}
+[hidden]{display:none!important}
+@media(max-height:720px) and (min-width:761px){
+ .app-shell{min-height:0;padding-top:6px}.topbar{height:54px;flex-basis:54px}.calendar-layout{padding-top:8px;gap:10px;grid-template-columns:minmax(0,1fr) 235px}.month-sidebar{padding:9px}.sidebar-heading{padding:8px 10px;margin-bottom:7px;font-size:16px}.month-navigation{gap:4px}.month-tab{min-height:29px;padding:4px 9px;font-size:11px}.sidebar-bottom{padding-top:6px}.month-page{padding:10px 18px 7px}.month-feature{flex-basis:174px;margin:7px 0}.artwork-frame{height:174px}.artist-panel{padding:8px 10px}.artist-panel h2{font-size:17px}.artist-info{padding:3px 0}.art-quote{margin:3px 0;padding:5px 7px 4px 15px}.art-quote p{font-size:9px}.music-control-row{margin:2px 0}.calendar-grid{grid-auto-rows:minmax(19px,1fr);gap:2px}.date-cell{font-size:12px}.holiday-legend{padding-top:4px;gap:9px}.holiday-list{max-height:24px}.page-controls{margin-top:3px;padding-top:2px}
+}
+@media(max-width:900px) and (min-width:701px){.calendar-layout{grid-template-columns:minmax(0,1fr) 210px;gap:10px}.month-page{padding:12px 15px 8px}.month-feature{grid-template-columns:minmax(0,1.35fr) minmax(185px,.85fr);gap:9px}.artist-panel{padding:8px}.art-quote p{font-size:9px}.month-tab{font-size:10px}.brand img{width:150px}}
+@media(max-width:700px){
+ body{overflow-y:auto}.app-shell{height:auto;min-height:100vh;padding:7px;overflow:visible}.topbar{height:54px;flex-basis:54px;gap:6px;padding:0 3px 7px}.brand img{width:125px;max-height:40px}.header-title{font-size:7px;letter-spacing:.06em}.header-title span{font-size:6px;letter-spacing:.08em}.top-actions{gap:4px;margin-left:2px}.round-control{width:33px;height:33px;font-size:17px}
+ .calendar-layout{display:flex;flex-direction:column;padding-top:8px}.viewer{order:1}.calendar-card{height:auto;min-height:0;border-radius:15px}.cover-page{min-height:650px;display:flex;flex-direction:column}.cover-art-panel{min-height:255px;height:40%;flex:1}.cover-art-panel:after{background:linear-gradient(180deg,transparent 75%,#f9fcf7 100%)}.cover-copy-panel{padding:17px 20px 24px;align-items:center;text-align:center}.cover-year{top:10px;right:15px;font-size:30px}.cover-copy-panel h1{font-size:42px}.cover-copy-panel h2{font-size:20px}.cover-description{margin-bottom:13px}
+ .month-page{height:auto;min-height:0;padding:14px 11px 10px;overflow:visible}.month-page-header h1{font-size:29px}.month-mark{font-size:20px}.month-feature{grid-template-columns:1fr;flex:0 0 auto;gap:8px;margin:10px 0}.artwork-frame{height:225px}.artist-panel{padding:12px}.artist-panel h2{font-size:20px}.artist-info{padding:7px 0}.art-quote p{font-size:11px}.dates-panel{flex:0 0 auto;overflow:visible}.calendar-grid{grid-auto-rows:34px;gap:3px}.weekday{font-size:8px}.date-cell{font-size:14px}.holiday-legend{gap:9px;font-size:7px}.holiday-list{max-height:none}.page-controls{margin-top:10px;padding-top:8px}.month-sidebar{order:2;min-height:0;padding:10px;border-radius:15px}.sidebar-heading{font-size:15px;padding:8px 12px;margin-bottom:8px}.month-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.month-tab{min-height:34px;padding:6px 7px;font-size:10px;gap:5px;justify-content:center}.tab-icon{font-size:14px;width:auto}.sidebar-bottom{display:none}.sound-note{white-space:normal;line-height:1.4;margin:5px}.site-footer{padding:7px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* 2027 calendar refresh: separate artwork and full-page month views */
+[hidden]{display:none!important}
+.app-shell{height:100dvh;min-height:620px;padding:8px 16px 6px;overflow:hidden}
+.topbar{flex:0 0 54px;height:54px;padding-bottom:6px}
+.calendar-layout{padding:9px 0 5px;grid-template-columns:minmax(0,1fr) 250px;gap:12px;min-height:0}
+.calendar-card{border-radius:18px}
+.month-sidebar{padding:10px;overflow:hidden}
+.month-navigation{overflow-y:auto;overscroll-behavior:contain;padding-right:3px;gap:5px;scrollbar-width:thin}
+.month-tab{flex:0 0 34px;min-height:34px;padding:5px 10px}
+.sidebar-bottom{flex:0 0 auto;padding-top:6px;margin-top:6px;gap:2px}
+.sidebar-year{font-size:20px;line-height:1.1}
+.sidebar-bottom>span:nth-child(2){font-size:6px;line-height:1.3}
+.sidebar-install{margin-top:3px;padding:6px 12px;white-space:nowrap}
+.site-footer{flex:0 0 15px;padding-top:3px}
+.artwork-page,.month-page{height:100%;min-height:0;padding:18px 28px 14px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(135deg,#fffefa,#f3faf5)}
+.page-heading,.month-page-header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.page-heading .eyebrow,.month-page-header .eyebrow{font-size:9px;margin-bottom:5px}
+.page-heading h1,.month-page-header h1{font:700 clamp(30px,3.4vw,48px) Georgia,serif;color:#075b43;margin:0}
+.page-heading h1 small,.month-page-header h1 small{font:400 19px Arial;color:#7eaa98;margin-left:7px}
+.month-mark{font-size:25px;white-space:nowrap}
+.artwork-stage{position:relative;flex:1 1 auto;min-height:0;margin:16px 0 10px;border:7px solid #fff;border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#dff2e6,#e4f3f7);box-shadow:0 7px 24px #214e3718;display:flex;align-items:center;justify-content:center}
+.artwork-stage img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1}
+.artwork-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;text-align:center;color:#39796a}
+.artwork-placeholder strong{font:700 clamp(22px,3vw,34px) Georgia,serif}
+.artwork-placeholder span:not(.placeholder-leaf){font-size:13px}
+.artwork-placeholder small{font-size:11px}
+.artwork-caption{flex:0 0 auto;display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2fr);gap:20px;align-items:center;padding:9px 14px;background:#f0f8f1;border:1px solid #dcebe0;border-radius:11px}
+.artwork-caption-title>span{font-size:8px;letter-spacing:.16em;color:#16804e;font-weight:800}
+.artwork-caption-title h2{font:700 clamp(16px,1.7vw,22px) Georgia,serif;color:#145b46;margin:4px 0 0}
+.artwork-meta{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;align-items:center}
+.artwork-meta>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.artwork-meta>div span{font-size:7px;letter-spacing:.14em;color:#7e9b8d}
+.artwork-meta>div strong{font-size:10px;color:#315b49;overflow-wrap:anywhere}
+.artwork-meta blockquote{margin:0;padding-left:12px;border-left:2px solid #e7ad57}
+.artwork-meta blockquote p{font:italic 11px/1.35 Georgia,serif;color:#456b58;margin:0}
+.page-controls{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.page-controls>span{font-size:10px;font-weight:800;letter-spacing:.15em;color:#668d7b}
+.page-btn{border:1px solid #c8dfd0;border-radius:22px;padding:8px 15px;background:#fff;color:#176c48;font-size:11px;font-weight:750;white-space:nowrap}
+.next-page-btn{background:#07804c;color:white;border-color:#07804c}
+.month-page{padding:18px 28px 14px}
+.month-page-header{padding-bottom:10px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:34px repeat(6,minmax(0,1fr));gap:5px;flex:1 1 auto;min-height:0}
+.weekday{display:flex;align-items:center;justify-content:center;background:#e7f3eb;border-radius:7px;color:#397b61;font-size:11px;font-weight:850;letter-spacing:.08em}
+.date-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:0;border:1px solid #dcebe2;border-radius:8px;background:#fff;color:#174c31}
+.date-cell.weekend{background:#f6f5ed}
+.date-cell.holiday{background:#fff0df;border-color:#efc18d}
+.date-cell.poya-day{background:#ffebd5;border:2px solid #e7a45e}
+.date-cell.empty{background:transparent;border-color:transparent}
+.date-number{font:700 clamp(19px,2.3vw,32px)/1 Arial,sans-serif;color:#174c31;font-variant-numeric:tabular-nums}
+.date-cell.holiday .date-number,.date-cell.poya-day .date-number{color:#a64e12}
+.date-markers{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:900;color:#bf7b2e;line-height:1}
+.date-markers .poya-marker{color:#d66b16;font-size:13px}
+.holiday-section{flex:0 0 auto;padding-top:12px}
+.holiday-section h2{font:700 15px Georgia,serif;color:#145b46;margin:0 0 8px}
+.holiday-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px;max-height:92px;overflow-y:auto}
+.holiday-item{display:flex;align-items:center;gap:9px;min-width:0;padding:7px 9px;border:1px solid #e8d7bd;border-radius:7px;background:#fffaf2;color:#6d553a;font-size:10px;line-height:1.25}
+.holiday-item.poya-holiday{background:#fff1df;border-color:#e9b16f;color:#8b4a16}
+.holiday-day{flex:0 0 30px;font-size:16px;color:#a65c1d;font-variant-numeric:tabular-nums}
+.holiday-legend{display:flex;flex-wrap:wrap;gap:13px;padding:8px 0 0;color:#718c80;font-size:9px}
+.holiday-legend b{color:#d18b37;margin-right:3px}
+.month-page .page-controls{padding-top:8px}
+.install-modal{position:fixed;z-index:1000;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#092e25a8;backdrop-filter:blur(5px)}
+.install-modal[hidden]{display:none!important}
+.install-dialog{position:relative;width:min(470px,100%);max-height:90vh;overflow-y:auto;padding:28px;border-radius:20px;background:#fffefa;box-shadow:0 20px 60px #092e2540}
+.install-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#668b7b;font-size:27px}
+.install-dialog-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#e5f4e9;color:#07804c;font-size:27px}
+.install-dialog h2{font:700 24px/1.12 Georgia,serif;color:#075b43;margin:14px 0}
+.install-instructions p{font-size:12px;line-height:1.6;color:#58786a;margin:10px 0}
+.install-hint{padding:12px;border-radius:10px;background:#eff7f0}
+@media(max-width:850px){
+ .app-shell{height:auto;min-height:100dvh;overflow:visible;padding:8px 10px}
+ .calendar-layout{grid-template-columns:1fr;grid-template-rows:minmax(620px,78vh) auto}
+ .month-sidebar{order:2;max-height:none}
+ .month-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+ .month-tab{min-width:0;font-size:11px}
+ .sidebar-bottom{padding-top:9px}
+ .viewer{min-height:620px}
+}
+@media(max-width:600px){
+ .topbar{gap:8px}.brand img{width:130px}.header-title{font-size:8px}
+ .calendar-layout{grid-template-rows:minmax(600px,75vh) auto}
+ .artwork-page,.month-page{padding:13px 12px 10px}
+ .page-heading h1,.month-page-header h1{font-size:29px}
+ .month-mark{font-size:18px}.month-mark span{font-size:6px}
+ .artwork-caption{grid-template-columns:1fr;gap:7px;padding:9px}
+ .artwork-meta{grid-template-columns:1fr 1fr;gap:8px}
+ .artwork-meta blockquote{grid-column:1/-1}
+ .calendar-grid{gap:3px;grid-template-rows:28px repeat(6,minmax(0,1fr))}
+ .weekday{font-size:8px}
+ .date-number{font-size:clamp(15px,4vw,23px)}
+ .date-markers{font-size:8px;gap:2px}
+ .holiday-list{grid-template-columns:1fr 1fr;max-height:100px}
+ .holiday-item{font-size:9px;padding:6px}
+ .holiday-legend{gap:7px;font-size:8px}
+ .page-btn{padding:7px 10px;font-size:10px}
+}
+@media(max-height:760px) and (min-width:851px){
+ .app-shell{min-height:560px}
+ .calendar-layout{grid-template-columns:minmax(0,1fr) 235px}
+ .artwork-page,.month-page{padding-top:12px;padding-bottom:9px}
+ .artwork-stage{margin:10px 0 7px}
+ .artwork-caption{padding:7px 12px}
+ .holiday-section{padding-top:7px}
+ .holiday-list{max-height:70px}
+}
+
+/* Final refinements: compact all-month navigation, clean artwork pages and stable date cells */
+.month-sidebar{overflow:hidden}
+.month-navigation{overflow:hidden!important;overscroll-behavior:contain;padding:0!important;gap:4px!important;flex:1 1 auto;min-height:0}
+.month-tab{flex:1 1 0!important;min-height:27px!important;height:auto;padding:3px 9px!important;font-size:11px}
+.sidebar-heading{flex:0 0 auto}
+.sidebar-bottom{flex:0 0 auto}
+.music-toggle{font-family:Georgia,serif;font-size:22px;line-height:1;color:#087d50}
+.music-toggle[aria-pressed="true"]{background:#e4f5e8;border-color:#8bc59d;color:#075b43}
+.music-toggle[hidden]{display:none!important}
+.artwork-page{padding:10px 22px 10px!important;gap:8px}
+.artwork-page .artwork-stage{flex:1 1 auto;min-height:0;margin:0;border:0;border-radius:12px;background:transparent;box-shadow:none}
+.artwork-page .artwork-stage img{object-fit:contain;animation:artwork-gentle-motion 18s ease-in-out infinite alternate;transform-origin:center center}
+@keyframes artwork-gentle-motion{0%{transform:scale(1.005) translate3d(-.25%,.15%,0)}100%{transform:scale(1.035) translate3d(.25%,-.25%,0)}}
+.artwork-page .artwork-placeholder{border-radius:12px;background:linear-gradient(135deg,#e8f5ec,#e8f3f7)}
+.artwork-page .artwork-placeholder span:not(.placeholder-leaf){font:italic 13px Georgia,serif;color:#709487}
+.artwork-page .artwork-caption{padding:7px 12px;grid-template-columns:1fr;gap:0;background:#f7faf6}
+.artwork-page .artwork-meta{grid-template-columns:minmax(110px,.8fr) minmax(110px,.8fr) minmax(180px,2fr);gap:12px}
+.artwork-page .artwork-meta>div{gap:2px}
+.artwork-page .artwork-meta>div span{font-size:7px}
+.artwork-page .artwork-meta>div strong{font-size:9px}
+.artwork-page .artwork-meta blockquote{padding-left:9px}
+.artwork-page .artwork-meta blockquote p{font-size:10px}
+.artwork-page .page-controls{padding-top:2px}
+.month-page-header{min-height:48px}
+.month-page-header .eyebrow{display:none}
+.calendar-grid{grid-template-rows:30px repeat(6,minmax(0,1fr));gap:4px}
+.date-cell{display:grid!important;grid-template-rows:minmax(0,1fr) 9px;align-items:center;justify-items:center;justify-content:stretch;gap:0!important;padding:1px 2px;overflow:hidden;line-height:1}
+.date-number{display:block;align-self:center;justify-self:center;font-size:clamp(17px,2.05vw,29px);line-height:.95!important;margin:0!important;padding:0!important;font-variant-numeric:tabular-nums}
+.date-markers{display:flex;align-items:center;justify-content:center;align-self:center;justify-self:center;width:100%;height:9px;min-height:9px;overflow:hidden;font-size:8px;line-height:9px!important;gap:4px;margin:0;padding:0}
+.date-markers span{display:inline-block;line-height:9px}
+.holiday-section{padding-top:7px}
+.holiday-section h2{margin-bottom:5px;font-size:13px}
+.holiday-list{max-height:48px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px}
+.holiday-item{min-height:22px;padding:4px 7px;font-size:9px}
+.holiday-day{font-size:13px}
+.holiday-legend{padding-top:5px;gap:10px;font-size:8px}
+.month-page .page-controls{padding-top:5px}
+@media(max-height:760px) and (min-width:701px){
+ .month-sidebar{padding:8px}
+ .sidebar-heading{padding:7px 10px;margin-bottom:6px;font-size:15px}
+ .month-navigation{gap:3px!important}
+ .month-tab{min-height:24px!important;font-size:10px;padding:2px 8px!important}
+ .sidebar-bottom{padding-top:4px;margin-top:4px}
+ .sidebar-year{font-size:17px}
+ .sidebar-bottom>span:nth-child(2){font-size:5px}
+ .sidebar-install{padding:4px 10px;font-size:8px}
+ .month-page{padding-top:9px!important;padding-bottom:7px!important}
+ .month-page-header{min-height:42px}
+ .calendar-grid{grid-template-rows:26px repeat(6,minmax(0,1fr));gap:3px}
+ .date-number{font-size:clamp(16px,1.8vw,25px)}
+ .holiday-section{padding-top:4px}
+ .holiday-list{max-height:40px}
+ .holiday-legend{padding-top:3px}
+ .page-controls{margin-top:2px}
+}
+@media(max-width:700px){
+ .calendar-layout{display:flex;flex-direction:column}
+ .month-sidebar{order:0;width:100%;padding:8px;max-height:none}
+ .sidebar-heading{font-size:14px;padding:7px 10px;margin-bottom:7px}
+ .month-navigation{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important;overflow:visible!important}
+ .month-tab{min-height:30px!important;height:30px;padding:4px 5px!important;justify-content:center;font-size:10px;gap:4px}
+ .tab-icon{width:auto;font-size:12px}
+ .sidebar-bottom{display:none}
+ .viewer{order:1;min-height:0}
+ .calendar-card{height:auto;min-height:0}
+ .artwork-page{min-height:68vh;padding:8px!important}
+ .artwork-page .artwork-stage{min-height:48vh}
+ .artwork-page .artwork-meta{grid-template-columns:1fr 1fr;gap:7px}
+ .artwork-page .artwork-meta blockquote{grid-column:1/-1}
+ .month-page{height:auto;min-height:620px;padding:12px 10px 9px!important;overflow:hidden}
+ .month-page-header{min-height:40px}
+ .month-page-header h1{font-size:28px}
+ .calendar-grid{grid-template-rows:27px repeat(6,36px);gap:3px}
+ .date-number{font-size:clamp(15px,4vw,22px)}
+ .date-markers{font-size:7px;gap:2px}
+ .holiday-list{max-height:70px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .holiday-item{font-size:8px;gap:5px;padding:4px}
+ .holiday-day{flex-basis:22px;font-size:12px}
+ .holiday-legend{gap:7px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.artwork-page .artwork-stage img{animation:none!important}}
+.date-cell{grid-template-rows:minmax(0,1fr) auto!important}
+.date-markers:empty{height:0!important;min-height:0!important;line-height:0!important}
+
+
+/* Month calendar artwork background: subtle enough to keep date numbers readable. */
+.month-page{
+  position:relative;
+  background-image:
+    linear-gradient(rgba(255,254,250,.86),rgba(243,250,245,.86)),
+    var(--month-artwork, none);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.month-page .weekday{background:rgba(231,243,235,.88)}
+.month-page .date-cell{
+  background:rgba(255,255,255,.84);
+  text-shadow:0 1px 1px rgba(255,255,255,.75);
+}
+.month-page .date-cell.weekend{background:rgba(246,245,237,.87)}
+.month-page .date-cell.holiday{background:rgba(255,240,223,.91)}
+.month-page .date-cell.poya-day{background:rgba(255,235,213,.94)}
+.month-page .date-cell.empty{background:transparent}
+
+
+/* Strong, visible artwork layer behind the monthly calendar content. */
+.month-page{
+  position:relative !important;
+  isolation:isolate;
+  background:linear-gradient(135deg,#fffefa,#f3faf5) !important;
+}
+.month-page::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:var(--month-artwork);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:.28;
+}
+.month-page > *{
+  position:relative;
+  z-index:1;
+}
+.month-page .weekday{
+  background:rgba(231,243,235,.88) !important;
+}
+.month-page .date-cell{
+  background:rgba(255,255,255,.78) !important;
+}
+.month-page .date-cell.weekend{
+  background:rgba(246,245,237,.82) !important;
+}
+.month-page .date-cell.holiday{
+  background:rgba(255,240,223,.88) !important;
+}
+.month-page .date-cell.poya-day{
+  background:rgba(255,235,213,.91) !important;
+}
+.month-page .date-cell.empty{
+  background:transparent !important;
+}
+
+
+/* =========================================================
+   FINAL ARTWORK FRAME OVERRIDE
+   Fill the complete available artwork area from edge to edge.
+   This affects only the artwork image; all other calendar
+   layout, styling, navigation and functionality stay unchanged.
+   ========================================================= */
+
+#artworkFrame.artwork-stage {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#artworkFrame #artworkImage,
+#artworkFrame.artwork-stage.has-image #artworkImage {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Keep the loading placeholder behind the image and hidden after load. */
+#artworkFrame #artworkPlaceholder {
+  z-index: 2 !important;
+}
+
+#artworkFrame.has-image #artworkPlaceholder {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artworkFrame #artworkImage {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   VIDULLANKA FLORAL + RENEWABLE-ENERGY BACKGROUND
+   Applies only to the artwork page, including the artist,
+   age category, caption and page controls. Existing layout
+   and functionality remain unchanged.
+   ========================================================= */
+
+.artwork-page {
+  position: relative !important;
+  isolation: isolate;
+  background: #eaf7e9 !important;
+}
+
+.artwork-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("./vidullanka-floral-background-light.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+.artwork-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep the original artwork clear while allowing the new background
+   to show around the artwork and through the information section. */
+.artwork-page .artwork-stage {
+  background: rgba(238, 250, 239, 0.16) !important;
+}
+
+/* Artist name, age category and quote area */
+.artwork-page .artwork-caption {
+  background: rgba(255, 255, 247, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow: 0 5px 18px rgba(20, 85, 54, 0.12);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* Navigation controls remain readable over the colorful background. */
+.artwork-page .page-controls .page-btn {
+  background: rgba(255, 255, 250, 0.92);
+  border-color: rgba(39, 124, 77, 0.35);
+}
+
+.artwork-page .page-controls .next-page-btn {
+  background: #07804c;
+  border-color: #07804c;
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .artwork-page::before {
+    background-position: center center;
+  }
+
+  .artwork-page .artwork-caption {
+    background: rgba(255, 255, 247, 0.9) !important;
+  }
+}
+
+
+/* =========================================================
+   LIGHT VIDULLANKA FLORAL BACKGROUND
+   Keeps the decorative background pale so the children's
+   artwork is clearly separated and the metadata stays legible.
+   No calendar layout or functionality is changed.
+   ========================================================= */
+
+.artwork-page {
+  background: #f5fbf5 !important;
+}
+
+.artwork-page::before {
+  background-image: url("./vidullanka-floral-background-light.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  opacity: 1 !important;
+}
+
+/* A clean, soft frame separates the original artwork from the background. */
+.artwork-page .artwork-stage {
+  background: rgba(247, 252, 247, 0.72) !important;
+  border: 7px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 15px !important;
+  box-shadow: 0 7px 24px rgba(33, 78, 55, 0.14) !important;
+}
+
+/* Light frosted information strip for artist, age category and description. */
+.artwork-page .artwork-caption {
+  background: rgba(255, 255, 250, 0.96) !important;
+  border: 1px solid rgba(213, 232, 218, 0.96) !important;
+  box-shadow: 0 4px 14px rgba(20, 85, 54, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep navigation clear against the softened background. */
+.artwork-page .page-controls .page-btn {
+  background: rgba(255, 255, 250, 0.97) !important;
+  border-color: #c8dfd0 !important;
+  color: #176c48 !important;
+}
+
+.artwork-page .page-controls .next-page-btn {
+  background: #07804c !important;
+  border-color: #07804c !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   FINAL ORIGINAL-SIZE ARTWORK DISPLAY
+   Preserve each artwork's natural aspect ratio. The image
+   scales down only when needed to fit the available area;
+   it is never stretched, cropped, or enlarged beyond its
+   source dimensions. Existing background and calendar UI
+   remain unchanged.
+   ========================================================= */
+
+.artwork-page {
+  gap: 8px;
+}
+
+.artwork-page .artwork-stage,
+#artworkFrame.artwork-stage {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+/* Natural image dimensions/aspect ratio; no forced 100% width+height. */
+#artworkFrame #artworkImage,
+#artworkFrame.artwork-stage.has-image #artworkImage {
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  image-rendering: auto !important;
+}
+
+/* Placeholder remains visible only while the image is loading or unavailable. */
+#artworkFrame #artworkPlaceholder {
+  z-index: 2 !important;
+}
+
+#artworkFrame.has-image #artworkPlaceholder {
+  display: none !important;
+}
+
+/* Keep the original pale floral background and the existing caption design. */
+.artwork-page::before {
+  background-image: url("./vidullanka-floral-background-light.png") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 700px) {
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    flex: 1 1 auto !important;
+    min-height: 48vh !important;
+  }
+
+  #artworkFrame #artworkImage,
+  #artworkFrame.artwork-stage.has-image #artworkImage {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artworkFrame #artworkImage {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   PORTRAIT ARTWORK + BOC-STYLE QUOTE REVEAL
+   Final overrides: preserve original image proportions,
+   use a centered portrait presentation, and animate the
+   monthly quote into view. No calendar or user-detail logic
+   is changed.
+   ========================================================= */
+
+.artwork-page {
+  align-items: stretch;
+  gap: 9px;
+}
+
+.artwork-page .artwork-stage,
+#artworkFrame.artwork-stage {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-self: center !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: min(100%, 470px) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  margin: 0 auto !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+  border: 7px solid rgba(255,255,255,.97) !important;
+  border-radius: 15px !important;
+  background: rgba(247,252,247,.78) !important;
+  box-shadow: 0 8px 26px rgba(33,78,55,.15) !important;
+}
+
+/* Keep the source image undistorted and uncropped.
+   Landscape source files will be letterboxed within the portrait frame. */
+#artworkFrame #artworkImage,
+#artworkFrame.artwork-stage.has-image #artworkImage {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 auto !important;
+  transform-origin: center center !important;
+  animation: portrait-artwork-breathe 17s ease-in-out infinite alternate !important;
+  will-change: transform;
+}
+
+@keyframes portrait-artwork-breathe {
+  0%   { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.018) translate3d(0, -2px, 0); }
+}
+
+#artworkFrame.motion-float #artworkImage {
+  animation-duration: 13s !important;
+}
+#artworkFrame.motion-sway #artworkImage {
+  animation-name: portrait-artwork-sway !important;
+  animation-duration: 15s !important;
+}
+#artworkFrame.motion-zoom #artworkImage {
+  animation-duration: 20s !important;
+}
+#artworkFrame.motion-pan #artworkImage {
+  animation-name: portrait-artwork-pan !important;
+  animation-duration: 18s !important;
+}
+#artworkFrame.motion-drift #artworkImage {
+  animation-duration: 17s !important;
+}
+
+@keyframes portrait-artwork-sway {
+  0%   { transform: translate3d(-1px, 0, 0) scale(1); }
+  100% { transform: translate3d(1px, -2px, 0) scale(1.012); }
+}
+@keyframes portrait-artwork-pan {
+  0%   { transform: translate3d(-1px, 0, 0) scale(1.008); }
+  100% { transform: translate3d(1px, -1px, 0) scale(1.018); }
+}
+
+/* Quote enters softly, then receives a short warm shimmer. */
+.artwork-page .artwork-meta blockquote {
+  position: relative;
+  overflow: hidden;
+  transform-origin: left center;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive {
+  animation: quote-arrive 1.15s cubic-bezier(.2,.75,.25,1) both;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive p {
+  animation: quote-text-arrive 1.35s ease-out both;
+}
+.artwork-page .artwork-meta blockquote.quote-arrive::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 35%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(239,190,104,.32), transparent);
+  animation: quote-shimmer 1.5s .25s ease-out both;
+}
+@keyframes quote-arrive {
+  from { opacity: 0; transform: translateY(13px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes quote-text-arrive {
+  0%   { opacity: 0; letter-spacing: .015em; }
+  100% { opacity: 1; letter-spacing: normal; }
+}
+@keyframes quote-shimmer {
+  from { left: -45%; }
+  to   { left: 125%; }
+}
+
+/* Retain artist name, age category and quote in the existing details strip. */
+.artwork-page .artwork-caption {
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 8px 12px !important;
+}
+.artwork-page .artwork-meta {
+  grid-template-columns: minmax(105px,.8fr) minmax(105px,.8fr) minmax(180px,2fr) !important;
+  align-items: center;
+}
+
+@media (min-width: 701px) {
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    max-height: min(68vh, 620px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .artwork-page {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 10px 9px !important;
+    gap: 9px !important;
+  }
+  .artwork-page .artwork-stage,
+  #artworkFrame.artwork-stage {
+    flex: 0 0 auto !important;
+    width: min(100%, 390px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 3 / 4 !important;
+    margin: 0 auto !important;
+  }
+  .artwork-page .artwork-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .artwork-page .artwork-meta blockquote {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #artworkFrame #artworkImage,
+  #artworkFrame.motion-float #artworkImage,
+  #artworkFrame.motion-sway #artworkImage,
+  #artworkFrame.motion-zoom #artworkImage,
+  #artworkFrame.motion-pan #artworkImage,
+  #artworkFrame.motion-drift #artworkImage,
+  .artwork-page .artwork-meta blockquote.quote-arrive,
+  .artwork-page .artwork-meta blockquote.quote-arrive p,
+  .artwork-page .artwork-meta blockquote.quote-arrive::after {
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================
+   BOC-INSPIRED 3D PAGE TURN + PORTRAIT ARTWORK REVEAL
+   These final rules intentionally override older artwork
+   animation declarations and the legacy inline style block.
+   ========================================================== */
+
+/* Give the calendar sheet a real 3D space. */
+#calendarCard {
+  perspective: 1700px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+/* Snapshot of the page being turned away; the next page is
+   already rendered underneath it. */
+#calendarCard > .page-flip-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, filter;
+  background: #fffefa;
+}
+#calendarCard > .page-flip-overlay > section {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  backface-visibility: hidden;
+}
+#calendarCard > .page-flip-overlay.turn-forward {
+  transform-origin: left center;
+  animation: boc-page-turn-forward 820ms cubic-bezier(.55,.04,.25,1) both;
+}
+#calendarCard > .page-flip-overlay.turn-backward {
+  transform-origin: right center;
+  animation: boc-page-turn-backward 820ms cubic-bezier(.55,.04,.25,1) both;
+}
+#calendarCard > .page-flip-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg,
+    rgba(18,48,34,.22) 0%,
+    rgba(255,255,255,.04) 28%,
+    rgba(255,255,255,.46) 49%,
+    rgba(18,48,34,.12) 100%);
+}
+#calendarCard > .page-flip-overlay.turn-forward::after {
+  animation: boc-page-shadow-forward 820ms ease-in-out both;
+}
+#calendarCard > .page-flip-overlay.turn-backward::after {
+  animation: boc-page-shadow-backward 820ms ease-in-out both;
+}
+@keyframes boc-page-turn-forward {
+  0% { transform: rotateY(0deg); filter: brightness(1); }
+  35% { filter: brightness(.93); }
+  100% { transform: rotateY(-108deg); filter: brightness(.78); }
+}
+@keyframes boc-page-turn-backward {
+  0% { transform: rotateY(0deg); filter: brightness(1); }
+  35% { filter: brightness(.93); }
+  100% { transform: rotateY(108deg); filter: brightness(.78); }
+}
+@keyframes boc-page-shadow-forward {
+  0%,100% { opacity: 0; }
+  45% { opacity: .78; }
+}
+@keyframes boc-page-shadow-backward {
+  0%,100% { opacity: 0; }
+  45% { opacity: .78; }
+}
+
+/* Current page softly settles after the old sheet flips away. */
+#calendarCard > #coverPage:not([hidden]),
+#calendarCard > #artworkPage:not([hidden]),
+#calendarCard > #monthPage:not([hidden]) {
+  animation: new-page-settle 560ms ease-out both;
+}
+@keyframes new-page-settle {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
+/* Portrait artwork frame. The original image remains uncropped;
+   a softly blurred version fills the unused space behind it. */
+#artworkPage #artworkFrame.artwork-stage {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 440px) !important;
+  max-width: 440px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 220px !important;
+  max-height: min(65vh, 620px) !important;
+  aspect-ratio: 3 / 4 !important;
+  margin: 8px auto !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 7px solid rgba(255,255,255,.97) !important;
+  border-radius: 18px !important;
+  background: #edf6ed !important;
+  box-shadow: 0 12px 32px rgba(22,73,48,.17) !important;
+}
+#artworkPage #artworkFrame::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -12px;
+  background-image: var(--artwork-backdrop);
+  background-position: center;
+  background-size: cover;
+  filter: blur(15px) saturate(.85);
+  opacity: .40;
+  transform: scale(1.08);
+}
+#artworkPage #artworkFrame::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -40% -70%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 43%, rgba(255,255,255,.56) 50%, transparent 57%);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+#artworkPage #artworkFrame.has-image::after {
+  opacity: 1;
+  animation: artwork-glass-shine 1.65s .45s ease-out both;
+}
+@keyframes artwork-glass-shine {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: .8; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* The main artwork is revealed from top to bottom, then drifts
+   gently. It is never stretched or cropped. */
+#artworkPage #artworkFrame #artworkImage,
+#artworkPage #artworkFrame.artwork-stage.has-image #artworkImage {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+  transform-origin: center center !important;
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  animation: none !important;
+  will-change: clip-path, opacity, transform;
+}
+#artworkPage #artworkFrame #artworkImage.artwork-motion-active {
+  animation:
+    artwork-portrait-reveal 1.15s cubic-bezier(.22,.75,.25,1) both,
+    artwork-portrait-drift 17s 1.15s ease-in-out infinite alternate !important;
+}
+@keyframes artwork-portrait-reveal {
+  0% { clip-path: inset(0 0 100% 0); opacity: 0; transform: scale(1.035); }
+  70% { opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; transform: scale(1); }
+}
+@keyframes artwork-portrait-drift {
+  from { transform: scale(1) translate3d(-.15%,.1%,0); }
+  to { transform: scale(1.025) translate3d(.15%,-.15%,0); }
+}
+
+/* Quote reveal: words arrive sequentially, followed by a gold
+   light sweep. The original quote wording is preserved. */
+#artworkPage .artwork-meta blockquote {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+}
+#artworkPage .artwork-meta blockquote.quote-reveal::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8ad59, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: quote-gold-line 1.1s .15s ease-out forwards;
+}
+#artworkPage .artwork-meta blockquote.quote-reveal::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 32%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(239,190,104,.42), transparent);
+  animation: quote-light-sweep 1.45s .25s ease-out both;
+}
+#artworkPage #quoteText .quote-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(9px);
+  animation: quote-word-arrive 480ms cubic-bezier(.2,.7,.25,1) forwards;
+  animation-delay: calc(var(--word-index, 0) * 65ms);
+}
+@keyframes quote-word-arrive {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes quote-gold-line {
+  to { transform: scaleX(1); }
+}
+@keyframes quote-light-sweep {
+  0% { left: -45%; opacity: 0; }
+  18% { opacity: 1; }
+  100% { left: 125%; opacity: 0; }
+}
+
+/* Preserve artist and age details and make the portrait layout
+   responsive on mobile devices. */
+#artworkPage .artwork-caption {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  padding: 8px 12px !important;
+}
+#artworkPage .artwork-meta {
+  grid-template-columns: minmax(100px,.8fr) minmax(100px,.8fr) minmax(180px,2fr) !important;
+  align-items: center !important;
+}
+#artworkPage .page-controls { flex: 0 0 auto !important; }
+
+@media (max-width: 700px) {
+  #artworkPage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 10px 9px !important;
+    overflow: visible !important;
+  }
+  #artworkPage #artworkFrame.artwork-stage {
+    width: min(100%, 390px) !important;
+    max-width: 390px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 3 / 4 !important;
+    margin: 7px auto !important;
+  }
+  #artworkPage .artwork-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  #artworkPage .artwork-meta blockquote {
+    grid-column: 1 / -1 !important;
+  }
+  #calendarCard > .page-flip-overlay.turn-forward {
+    animation-duration: 650ms;
+  }
+  #calendarCard > .page-flip-overlay.turn-backward {
+    animation-duration: 650ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #calendarCard > .page-flip-overlay,
+  #calendarCard > .page-flip-overlay::after,
+  #calendarCard > #coverPage:not([hidden]),
+  #calendarCard > #artworkPage:not([hidden]),
+  #calendarCard > #monthPage:not([hidden]),
+  #artworkPage #artworkFrame #artworkImage,
+  #artworkPage #artworkFrame #artworkImage.artwork-motion-active,
+  #artworkPage #artworkFrame.has-image::after,
+  #artworkPage .artwork-meta blockquote::before,
+  #artworkPage .artwork-meta blockquote::after,
+  #artworkPage #quoteText .quote-word {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* ============================================================
+   FINAL FIX — LARGE ARTWORK CANVAS + VISIBLE MOTION
+   The artwork canvas now fills the main calendar viewer area
+   (the blue-marked region), while the original image keeps its
+   aspect ratio and is never stretched or cropped.
+   ============================================================ */
+
+/* Make the artwork page use the full viewer width and height. */
+#calendarCard > #artworkPage:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 10px 20px 9px !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* The artwork canvas fills the large central area instead of
+   being restricted to the previous 440px portrait card. */
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 0 !important;
+  align-self: stretch !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 6px solid rgba(255,255,255,.94) !important;
+  border-radius: 16px !important;
+  background: rgba(247,252,247,.20) !important;
+  box-shadow: 0 8px 25px rgba(22,73,48,.13) !important;
+}
+
+/* Remove the enlarged blurred duplicate that was visible when
+   the actual image was hidden behind the loading placeholder. */
+#calendarCard > #artworkPage #artworkFrame::before {
+  display: none !important;
+  content: none !important;
+}
+#calendarCard > #artworkPage #artworkFrame::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  z-index: 4 !important;
+  inset: -40% -70% !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  background: linear-gradient(
+    110deg,
+    transparent 42%,
+    rgba(255,255,255,.48) 50%,
+    transparent 58%
+  ) !important;
+  transform: translateX(-100%) !important;
+}
+#calendarCard > #artworkPage #artworkFrame.has-image::after {
+  opacity: 1 !important;
+  animation: vidulanka-artwork-shine 1.5s .25s ease-out both !important;
+}
+@keyframes vidulanka-artwork-shine {
+  0% { transform: translateX(-100%); opacity: 0; }
+  18% { opacity: .85; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Always show the real artwork element. Keep its original proportions
+   and scale it to the largest size that fits inside the canvas. */
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame.has-image #artworkImage {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 2 !important;
+  display: block !important;
+  visibility: visible !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 1 !important;
+  clip-path: none !important;
+  transform-origin: center center !important;
+  animation: vidulanka-artwork-float 14s ease-in-out infinite alternate !important;
+  will-change: transform, filter !important;
+}
+
+/* Make the movement visible but calm: slow zoom, drift and gentle sway. */
+#calendarCard > #artworkPage #artworkFrame.motion-drift #artworkImage {
+  animation-name: vidulanka-artwork-drift !important;
+  animation-duration: 16s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-float #artworkImage {
+  animation-name: vidulanka-artwork-float !important;
+  animation-duration: 12s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-sway #artworkImage {
+  animation-name: vidulanka-artwork-sway !important;
+  animation-duration: 15s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-zoom #artworkImage {
+  animation-name: vidulanka-artwork-zoom !important;
+  animation-duration: 18s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-pan #artworkImage {
+  animation-name: vidulanka-artwork-pan !important;
+  animation-duration: 14s !important;
+}
+
+@keyframes vidulanka-artwork-float {
+  0% { transform: translate3d(0, 5px, 0) scale(1); filter: saturate(1); }
+  100% { transform: translate3d(0, -7px, 0) scale(1.045); filter: saturate(1.08); }
+}
+@keyframes vidulanka-artwork-drift {
+  0% { transform: translate3d(-5px, 4px, 0) scale(1.005); filter: saturate(1); }
+  100% { transform: translate3d(5px, -5px, 0) scale(1.045); filter: saturate(1.08); }
+}
+@keyframes vidulanka-artwork-sway {
+  0% { transform: translate3d(-8px, 1px, 0) scale(1.015); }
+  100% { transform: translate3d(8px, -3px, 0) scale(1.04); }
+}
+@keyframes vidulanka-artwork-zoom {
+  0% { transform: scale(1); filter: brightness(1) saturate(1); }
+  100% { transform: scale(1.055); filter: brightness(1.035) saturate(1.1); }
+}
+@keyframes vidulanka-artwork-pan {
+  0% { transform: translate3d(-8px, 0, 0) scale(1.035); }
+  100% { transform: translate3d(8px, -2px, 0) scale(1.035); }
+}
+
+/* Keep the artist name, age category and quote in one compact footer. */
+#calendarCard > #artworkPage .artwork-caption {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+}
+#calendarCard > #artworkPage .artwork-meta {
+  display: grid !important;
+  grid-template-columns: minmax(110px,.8fr) minmax(110px,.8fr) minmax(200px,2fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+#calendarCard > #artworkPage .artwork-meta blockquote {
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Keep previous/next controls inside the viewer's blue-marked region. */
+#calendarCard > #artworkPage .page-controls {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 2px 0 0 !important;
+}
+
+/* Fix the BOC-style page-turn overlay class and give it enough depth. */
+#calendarCard {
+  perspective: 1700px !important;
+  perspective-origin: 50% 50% !important;
+  transform-style: preserve-3d !important;
+}
+#calendarCard > .page-flip-overlay {
+  z-index: 100 !important;
+  backface-visibility: hidden !important;
+  transform-style: preserve-3d !important;
+}
+
+/* Responsive layout: retain a large image area on phones and tablets. */
+@media (max-width: 850px) {
+  #calendarCard > #artworkPage:not([hidden]) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 9px 10px !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width: 100% !important;
+    min-height: min(68vh, 680px) !important;
+    flex: 0 0 auto !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame #artworkImage {
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (max-width: 480px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    min-height: 56vh !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+  #calendarCard > #artworkPage .artwork-caption {
+    padding: 7px 8px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote p {
+    font-size: 10px !important;
+  }
+}
+
+/* Respect the visitor's reduced-motion accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  #calendarCard > #artworkPage #artworkFrame #artworkImage,
+  #calendarCard > #artworkPage #artworkFrame.has-image::after,
+  #calendarCard > .page-flip-overlay,
+  #calendarCard > .page-flip-overlay::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* ============================================================
+   FINAL ARTWORK PRESENTATION — PORTRAIT + LAYERED MOTION
+   - Compact portrait canvas, centered in the viewer
+   - Full original artwork retained (no destructive crop)
+   - Soft moving artwork backdrop and floating atmosphere
+   - Visible motion on the artwork, quote, artist and age
+   ============================================================ */
+
+#calendarCard > #artworkPage:not([hidden]) {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  box-sizing:border-box !important;
+  padding:7px 16px 7px !important;
+  gap:6px !important;
+  overflow:hidden !important;
+}
+
+/* Portrait poster frame: compact enough to leave room for the details strip. */
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  position:relative !important;
+  display:flex !important;
+  flex:1 1 auto !important;
+  align-self:center !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:min(420px, 50vh, 100%) !important;
+  max-width:min(420px, 50vh, 100%) !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:calc(100% - 96px) !important;
+  aspect-ratio:3 / 4 !important;
+  margin:0 auto !important;
+  padding:7px !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+  border:6px solid rgba(255,255,255,.96) !important;
+  border-radius:17px !important;
+  background:linear-gradient(145deg,#e9f5e9,#dcefe9) !important;
+  box-shadow:0 10px 30px rgba(20,72,48,.19), inset 0 0 0 1px rgba(255,255,255,.65) !important;
+}
+
+/* Moving blurred background is a separate visual layer behind the complete artwork. */
+#calendarCard > #artworkPage #artworkFrame::before {
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  z-index:0 !important;
+  inset:-9% !important;
+  background-image:var(--artwork-backdrop) !important;
+  background-position:center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  filter:blur(17px) saturate(1.18) brightness(1.06) !important;
+  opacity:.48 !important;
+  transform:scale(1.12) !important;
+  animation:artwork-backdrop-drift 22s ease-in-out infinite alternate !important;
+}
+@keyframes artwork-backdrop-drift {
+  0% { transform:scale(1.12) translate3d(-1.2%,-.8%,0); filter:blur(17px) saturate(1.08) brightness(1.04); }
+  100% { transform:scale(1.2) translate3d(1.2%,.8%,0); filter:blur(20px) saturate(1.28) brightness(1.1); }
+}
+
+/* The main image is always visible, preserves its complete source image,
+   and gently floats. Portrait source files will fill the portrait canvas;
+   landscape source files remain complete over the animated backdrop. */
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame.has-image #artworkImage {
+  position:relative !important;
+  inset:auto !important;
+  z-index:2 !important;
+  display:block !important;
+  visibility:visible !important;
+  flex:0 1 auto !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  border:0 !important;
+  opacity:1 !important;
+  clip-path:none !important;
+  transform-origin:center center !important;
+  animation:artwork-image-float 13s ease-in-out infinite alternate !important;
+  will-change:transform,filter !important;
+  filter:drop-shadow(0 5px 9px rgba(20,55,37,.18)) !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-drift #artworkImage {
+  animation-name:artwork-image-drift !important;
+  animation-duration:17s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-float #artworkImage {
+  animation-name:artwork-image-float !important;
+  animation-duration:12s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-sway #artworkImage {
+  animation-name:artwork-image-sway !important;
+  animation-duration:15s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-zoom #artworkImage {
+  animation-name:artwork-image-zoom !important;
+  animation-duration:19s !important;
+}
+#calendarCard > #artworkPage #artworkFrame.motion-pan #artworkImage {
+  animation-name:artwork-image-pan !important;
+  animation-duration:16s !important;
+}
+@keyframes artwork-image-float {
+  0% { transform:translate3d(0,5px,0) scale(1); }
+  100% { transform:translate3d(0,-6px,0) scale(1.035); }
+}
+@keyframes artwork-image-drift {
+  0% { transform:translate3d(-4px,3px,0) scale(1.01); }
+  100% { transform:translate3d(4px,-4px,0) scale(1.04); }
+}
+@keyframes artwork-image-sway {
+  0% { transform:translate3d(-6px,0,0) scale(1.015); }
+  100% { transform:translate3d(6px,-2px,0) scale(1.035); }
+}
+@keyframes artwork-image-zoom {
+  0% { transform:scale(1); filter:drop-shadow(0 4px 7px rgba(20,55,37,.12)) saturate(1); }
+  100% { transform:scale(1.045); filter:drop-shadow(0 7px 11px rgba(20,55,37,.2)) saturate(1.12); }
+}
+@keyframes artwork-image-pan {
+  0% { transform:translate3d(-5px,1px,0) scale(1.025); }
+  100% { transform:translate3d(5px,-2px,0) scale(1.025); }
+}
+
+/* Ambient floating leaves/light flecks above the image, as an extra motion layer.
+   These are decorative overlays; they do not alter the children's original drawing. */
+#calendarCard > #artworkPage .artwork-atmosphere {
+  position:absolute !important;
+  z-index:3 !important;
+  inset:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+}
+#calendarCard > #artworkPage .artwork-particle {
+  position:absolute !important;
+  display:block !important;
+  color:rgba(255,255,255,.88) !important;
+  font-family:Georgia,serif !important;
+  font-size:clamp(13px,1.5vw,22px) !important;
+  line-height:1 !important;
+  text-shadow:0 1px 5px rgba(38,95,59,.22) !important;
+  opacity:0 !important;
+  animation:artwork-particle-float 10s ease-in-out infinite !important;
+  will-change:transform,opacity !important;
+}
+#calendarCard > #artworkPage .particle-2,
+#calendarCard > #artworkPage .particle-5,
+#calendarCard > #artworkPage .particle-7 {
+  color:rgba(255,226,154,.92) !important;
+  font-size:12px !important;
+}
+@keyframes artwork-particle-float {
+  0% { opacity:0; transform:translate3d(0,18px,0) rotate(-18deg) scale(.7); }
+  18% { opacity:.65; }
+  55% { opacity:.42; transform:translate3d(12px,-30px,0) rotate(18deg) scale(1); }
+  100% { opacity:0; transform:translate3d(-5px,-65px,0) rotate(38deg) scale(.8); }
+}
+
+/* A soft reveal shine when each new artwork finishes loading. */
+#calendarCard > #artworkPage #artworkFrame::after {
+  content:"" !important;
+  position:absolute !important;
+  z-index:4 !important;
+  inset:-35% -65% !important;
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+  background:linear-gradient(110deg,transparent 43%,rgba(255,255,255,.5) 50%,transparent 57%) !important;
+  transform:translateX(-110%) !important;
+}
+#calendarCard > #artworkPage #artworkFrame.has-image::after {
+  animation:artwork-frame-shine 1.7s .3s ease-out both !important;
+}
+@keyframes artwork-frame-shine {
+  0% { opacity:0; transform:translateX(-110%); }
+  18% { opacity:.85; }
+  100% { opacity:0; transform:translateX(110%); }
+}
+
+/* Compact animated information strip: artist, age group and quote. */
+#calendarCard > #artworkPage .artwork-caption {
+  width:100% !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:7px 12px !important;
+  border-radius:12px !important;
+  overflow:hidden !important;
+}
+#calendarCard > #artworkPage .artwork-meta {
+  display:grid !important;
+  grid-template-columns:minmax(120px,.9fr) minmax(120px,.9fr) minmax(190px,2fr) !important;
+  align-items:center !important;
+  gap:10px !important;
+}
+#calendarCard > #artworkPage .artwork-meta > div {
+  opacity:0;
+  transform:translateY(12px);
+}
+#calendarCard > #artworkPage .artwork-meta.details-reveal > div:first-child {
+  animation:metadata-rise .75s .12s cubic-bezier(.2,.7,.25,1) forwards !important;
+}
+#calendarCard > #artworkPage .artwork-meta.details-reveal > div:nth-child(2) {
+  animation:metadata-rise .75s .32s cubic-bezier(.2,.7,.25,1) forwards !important;
+}
+#calendarCard > #artworkPage .artwork-meta > div span {
+  display:block !important;
+  animation:metadata-label-glow 3.5s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage .artwork-meta > div strong {
+  display:inline-block !important;
+  transform-origin:left center !important;
+}
+#calendarCard > #artworkPage .artwork-meta.details-reveal > div strong {
+  animation:metadata-value-pop .8s .42s cubic-bezier(.2,.7,.25,1) both !important;
+}
+#calendarCard > #artworkPage .artwork-meta blockquote {
+  min-width:0 !important;
+  overflow:hidden !important;
+}
+@keyframes metadata-rise {
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes metadata-value-pop {
+  0% { opacity:0; transform:translateY(7px) scale(.97); }
+  100% { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes metadata-label-glow {
+  from { opacity:.72; }
+  to { opacity:1; }
+}
+
+/* Keep quote words animated and readable. */
+#calendarCard > #artworkPage .artwork-meta blockquote {
+  position:relative !important;
+  isolation:isolate !important;
+}
+#calendarCard > #artworkPage #quoteText .quote-word {
+  display:inline-block !important;
+  opacity:0;
+  transform:translateY(8px);
+  animation:quote-word-arrive 480ms cubic-bezier(.2,.7,.25,1) forwards !important;
+  animation-delay:calc(var(--word-index,0) * 65ms) !important;
+}
+@keyframes quote-word-arrive {
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Keep page navigation below the information strip. */
+#calendarCard > #artworkPage .page-controls {
+  width:100% !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:1px 0 0 !important;
+}
+
+/* Phone/tablet: use a taller portrait card but keep all details visible. */
+@media (max-width:850px) {
+  #calendarCard > #artworkPage:not([hidden]) {
+    height:auto !important;
+    min-height:100% !important;
+    overflow-y:auto !important;
+    padding:8px 9px !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(78vw,390px,46vh) !important;
+    max-width:min(78vw,390px,46vh) !important;
+    max-height:none !important;
+    flex:0 0 auto !important;
+    aspect-ratio:3 / 4 !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta {
+    grid-template-columns:1fr 1fr !important;
+    gap:7px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote {
+    grid-column:1 / -1 !important;
+  }
+}
+@media (max-width:480px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(82vw,360px,43vh) !important;
+    max-width:min(82vw,360px,43vh) !important;
+  }
+  #calendarCard > #artworkPage .artwork-caption {
+    padding:6px 8px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta > div strong {
+    font-size:10px !important;
+  }
+  #calendarCard > #artworkPage .artwork-meta blockquote p {
+    font-size:10px !important;
+  }
+}
+
+/* Accessibility: stop motion only when the visitor requests reduced motion. */
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage #artworkFrame::before,
+  #calendarCard > #artworkPage #artworkFrame::after,
+  #calendarCard > #artworkPage #artworkFrame #artworkImage,
+  #calendarCard > #artworkPage .artwork-particle,
+  #calendarCard > #artworkPage .artwork-meta > div,
+  #calendarCard > #artworkPage .artwork-meta > div span,
+  #calendarCard > #artworkPage .artwork-meta > div strong,
+  #calendarCard > #artworkPage #quoteText .quote-word {
+    animation:none !important;
+    opacity:1 !important;
+    transform:none !important;
+  }
+}
+
+/* ============================================================
+   JANUARY — INDEPENDENT TRANSPARENT OBJECT ANIMATION LAYERS
+   Asset folder: assets/animations/january/
+   All layer PNGs are full-canvas 1684x1192 and align exactly
+   over january.jpg. Movements are deliberately very subtle.
+   ============================================================ */
+
+#calendarCard > #artworkPage #artworkFrame {
+  position:relative !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+}
+
+/* The original artwork remains the base image. The separate
+   transparent PNGs sit directly above it. */
+#calendarCard > #artworkPage #artworkFrame #artworkImage {
+  position:relative !important;
+  z-index:1 !important;
+}
+
+#calendarCard > #artworkPage #artworkFrame .january-motion-layers {
+  position:absolute !important;
+  z-index:3 !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+  transition:opacity .6s ease !important;
+}
+#calendarCard > #artworkPage #artworkFrame.has-image .january-motion-layers.layers-ready {
+  opacity:1 !important;
+}
+
+#calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+  position:absolute !important;
+  inset:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  opacity:1 !important;
+  transform-origin:center center !important;
+  will-change:transform,filter !important;
+  backface-visibility:hidden !important;
+}
+
+/* Each object receives its own timing, direction and pivot. */
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-left {
+  transform-origin:27% 48% !important;
+  animation:jan-elephant-left 6.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-right {
+  transform-origin:57% 30% !important;
+  animation:jan-elephant-right 7.4s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-left {
+  transform-origin:81% 76% !important;
+  animation:jan-deer-left 5.2s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-right {
+  transform-origin:91% 75% !important;
+  animation:jan-deer-right 5.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-water-lilies {
+  transform-origin:58% 72% !important;
+  animation:jan-water-lilies 4.8s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-flower-patch {
+  transform-origin:16% 80% !important;
+  animation:jan-flower-patch 6.1s ease-in-out infinite alternate !important;
+}
+
+@keyframes jan-elephant-left {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,-1.6px,0) rotate(.18deg); }
+}
+@keyframes jan-elephant-right {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,1.4px,0) rotate(-.16deg); }
+}
+@keyframes jan-deer-left {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(1px,-1.2px,0) rotate(.35deg); }
+}
+@keyframes jan-deer-right {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(-1px,-1px,0) rotate(-.3deg); }
+}
+@keyframes jan-water-lilies {
+  0% { transform:translate3d(0,0,0) scale(1); }
+  100% { transform:translate3d(0,-1.8px,0) scale(1.006); }
+}
+@keyframes jan-flower-patch {
+  0% { transform:translate3d(0,0,0) rotate(0deg); }
+  100% { transform:translate3d(0,-1px,0) rotate(.45deg); }
+}
+
+/* Keep the image presentation portrait while preserving the complete
+   landscape drawing inside it (no cropping or distortion). */
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  width:min(420px,50vh,100%) !important;
+  max-width:min(420px,50vh,100%) !important;
+  aspect-ratio:3 / 4 !important;
+  height:auto !important;
+  flex:1 1 auto !important;
+}
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+  object-fit:contain !important;
+}
+
+@media (max-width:850px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(78vw,390px,46vh) !important;
+    max-width:min(78vw,390px,46vh) !important;
+    aspect-ratio:3 / 4 !important;
+    flex:0 0 auto !important;
+  }
+}
+@media (max-width:480px) {
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(82vw,360px,43vh) !important;
+    max-width:min(82vw,360px,43vh) !important;
+  }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+    animation:none !important;
+    transform:none !important;
+  }
+}
+
+/* Put month navigation beside the calendar on desktop; keep compact layouts on tablets and phones. */
+@media (min-width:851px) {
+  .calendar-layout {
+    grid-template-columns:minmax(0,1fr) 236px !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:12px !important;
+  }
+  .month-sidebar {
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    padding:9px 8px !important;
+    border-radius:15px !important;
+    background:rgba(255,255,255,.94) !important;
+  }
+  .sidebar-heading {
+    margin:0 0 7px !important;
+    padding:7px 9px !important;
+    white-space:nowrap !important;
+    font-size:15px !important;
+  }
+  .month-navigation {
+    display:flex !important;
+    flex-direction:column !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    gap:3px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:0 !important;
+  }
+  .month-tab {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:31px !important;
+    padding:4px 9px !important;
+  }
+}
+
+/* Use a calm, richer backdrop so the art retains its color and contrast. */
+#calendarCard > #artworkPage:not([hidden]) {
+  background:#e7f0e9 !important;
+  gap:9px !important;
+  padding:10px 16px 8px !important;
+}
+#calendarCard > #artworkPage::before {
+  opacity:.18 !important;
+  background-position:center 58% !important;
+}
+#calendarCard > #artworkPage #artworkFrame.artwork-stage {
+  width:min(100%,980px) !important;
+  max-width:min(100%,980px) !important;
+  max-height:calc(100% - 100px) !important;
+  aspect-ratio:1.46 / 1 !important;
+  flex:0 1 auto !important;
+  padding:7px !important;
+  border:1px solid rgba(255,255,255,.74) !important;
+  border-radius:20px !important;
+  background:linear-gradient(140deg,#174d3d,#0e342c 62%,#246753) !important;
+  box-shadow:0 16px 42px rgba(7,45,32,.30),0 0 0 5px rgba(255,255,255,.45) !important;
+}
+#calendarCard > #artworkPage #artworkFrame::before {
+  opacity:.2 !important;
+  filter:blur(22px) saturate(1.2) brightness(.88) !important;
+}
+#calendarCard > #artworkPage #artworkFrame #artworkImage,
+#calendarCard > #artworkPage #artworkFrame.has-image #artworkImage {
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  filter:drop-shadow(0 8px 16px rgba(0,0,0,.3)) !important;
+}
+#calendarCard > #artworkPage .artwork-caption {
+  background:rgba(255,255,255,.97) !important;
+  border-color:rgba(255,255,255,.9) !important;
+  box-shadow:0 8px 22px rgba(12,58,39,.15) !important;
+}
+
+@media (max-width:700px) {
+  .calendar-layout { gap:8px !important; }
+  .month-sidebar { margin-top:0 !important; }
+  .month-navigation { scroll-snap-type:x mandatory !important; }
+  .month-tab { scroll-snap-align:start !important; }
+  #calendarCard > #artworkPage:not([hidden]) {
+    padding:10px 9px 8px !important;
+    overflow:visible !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame.artwork-stage {
+    width:min(100%,700px) !important;
+    max-width:100% !important;
+    max-height:none !important;
+    aspect-ratio:1.25 / 1 !important;
+    flex:0 0 auto !important;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage #artworkFrame #artworkImage,
+  #calendarCard > #artworkPage #artworkFrame::before,
+  #calendarCard > #artworkPage .artwork-particle {
+    animation:none !important;
+    transform:none !important;
+  }
+}
+
+/* A different, quiet seasonal color wash for each month's artwork. */
+#calendarCard > #artworkPage {
+  --month-glow:rgba(122,203,134,.14);
+  --month-glow-two:rgba(128,220,227,.12);
+}
+#calendarCard > #artworkPage::after {
+  content:"" !important;
+  position:absolute !important;
+  z-index:0 !important;
+  inset:-18% !important;
+  pointer-events:none !important;
+  opacity:.78 !important;
+  background:
+    radial-gradient(ellipse at 16% 76%,var(--month-glow),transparent 42%),
+    radial-gradient(ellipse at 84% 20%,var(--month-glow-two),transparent 40%) !important;
+  animation:seasonal-artwork-wash 26s ease-in-out infinite alternate !important;
+}
+#calendarCard > #artworkPage[data-month="february"] {--month-glow:rgba(93,184,224,.2);--month-glow-two:rgba(132,220,207,.18)}
+#calendarCard > #artworkPage[data-month="march"] {--month-glow:rgba(146,196,92,.2);--month-glow-two:rgba(78,193,151,.16)}
+#calendarCard > #artworkPage[data-month="april"] {--month-glow:rgba(239,174,65,.24);--month-glow-two:rgba(229,113,57,.16)}
+#calendarCard > #artworkPage[data-month="may"] {--month-glow:rgba(243,210,134,.25);--month-glow-two:rgba(170,143,211,.18)}
+#calendarCard > #artworkPage[data-month="june"] {--month-glow:rgba(63,153,198,.23);--month-glow-two:rgba(73,202,190,.17)}
+#calendarCard > #artworkPage[data-month="july"] {--month-glow:rgba(203,129,69,.22);--month-glow-two:rgba(183,78,74,.14)}
+#calendarCard > #artworkPage[data-month="august"] {--month-glow:rgba(221,175,70,.24);--month-glow-two:rgba(97,174,94,.16)}
+#calendarCard > #artworkPage[data-month="september"] {--month-glow:rgba(221,153,88,.2);--month-glow-two:rgba(83,185,162,.16)}
+#calendarCard > #artworkPage[data-month="october"] {--month-glow:rgba(225,138,47,.23);--month-glow-two:rgba(153,108,187,.19)}
+#calendarCard > #artworkPage[data-month="november"] {--month-glow:rgba(89,137,188,.22);--month-glow-two:rgba(81,168,154,.16)}
+#calendarCard > #artworkPage[data-month="december"] {--month-glow:rgba(175,72,69,.2);--month-glow-two:rgba(212,173,83,.23)}
+@keyframes seasonal-artwork-wash {
+  from {transform:translate3d(-1.2%,.8%,0) scale(1)}
+  to {transform:translate3d(1.2%,-.8%,0) scale(1.06)}
+}
+#calendarCard > #artworkPage .artwork-particle {
+  opacity:.45 !important;
+  color:var(--month-glow-two) !important;
+  text-shadow:0 1px 8px rgba(255,255,255,.7) !important;
+}
+
+/* January animal sprites dip gently toward the river, then pause to drink. */
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-left {
+  animation:jan-elephant-drink-left 7.4s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-elephant-right {
+  animation:jan-elephant-drink-right 8.2s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-left {
+  animation:jan-deer-drink-left 6.6s ease-in-out infinite !important;
+}
+#calendarCard > #artworkPage #artworkFrame .layer-deer-right {
+  animation:jan-deer-drink-right 7.1s ease-in-out infinite !important;
+}
+@keyframes jan-elephant-drink-left {
+  0%,18%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  35%,54% {transform:translate3d(0,2.4px,0) rotate(.12deg)}
+  68% {transform:translate3d(0,-.5px,0) rotate(-.08deg)}
+}
+@keyframes jan-elephant-drink-right {
+  0%,22%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  40%,59% {transform:translate3d(0,2.1px,0) rotate(-.1deg)}
+  73% {transform:translate3d(0,-.4px,0) rotate(.06deg)}
+}
+@keyframes jan-deer-drink-left {
+  0%,16%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  34%,51% {transform:translate3d(0,2.8px,0) rotate(.18deg)}
+  66% {transform:translate3d(0,-.4px,0) rotate(-.1deg)}
+}
+@keyframes jan-deer-drink-right {
+  0%,25%,100% {transform:translate3d(0,0,0) rotate(0deg)}
+  44%,62% {transform:translate3d(0,2.5px,0) rotate(-.16deg)}
+  76% {transform:translate3d(0,-.3px,0) rotate(.1deg)}
+}
+#calendarCard > #artworkPage #artworkFrame .january-water-ripples {
+  position:absolute !important;
+  z-index:4 !important;
+  inset:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+}
+#calendarCard > #artworkPage #artworkFrame .water-ripple {
+  position:absolute !important;
+  display:block !important;
+  width:19px !important;
+  height:7px !important;
+  margin-left:-9px !important;
+  margin-top:-3px !important;
+  border:1px solid rgba(226,255,250,.9) !important;
+  border-radius:50% !important;
+  box-shadow:0 0 7px rgba(172,242,233,.6) !important;
+  opacity:0 !important;
+  transform:scale(.48) !important;
+  animation:water-ripple-expand 3.1s ease-out infinite !important;
+}
+@keyframes water-ripple-expand {
+  0% {opacity:0;transform:scale(.48)}
+  18% {opacity:.78}
+  82%,100% {opacity:0;transform:scale(2.2)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #calendarCard > #artworkPage::after,
+  #calendarCard > #artworkPage #artworkFrame .january-water-ripples,
+  #calendarCard > #artworkPage #artworkFrame .january-motion-layer {
+    animation:none !important;
+  }
+  #calendarCard > #artworkPage #artworkFrame .water-ripple {opacity:.3 !important;transform:none !important}
+}
+
+/* Dedicated February environmental film presentation. */
+.monthly-video-page[hidden] { display:none !important; }
+.monthly-video-page {
+  position:relative; isolation:isolate; overflow:hidden;
+  height:100%; min-height:0; padding:clamp(16px,2.5vh,28px) clamp(18px,3vw,42px) 12px;
+  display:flex; flex-direction:column; align-items:center; gap:clamp(10px,1.7vh,18px);
+  background:radial-gradient(ellipse at 16% 82%,rgba(133,204,161,.24),transparent 42%),
+    radial-gradient(ellipse at 88% 12%,rgba(172,224,205,.48),transparent 38%),
+    linear-gradient(145deg,#fbfefa 0%,#eff8f1 48%,#e4f1e9 100%);
+}
+.monthly-video-page > * {position:relative;z-index:1}
+.monthly-heading {text-align:center;flex:0 0 auto;animation:february-arrive .7s cubic-bezier(.2,.75,.25,1) both}
+.monthly-eyebrow {display:inline-flex;align-items:center;gap:8px;color:#398b67;font-size:9px;font-weight:800;letter-spacing:.22em}
+.monthly-eyebrow::before,.monthly-eyebrow::after {content:"";width:20px;height:1px;background:#9bc8ad}
+.monthly-heading h1 {margin:4px 0 0;color:#164d37;font:600 clamp(26px,4vh,38px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.monthly-heading h1 small {font-size:.48em;font-weight:500;font-family:inherit;color:#629276;letter-spacing:.02em}
+.monthly-heading p {margin:5px 0 0;color:#638472;font:italic clamp(11px,1.5vh,14px)/1.4 Georgia,serif}
+.monthly-video-shell {
+  position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;
+  overflow:hidden;border:1px solid rgba(255,255,255,.92);border-radius:clamp(16px,2vw,24px);
+  background:linear-gradient(135deg,#143e30,#0d2e27 60%,#205943);
+  box-shadow:0 22px 54px rgba(24,75,51,.22),0 0 0 5px rgba(255,255,255,.45);
+  animation:february-arrive .85s .08s cubic-bezier(.2,.75,.25,1) both;
+}
+.monthly-video-shell video {display:block;width:100%;height:100%;object-fit:contain;background:#102f27}
+.video-controls {position:absolute;right:14px;bottom:14px;display:flex;gap:8px;opacity:.74;transition:opacity .2s ease}
+.monthly-video-shell:hover .video-controls,.video-controls:focus-within {opacity:1}
+.video-controls button {width:38px;height:38px;border:1px solid rgba(255,255,255,.56);border-radius:50%;color:#fff;background:rgba(14,54,39,.72);backdrop-filter:blur(8px);font-size:16px;cursor:pointer;transition:transform .2s ease,background .2s ease}
+.video-controls button:hover {transform:translateY(-2px);background:rgba(20,91,61,.92)}
+.monthly-footerline {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;flex:0 0 auto;color:#668876;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.monthly-footerline span:first-child {display:flex;align-items:center;gap:8px;color:#397b59;font-size:10px;letter-spacing:.02em;text-transform:none;font-family:Georgia,serif;font-style:italic}
+.monthly-footerline i {width:7px;height:7px;border-radius:50%;background:#61aa78;box-shadow:0 0 0 4px #61aa7820}
+.monthly-video-page .page-controls {width:100%;margin-top:0}
+.monthly-video-page #februaryPageNumber {color:#468164}
+.monthly-leaf {position:absolute;z-index:0;color:rgba(51,125,83,.12);pointer-events:none;animation:leaf-drift 12s ease-in-out infinite alternate}
+.leaf-one {left:4%;top:18%;font-size:44px;transform:rotate(-25deg)}
+.leaf-two {right:7%;top:27%;font-size:25px;animation-delay:-4s}
+.leaf-three {right:12%;bottom:13%;font-size:34px;transform:rotate(32deg);animation-delay:-7s}
+@keyframes february-arrive {from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes leaf-drift {from{translate:0 0;rotate:-4deg}to{translate:5px -9px;rotate:5deg}}
+
+@media (min-width:851px) {
+  .calendar-layout {grid-template-columns:minmax(0,1fr) 236px;grid-template-rows:minmax(0,1fr);gap:12px}
+  .month-sidebar {display:flex;flex-direction:column;min-height:0;padding:9px 8px;overflow:hidden}
+  .sidebar-heading {margin:0 0 7px;padding:7px 9px;font-size:15px}
+  .month-navigation {display:flex;flex-direction:column;flex:1;min-height:0;gap:3px;overflow:visible;padding:0}
+  .month-tab {width:100%;min-height:30px;padding:4px 9px;font-size:11px}
+  .sidebar-bottom {padding-top:7px}
+}
+@media (max-width:850px) {
+  .calendar-layout {display:flex;flex-direction:column}
+  .month-sidebar {order:2;max-height:none}
+  .month-navigation {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .sidebar-bottom {display:none}
+  .monthly-video-page {height:auto;min-height:68vh;padding:16px 12px 10px}
+  .monthly-video-shell {flex:0 1 auto;width:100%;aspect-ratio:16/9;min-height:220px}
+  .monthly-video-shell video {width:100%;height:100%}
+}
+@media (max-width:480px) {
+  .monthly-video-page {min-height:62vh;padding:14px 9px 9px;gap:11px}
+  .monthly-heading h1 {font-size:29px}
+  .monthly-heading p {font-size:11px}
+  .monthly-video-shell {min-height:190px;border-radius:15px}
+  .monthly-footerline {font-size:7px}
+  .monthly-footerline span:first-child {font-size:9px}
+  .video-controls {right:9px;bottom:9px}
+  .video-controls button {width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .monthly-heading,.monthly-video-shell,.monthly-leaf {animation:none!important}
+}
+
+/* Monthly artist videos open as immersive, full-viewport films while retaining the app controls. */
+body.monthly-cinema {overflow:hidden;background:#03130f}
+body.monthly-cinema .app-shell {width:100%;height:100vh;height:100dvh;min-height:0;padding:0;overflow:hidden}
+body.monthly-cinema .calendar-layout {position:fixed;z-index:40;inset:0;display:block;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;background:#03130f}
+body.monthly-cinema .viewer {width:100%;height:100%;min-height:0}
+body.monthly-cinema #calendarCard {width:100%;height:100%;border:0;border-radius:0;box-shadow:none;animation:none}
+body.monthly-cinema .month-sidebar,body.monthly-cinema .site-footer {display:none!important}
+body.monthly-cinema .topbar {position:fixed;z-index:60;top:0;left:0;right:0;width:100%;height:66px;flex-basis:66px;padding:7px clamp(14px,2.5vw,34px);border:0;background:linear-gradient(180deg,rgba(3,20,15,.72),transparent)}
+body.monthly-cinema .topbar .brand {flex:none;padding:5px 10px;border:1px solid #ffffffc9;border-radius:10px;background:rgba(255,255,255,.96);box-shadow:0 4px 18px #0004}
+body.monthly-cinema .topbar .brand img {filter:none}
+body.monthly-cinema .topbar .header-title {color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.65)}
+body.monthly-cinema .topbar .header-title span {color:#d4e8dc}
+body.monthly-cinema .topbar .round-control {border-color:#ffffff70;background:#0b3029b8;color:#fff;box-shadow:0 4px 18px #0003;backdrop-filter:blur(8px)}
+body.monthly-cinema .monthly-video-page:not([hidden]) {position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;gap:0;border-radius:0;background:#03130f}
+body.monthly-cinema .monthly-video-shell {position:absolute;isolation:isolate;overflow:hidden;inset:0;width:100%;height:100%;min-height:0;flex:none;border:0;border-radius:0;background:#153a2d;box-shadow:none;animation:none}
+body.monthly-cinema .monthly-video-shell::before {content:"";position:absolute;z-index:-2;inset:-28px;background:var(--video-backdrop, linear-gradient(135deg,#143e30,#0d2e27)) center/cover no-repeat;filter:blur(18px) saturate(1.28);transform:scale(1.06);opacity:.76}
+body.monthly-cinema .monthly-video-shell::after {content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(5,39,29,.22),rgba(5,39,29,.04) 30%,rgba(5,39,29,.04) 70%,rgba(5,39,29,.22))}
+body.monthly-cinema .monthly-video-shell video {position:relative;z-index:1;width:100%;height:100%;object-fit:contain;background:transparent}
+body.monthly-cinema .monthly-heading {position:absolute;z-index:4;left:clamp(18px,4vw,60px);bottom:clamp(84px,12vh,132px);max-width:min(480px,75vw);text-align:left;padding:14px 20px 14px 0;background:linear-gradient(90deg,rgba(3,19,15,.68),transparent);animation:cinema-caption-in .55s ease both}
+body.monthly-cinema .monthly-eyebrow {color:#b9dfc5;text-shadow:0 2px 8px #0008}
+body.monthly-cinema .monthly-eyebrow::before,body.monthly-cinema .monthly-eyebrow::after {background:#b9dfc5a8}
+body.monthly-cinema .monthly-heading h1 {margin-top:6px;color:#fff;font-size:clamp(34px,5vw,58px);text-shadow:0 3px 16px #000b}
+body.monthly-cinema .monthly-heading h1 small {color:#d4eadc}
+body.monthly-cinema .monthly-heading p {color:#e0eee6;text-shadow:0 2px 9px #000b}
+body.monthly-cinema .video-controls {z-index:4;top:78px;right:clamp(16px,3vw,42px);bottom:auto;opacity:1}
+body.monthly-cinema .video-controls button {width:42px;height:42px;border-color:#ffffff80;background:#06271fd1;box-shadow:0 5px 20px #0005}
+body.monthly-cinema .monthly-footerline {display:none}
+body.monthly-cinema .monthly-video-page .page-controls {position:absolute;z-index:5;left:clamp(14px,3vw,42px);right:clamp(14px,3vw,42px);bottom:max(14px,env(safe-area-inset-bottom));width:auto;padding:0}
+body.monthly-cinema .monthly-video-page .page-controls>span {color:#fff;text-shadow:0 2px 7px #000a}
+body.monthly-cinema .monthly-video-page .page-btn {border-color:#ffffff8a;background:#06271fc9;color:#fff;box-shadow:0 4px 18px #0004;backdrop-filter:blur(8px)}
+body.monthly-cinema .monthly-video-page .page-btn.next-page-btn {border-color:#07804c;background:#07804c}
+body.monthly-cinema .monthly-leaf {color:#d1ead32a}
+@keyframes cinema-caption-in {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:600px) {
+  body.monthly-cinema .topbar {height:58px;flex-basis:58px;padding:5px 11px}
+  body.monthly-cinema .topbar .brand {padding:3px 7px;border-radius:8px}
+  body.monthly-cinema .topbar .brand img {width:118px;max-height:38px}
+  body.monthly-cinema .topbar .header-title {display:none}
+  body.monthly-cinema .topbar .top-actions {margin-left:auto}
+  body.monthly-cinema .topbar .round-control {width:36px;height:36px}
+  body.monthly-cinema .monthly-heading {left:14px;bottom:78px;max-width:80vw;padding:10px 14px 8px 0}
+  body.monthly-cinema .monthly-eyebrow {font-size:8px;letter-spacing:.14em}
+  body.monthly-cinema .monthly-heading h1 {font-size:32px}
+  body.monthly-cinema .monthly-heading p {display:none}
+  body.monthly-cinema .video-controls {top:68px;right:12px;gap:6px}
+  body.monthly-cinema .video-controls button {width:38px;height:38px}
+  body.monthly-cinema .monthly-video-page .page-controls {left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));gap:5px}
+  body.monthly-cinema .monthly-video-page .page-btn {padding:7px 10px;font-size:10px}
+  body.monthly-cinema .monthly-video-page #februaryPageNumber {font-size:8px;letter-spacing:.08em}
+  body.monthly-cinema .monthly-leaf {display:none}
+}
+@media (prefers-reduced-motion:reduce) {body.monthly-cinema .monthly-heading {animation:none}}
+

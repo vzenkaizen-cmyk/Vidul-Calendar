@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"> 
+<head> 
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087d50"><meta name="description" content="Vidullanka PLC Digital Calendar 2027">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Vidullanka 2027">
+<title>Vidullanka Digital Calendar 2027</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
+<link rel="preload" as="image" href="/assets/artworks/january.jpg" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+<style id="artwork-display-enhancements">
+/* Artwork-only layout enhancements: keep the existing calendar UI unchanged. */
+.artwork-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: none; 
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.46 / 1;
+  overflow: hidden;
+}
+.artwork-stage #artworkImage,
+.artwork-stage .artwork-image {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform-origin: center;
+  will-change: transform;
+}
+.artwork-stage #artworkImage[style*="display: none"] { display: none !important; }
+.artwork-stage .artwork-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.artwork-stage #artworkImage.motion-drift.artwork-motion-active {
+  animation: artwork-drift 18s ease-in-out infinite alternate;
+}
+.artwork-stage #artworkImage.motion-float.artwork-motion-active {
+  animation: artwork-float 15s ease-in-out infinite alternate;
+}
+.artwork-stage #artworkImage.motion-sway.artwork-motion-active {
+  animation: artwork-sway 17s ease-in-out infinite alternate;
+}
+.artwork-stage #artworkImage.motion-zoom.artwork-motion-active {
+  animation: artwork-zoom 20s ease-in-out infinite alternate;
+}
+.artwork-stage #artworkImage.motion-pan.artwork-motion-active {
+  animation: artwork-pan 19s ease-in-out infinite alternate;
+}
+@keyframes artwork-drift {
+  from { transform: translate3d(0, 1px, 0); filter: saturate(1) brightness(1); }
+  to   { transform: translate3d(0, -1px, 0); filter: saturate(1.06) brightness(1.025); }
+}
+@keyframes artwork-float {
+  from { transform: translate3d(0, 1.5px, 0); filter: saturate(1); }
+  to   { transform: translate3d(0, -1.5px, 0); filter: saturate(1.05); }
+}
+@keyframes artwork-sway {
+  from { transform: translate3d(-1px, 0, 0); filter: saturate(1); }
+  to   { transform: translate3d(1px, 0, 0); filter: saturate(1.05); }
+}
+@keyframes artwork-zoom {
+  from { filter: brightness(1) saturate(1); }
+  to   { filter: brightness(1.035) saturate(1.07); }
+}
+@keyframes artwork-pan {
+  from { transform: translate3d(-1px, 0, 0); filter: saturate(1); }
+  to   { transform: translate3d(1px, 0, 0); filter: saturate(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-stage #artworkImage.artwork-motion-active { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+<a class="brand" href="#" id="homeLink" aria-label="Vidullanka calendar cover"><img src="assets/vidullanka-logo.svg" alt="Vidullanka PLC logo"></a>
+<div class="header-title"><strong>VIDULLANKA DIGITAL CALENDAR</strong><span>CREATIVITY FROM EVERY SITE · 2027</span></div>
+<div class="top-actions"><button class="round-control" id="musicToggle" type="button" title="Enable video sound" aria-label="Enable video sound" aria-pressed="false">♪</button><button class="round-control install-control" id="installBtn" type="button" title="Install calendar app" aria-label="Install calendar app">＋</button><button class="round-control" id="fullBtn" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div>
+</header>
+<main class="calendar-layout">
+<section class="viewer" aria-live="polite">
+<article class="calendar-card" id="calendarCard">
+<section class="cover-page" id="coverPage">
+<div class="cover-art-panel"><img src="assets/cover-nature-artwork.jpg" alt="Watercolour illustration of a green landscape, waterfall, wind turbines and solar panels"><span class="art-glow"></span></div>
+<div class="cover-copy-panel"><div class="cover-year">2027</div><p class="eyebrow">VIDULLANKA PLC PRESENTS</p><h1>Creativity <em>from Every Site</em></h1><div class="title-accent"></div><h2>Celebrating Young Artists</h2><p class="cover-theme">Let's Protect the Beauty of Nature</p><p class="cover-description">Featuring creative young voices from the Vidul Art Competition 2026.</p><button class="primary-btn" id="exploreBtn" type="button">View Calendar <span>→</span></button></div>
+<div class="cover-leaf leaf-a">✦</div><div class="cover-leaf leaf-b">✧</div>
+</section>
+<section class="artwork-page" id="artworkPage" hidden>
+<span id="artPageMonth" hidden>January 2027</span>
+<div class="artwork-stage" id="artworkFrame"><img id="artworkImage" src="" alt="Featured artwork by Chamindu Chathumina"><div class="artwork-placeholder" id="artworkPlaceholder"><span class="placeholder-leaf">✦</span><span>Artwork will appear here</span></div></div>
+<div class="artwork-caption"><span id="artworkTitle" hidden>Nature and Wildlife</span><div class="artwork-meta"><div><span>ARTIST</span><strong id="artistCredit">Chamindu Chathumina</strong></div><div><span>AGE CATEGORY</span><strong id="ageCategory">10 years</strong></div><blockquote><p id="quoteText">Protecting wildlife and natural habitats keeps our world beautiful.</p></blockquote></div></div>
+<div class="page-controls"><button class="page-btn" id="prevBtn" type="button">‹ Previous</button><span id="pageNumber">02 / 25</span><button class="page-btn next-page-btn" id="nextBtn" type="button">View January Calendar ›</button></div>
+</section>
+<section class="monthly-video-page" id="monthlyVideoPage" hidden aria-label="Monthly environmental awareness video">
+<div class="monthly-leaf leaf-one" aria-hidden="true">❧</div><div class="monthly-leaf leaf-two" aria-hidden="true">✦</div><div class="monthly-leaf leaf-three" aria-hidden="true">❧</div>
+<header class="monthly-heading"><span class="monthly-eyebrow">ENVIRONMENTAL AWARENESS</span><h1 id="videoMonthTitle">January <small>2027</small></h1><p id="videoMonthDescription">Featuring Indusavi</p></header>
+<div class="monthly-video-shell"><video id="monthlyVideo" autoplay muted loop playsinline preload="metadata" aria-label="Monthly environmental awareness film"></video><div class="video-controls"><button id="videoPlayToggle" type="button" aria-label="Pause video" title="Pause video">Ⅱ</button><button id="videoFullscreenBtn" type="button" aria-label="View video full screen" title="View full screen">⛶</button></div></div>
+<div class="monthly-footerline"><span><i></i> A greener future begins together</span><span>VIDULLANKA PLC · DIGITAL CALENDAR</span></div>
+<div class="page-controls"><button class="page-btn" id="videoPrevBtn" type="button">‹ Previous</button><span id="videoPageNumber">04 / 25</span><button class="page-btn next-page-btn" id="videoNextBtn" type="button">View February Calendar ›</button></div>
+</section>
+<section class="month-page" id="monthPage" hidden>
+<header class="month-page-header"><h1 id="monthTitle">January <small>2027</small></h1></header>
+<div class="calendar-grid" id="calendarGrid"></div>
+<div class="holiday-section"><h2>Holidays & Full Moon Poya Days</h2><div class="holiday-list" id="holidayList"></div></div>
+<div class="holiday-legend"><span><b>*</b> Public holiday</span><span><b>†</b> Bank holiday</span><span><b>‡</b> Mercantile holiday</span><span><b>●</b> Full Moon Poya</span></div>
+<div class="page-controls"><button class="page-btn" id="monthPrevBtn" type="button">‹ Previous</button><span id="monthPageNumber">03 / 25</span><button class="page-btn next-page-btn" id="monthNextBtn" type="button">Next month ›</button></div>
+</section>
+</article>
+</section>
+<aside class="month-sidebar"><div class="sidebar-heading"><span class="sidebar-calendar-icon">▦</span><strong>Months</strong></div>
+<nav id="monthNavigation" class="month-navigation" aria-label="Calendar months"><button class="month-tab cover-tab active" data-page="0" type="button"><span class="tab-icon">⌂</span><span>Cover</span></button></nav>
+<div class="sidebar-bottom"><span class="sidebar-year">2027</span><span>LET'S PROTECT THE BEAUTY OF NATURE</span><button class="sidebar-install" id="sidebarInstallBtn" type="button">＋ Install Calendar</button></div></aside>
+</main>
+<footer class="site-footer">© 2027 Vidullanka PLC · Digital Calendar</footer>
+</div>
+<div class="install-modal" id="installModal" hidden><div class="install-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+<button class="install-close" id="installClose" type="button" aria-label="Close">×</button><div class="install-dialog-icon">＋</div><h2 id="installTitle">Add Vidullanka Calendar to your device</h2>
+<div id="installInstructions" class="install-instructions"><p><strong>On iPhone or iPad:</strong> Open this website in Safari, tap the Share button, then choose <b>Add to Home Screen</b>.</p><p><strong>On Android:</strong> Open the website in Chrome, tap the three-dot menu, then choose <b>Install app</b> or <b>Add to Home screen</b>.</p><p><strong>On a laptop:</strong> In Chrome or Edge, use the install icon in the address bar or browser menu and choose <b>Install Vidullanka Digital Calendar</b>.</p><p class="install-hint">After installation, open the calendar from its new home-screen or desktop icon. Visit once while online first so the calendar can be saved for offline use.</p></div>
+</div></div>
+<script src="script.js"></script>
+</body></html>
+
