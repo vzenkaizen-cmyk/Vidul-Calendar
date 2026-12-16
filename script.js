@@ -3,8 +3,8 @@ const MONTHS = [
  {name:"February",file:"february.jpg",artist:"Risindee",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Like raindrops, little acts of kindness help our world grow.",video:"assets/video/february.mp4"},
  {name:"March",file:"march.jpg",artist:"Kushani",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Let the wind remind us that change can bring new life.",video:"assets/video/march.mp4"},
  {name:"April",file:"april.jpg",artist:"Manuthmi",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A greener tomorrow begins with the seeds we plant today.",video:"assets/video/april.mp4"},
- {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together."},
- {name:"June",file:"june.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish."},
+ {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together.",video:"assets/video/may.mp4"},
+ {name:"June",file:"june.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish.",video:"assets/video/june.mp4"},
  {name:"July",file:"july.jpg",artist:"Sujath",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Reach for the sky while keeping your roots close to nature.",video:"assets/video/july.mp4"},
  {name:"August",file:"august.jpg",artist:"Semina",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Every leaf tells a story; let us make it one of renewal.",video:"assets/video/august.mp4"},
  {name:"September",file:"september.jpg",artist:"Maneesha",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A world full of colour begins with a healthy natural world.",video:"assets/video/september.mp4"},
@@ -47,7 +47,7 @@ const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
 // Bump this value whenever artwork files are replaced in the Vercel project.
-const ARTWORK_CACHE_VERSION="20261215-monthly-videos-v15";
+const ARTWORK_CACHE_VERSION="20261216-monthly-videos-v16";
 
 const MONTH_THEMES = {
  January:{colors:["#7acb86","#80dce3"],particles:["✦","❧","·","✧"]},
