@@ -350,6 +350,40 @@ button{font:inherit;cursor:pointer}
 .month-page .date-cell.poya-day{
   background:rgba(255,235,213,.91) !important;
 }
+.month-page .date-cell.weekend:not(.holiday):not(.poya-day){
+  background:rgba(220,241,228,.96) !important;
+  border-color:#75b896 !important;
+}
+.month-page .date-cell.weekend:not(.poya-day){
+  outline:1px solid rgba(36,133,88,.42);
+  outline-offset:-3px;
+}
+.month-page .date-cell.weekend:not(.holiday):not(.poya-day) .date-number{
+  color:#146744;
+}
+.month-page .date-cell.holiday:not(.poya-day){
+  border-color:#e6a964 !important;
+  box-shadow:inset 0 0 0 1px #e6a964;
+}
+.month-page .date-cell.poya-day{
+  background:rgba(255,231,199,.98) !important;
+  border:2px solid #de8c35 !important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.68),0 0 0 4px rgba(222,140,53,.2);
+}
+.month-page .date-cell.poya-day .date-number{color:#98420d !important;font-weight:800}
+.month-page .date-cell.weekend .date-markers{color:#266b50}
+.month-page .date-cell.poya-day .date-markers,.month-page .date-cell.poya-day .date-markers .poya-marker{color:#b25314}
+.month-page .calendar-grid{grid-template-rows:30px repeat(6,minmax(0,1fr))}
+.month-page .date-cell{grid-template-rows:minmax(0,1fr) 12px}
+.month-page .date-markers{height:12px;min-height:12px;font-size:10px;line-height:12px!important;gap:5px}
+.month-page .date-markers span{line-height:12px}
+.month-page .date-markers .poya-marker{font-size:14px}
+.month-page .holiday-section h2{font-size:16px;margin-bottom:7px}
+.month-page .holiday-list{max-height:62px;gap:6px}
+.month-page .holiday-item{min-height:30px;padding:6px 9px;font-size:12px;line-height:1.25}
+.month-page .holiday-day{flex-basis:34px;font-size:16px;font-weight:800}
+.month-page .holiday-legend{gap:14px;padding-top:7px;font-size:11px}
+.month-page .holiday-legend b{font-size:14px;margin-right:4px}
 .month-page .date-cell.empty{
   background:transparent !important;
 }

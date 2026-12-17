@@ -3,7 +3,7 @@ const MONTHS = [
  {name:"February",file:"february.jpg",artist:"Risindee",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Like raindrops, little acts of kindness help our world grow.",video:"assets/video/february.mp4"},
  {name:"March",file:"march.jpg",artist:"Kushani",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Let the wind remind us that change can bring new life.",video:"assets/video/march.mp4"},
  {name:"April",file:"april.jpg",artist:"Manuthmi",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A greener tomorrow begins with the seeds we plant today.",video:"assets/video/april.mp4"},
- {name:"May",file:"may.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together.",video:"assets/video/may.mp4"},
+ {name:"May",file:"may.jpg",artist:"Chamathsara",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together.",video:"assets/video/may.mp4"},
  {name:"June",file:"june.jpg",artist:"To be announced",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish.",video:"assets/video/june.mp4"},
  {name:"July",file:"july.jpg",artist:"Sujath",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Reach for the sky while keeping your roots close to nature.",video:"assets/video/july.mp4"},
  {name:"August",file:"august.jpg",artist:"Semina",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Every leaf tells a story; let us make it one of renewal.",video:"assets/video/august.mp4"},
@@ -300,8 +300,15 @@ function showPage(nextPage){
    }
    videoPlayToggle.textContent=monthlyVideo.paused?"▶":"Ⅱ";
    videoPlayToggle.setAttribute("aria-label",monthlyVideo.paused?"Play video":"Pause video");
-   monthlyVideo.muted=true;
-   monthlyVideo.play().catch(error=>console.warn(`${month.name} video autoplay was blocked.`,error));
+   const soundWasMuted=localStorage.getItem("vidullanka-calendar-video-sound")==="muted";
+   monthlyVideo.muted=soundWasMuted;
+   monthlyVideo.play().catch(error=>{
+    // Browsers may block sound until the visitor interacts with the page.
+    // Keep the film playing silently so the sound button can enable it later.
+    monthlyVideo.muted=true;
+    updateVideoSoundControl();
+    console.warn(`${month.name} video autoplay with sound was blocked; continuing muted.`,error);
+   });
    updateVideoSoundControl();
   }
   if(!hasMonthlyVideo){
@@ -409,6 +416,7 @@ function updateVideoSoundControl(){
 }
 async function setVideoSound(enabled){
  monthlyVideo.muted=!enabled;
+ localStorage.setItem("vidullanka-calendar-video-sound",enabled?"enabled":"muted");
  if(enabled){
   try{await monthlyVideo.play();}catch(error){monthlyVideo.muted=true;console.warn("Video sound could not be enabled.",error);}
  }
