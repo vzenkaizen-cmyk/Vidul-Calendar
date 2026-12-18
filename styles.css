@@ -440,7 +440,6 @@ button{font:inherit;cursor:pointer}
   }
 }
 
-
 /* =========================================================
    VIDULLANKA FLORAL + RENEWABLE-ENERGY BACKGROUND
    Applies only to the artwork page, including the artist,
@@ -2174,3 +2173,48 @@ body.monthly-cinema .monthly-leaf {color:#d1ead32a}
 }
 @media (prefers-reduced-motion:reduce) {body.monthly-cinema .monthly-heading {animation:none}}
 
+/* The cover is a full-frame video with only its calendar action overlaid. */
+#calendarCard > #coverPage:not([hidden]) {
+  display: block !important;
+  min-height: 0;
+  background: #071a14;
+}
+#coverPage .cover-art-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #071a14;
+}
+#coverPage .cover-art-panel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#coverPage .cover-copy-panel {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  padding: 0;
+  pointer-events: none;
+}
+#coverPage .cover-copy-panel > :not(#exploreBtn) { display: none !important; }
+#coverPage .cover-copy-panel #exploreBtn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 6vh, 54px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: auto;
+  box-shadow: 0 5px 22px #001b14a6;
+}
+#coverPage .cover-copy-panel #exploreBtn:hover { transform: translateX(-50%) translateY(-2px); }
+@media (max-width: 700px) {
+  #calendarCard > #coverPage:not([hidden]) {
+    min-height: 0;
+    height: min(76vh, 760px);
+  }
+}
