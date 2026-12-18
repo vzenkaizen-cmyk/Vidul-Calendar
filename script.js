@@ -64,6 +64,7 @@ const MONTH_THEMES = {
  December:{colors:["#bd695d","#d4af64"],particles:["✦","✧","❀","✦"]}
 };
 const monthlyVideo=$("monthlyVideo");
+const coverVideo=$("coverVideo");
 const videoPlayToggle=$("videoPlayToggle");
 const musicToggle=$("musicToggle");
 
@@ -272,6 +273,16 @@ function showPage(nextPage){
  const monthIndex=isCover?-1:Math.floor((pageIndex-1)/2),month=monthIndex>=0?MONTHS[monthIndex]:null;
  const hasMonthlyVideo=isArtwork&&!!month?.video;
  document.body.classList.toggle("monthly-cinema",hasMonthlyVideo);
+ if(!isCover)coverVideo.pause();
+ if(isCover){
+  if(coverVideo.ended)coverVideo.currentTime=0;
+  coverVideo.muted=localStorage.getItem("vidullanka-calendar-video-sound")==="muted";
+  coverVideo.play().catch(error=>{
+   coverVideo.muted=true;
+   updateVideoSoundControl();
+   console.warn("Cover video autoplay with sound was blocked; continuing muted.",error);
+  });
+ }
  if(!hasMonthlyVideo){
   monthlyVideo.pause();
   if(document.fullscreenElement===monthlyVideo)document.exitFullscreen().catch(()=>{});
@@ -398,6 +409,7 @@ function showPage(nextPage){
   const selected=Number(button.dataset.page)===0?isCover:Math.floor((Number(button.dataset.page)-1)/2)===monthIndex;
   button.classList.toggle("active",selected);
  });
+ updateVideoSoundControl();
  $("calendarCard").style.animation="none";
  requestAnimationFrame(()=>$("calendarCard").style.animation="");
 }
@@ -407,23 +419,33 @@ $("prevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("nextBtn").addEventListener("click",()=>showPage(pageIndex+1));
 $("videoPrevBtn").addEventListener("click",()=>showPage(pageIndex-1));
 $("videoNextBtn").addEventListener("click",()=>showPage(pageIndex+1));
+function activeVideo(){
+ if(!$('coverPage').hidden)return coverVideo;
+ if(!$('monthlyVideoPage').hidden)return monthlyVideo;
+ return null;
+}
 function updateVideoSoundControl(){
- const isMuted=monthlyVideo.muted;
+ const video=activeVideo();
+ const isMuted=video?video.muted:localStorage.getItem("vidullanka-calendar-video-sound")==="muted";
  musicToggle.textContent=isMuted?"♪":"♫";
- musicToggle.setAttribute("aria-label",isMuted?"Enable video sound":"Mute video sound");
- musicToggle.title=isMuted?"Enable video sound":"Mute video sound";
+ musicToggle.setAttribute("aria-label",isMuted?"Enable audio":"Mute audio");
+ musicToggle.title=isMuted?"Enable audio":"Mute audio";
  musicToggle.setAttribute("aria-pressed",String(!isMuted));
 }
 async function setVideoSound(enabled){
- monthlyVideo.muted=!enabled;
+ const video=activeVideo();
  localStorage.setItem("vidullanka-calendar-video-sound",enabled?"enabled":"muted");
- if(enabled){
-  try{await monthlyVideo.play();}catch(error){monthlyVideo.muted=true;console.warn("Video sound could not be enabled.",error);}
+ if(video){
+  video.muted=!enabled;
+  if(enabled){
+   try{await video.play();}catch(error){video.muted=true;console.warn("Video sound could not be enabled.",error);}
+  }
  }
  updateVideoSoundControl();
 }
-musicToggle.addEventListener("click",()=>setVideoSound(monthlyVideo.muted));
+musicToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??(localStorage.getItem("vidullanka-calendar-video-sound")==="muted")));
 monthlyVideo.addEventListener("volumechange",updateVideoSoundControl);
+coverVideo.addEventListener("volumechange",updateVideoSoundControl);
 videoPlayToggle.addEventListener("click",async()=>{
  if(monthlyVideo.paused){
   try{await monthlyVideo.play();}catch(error){console.warn("Monthly video could not be played.",error);}

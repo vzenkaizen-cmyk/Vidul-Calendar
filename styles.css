@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer}
 @keyframes card-enter{from{opacity:.65;transform:translateY(6px)}to{opacity:1;transform:none}}
 .cover-page{height:100%;min-height:0;position:relative;display:grid;grid-template-columns:54% 46%;overflow:hidden;background:linear-gradient(125deg,#f4fbf2,#fff 53%,#eff9f7)}
 .cover-art-panel{position:relative;overflow:hidden;min-height:0;background:#dff1e4}
-.cover-art-panel img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;animation:cover-pan 22s ease-in-out infinite alternate;transform-origin:center}
+.cover-art-panel video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;}
 @keyframes cover-pan{from{transform:scale(1.02) translateX(-.4%)}to{transform:scale(1.12) translateX(1.5%)}}
 .cover-art-panel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,#f9fcf7 100%);pointer-events:none}
 .art-glow{position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 42%,#ffffff30 50%,transparent 58%);transform:translateX(-100%);animation:cover-shine 13s ease-in-out infinite;pointer-events:none}
@@ -366,24 +366,24 @@ button{font:inherit;cursor:pointer}
   box-shadow:inset 0 0 0 1px #e6a964;
 }
 .month-page .date-cell.poya-day{
-  background:rgba(255,231,199,.98) !important;
-  border:2px solid #de8c35 !important;
-  box-shadow:0 0 0 2px rgba(255,255,255,.68),0 0 0 4px rgba(222,140,53,.2);
+  background:rgba(255,241,142,.98) !important;
+  border:2px solid #d3a900 !important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 0 4px rgba(211,169,0,.24);
 }
-.month-page .date-cell.poya-day .date-number{color:#98420d !important;font-weight:800}
+.month-page .date-cell.poya-day .date-number{color:#765600 !important;font-weight:800}
 .month-page .date-cell.weekend .date-markers{color:#266b50}
-.month-page .date-cell.poya-day .date-markers,.month-page .date-cell.poya-day .date-markers .poya-marker{color:#b25314}
+.month-page .date-cell.poya-day .date-markers,.month-page .date-cell.poya-day .date-markers .poya-marker{color:#8a6800}
 .month-page .calendar-grid{grid-template-rows:30px repeat(6,minmax(0,1fr))}
 .month-page .date-cell{grid-template-rows:minmax(0,1fr) 12px}
 .month-page .date-markers{height:12px;min-height:12px;font-size:10px;line-height:12px!important;gap:5px}
 .month-page .date-markers span{line-height:12px}
 .month-page .date-markers .poya-marker{font-size:14px}
 .month-page .holiday-section h2{font-size:16px;margin-bottom:7px}
-.month-page .holiday-list{max-height:62px;gap:6px}
-.month-page .holiday-item{min-height:30px;padding:6px 9px;font-size:12px;line-height:1.25}
+.month-page .holiday-list{max-height:68px;gap:6px}
+.month-page .holiday-item{min-height:32px;padding:6px 9px;font-size:13px;line-height:1.25}
 .month-page .holiday-day{flex-basis:34px;font-size:16px;font-weight:800}
-.month-page .holiday-legend{gap:14px;padding-top:7px;font-size:11px}
-.month-page .holiday-legend b{font-size:14px;margin-right:4px}
+.month-page .holiday-legend{gap:14px;padding-top:7px;font-size:12px}
+.month-page .holiday-legend b{font-size:15px;margin-right:4px}
 .month-page .date-cell.empty{
   background:transparent !important;
 }
