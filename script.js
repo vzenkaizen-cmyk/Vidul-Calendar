@@ -11,7 +11,7 @@ const MONTHS = [
  {name:"October",file:"october.jpg",artist:"Senuka",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"Protect the places where wildlife, wonder and imagination belong.",video:"assets/video/october.mp4"},
  {name:"November",file:"november.jpg",artist:"Savidya",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"The earth is our shared home; let every choice show that we care.",video:"assets/video/november.mp4"},
  {name:"December",file:"december.jpg",artist:"Chanudi",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Carry the beauty of nature into every new beginning.",video:"assets/video/december.mp4"},
-];
+]; 
 
 const HOLIDAYS = {
  "2027-01-15":{name:"Tamil Thai Pongal Day",public:true,bank:true,mercantile:true},
