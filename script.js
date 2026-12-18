@@ -4,7 +4,7 @@ const MONTHS = [
  {name:"March",file:"march.jpg",artist:"Kushani",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Let the wind remind us that change can bring new life.",video:"assets/video/march.mp4"},
  {name:"April",file:"april.jpg",artist:"Manuthmi",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A greener tomorrow begins with the seeds we plant today.",video:"assets/video/april.mp4"},
  {name:"May",file:"may.jpg",artist:"Chamathsara",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-pan",quote:"The beauty of nature is a gift worth protecting together.",video:"assets/video/may.mp4"},
-  {name:"June",file:"june.jpg",artist:"Sivakumar Prannavi",featuredBy:"Sivakumar",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish.",video:"assets/video/june.mp4"},
+ {name:"June",file:"june.jpg",artist:"Sivakumar Prannavi",featuredBy:"Sivakumar",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-drift",quote:"Keep our rivers flowing clear, and life will continue to flourish.",video:"assets/video/june.mp4"},
  {name:"July",file:"july.jpg",artist:"Sujath",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-float",quote:"Reach for the sky while keeping your roots close to nature.",video:"assets/video/july.mp4"},
  {name:"August",file:"august.jpg",artist:"Semina",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-sway",quote:"Every leaf tells a story; let us make it one of renewal.",video:"assets/video/august.mp4"},
  {name:"September",file:"september.jpg",artist:"Maneesha",title:"Let’s Protect the Beauty of Nature",age:"To be confirmed",motion:"motion-zoom",quote:"A world full of colour begins with a healthy natural world.",video:"assets/video/september.mp4"},
@@ -285,6 +285,9 @@ function showPage(nextPage){
  }
  if(!hasMonthlyVideo){
   monthlyVideo.pause();
+  // Keep the artwork narration silent on the calendar page until the
+  // visitor explicitly taps the sound control.
+  if(isMonth)monthlyVideo.muted=true;
   if(document.fullscreenElement===monthlyVideo)document.exitFullscreen().catch(()=>{});
  }
  $("coverPage").hidden=!isCover;
@@ -422,6 +425,9 @@ $("videoNextBtn").addEventListener("click",()=>showPage(pageIndex+1));
 function activeVideo(){
  if(!$('coverPage').hidden)return coverVideo;
  if(!$('monthlyVideoPage').hidden)return monthlyVideo;
+ // The calendar page keeps the artwork narration available by request,
+ // while it remains paused and muted when the page first opens.
+ if(!$('monthPage').hidden&&monthlyVideo.dataset.loadedVideo)return monthlyVideo;
  return null;
 }
 function updateVideoSoundControl(){
@@ -439,6 +445,8 @@ async function setVideoSound(enabled){
   video.muted=!enabled;
   if(enabled){
    try{await video.play();}catch(error){video.muted=true;console.warn("Video sound could not be enabled.",error);}
+  }else if(video===monthlyVideo&&!$("monthPage").hidden){
+   video.pause();
   }
  }
  updateVideoSoundControl();
