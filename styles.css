@@ -2217,4 +2217,8 @@ body.monthly-cinema .monthly-leaf {color:#d1ead32a}
     min-height: 0;
     height: min(76vh, 760px);
   }
+  #coverPage .cover-art-panel video {
+    object-fit: contain;
+  }
 }
+
