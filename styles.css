@@ -2249,17 +2249,20 @@ body.monthly-cinema .monthly-leaf {color:#d1ead32a}
     background-color:#f3f8f4
   }
   body:not(.monthly-cinema) #coverPage .cover-art-panel video {
-    object-fit:contain
+    object-fit:cover
   }
   body:not(.monthly-cinema) #coverPage .cover-copy-panel #exploreBtn {
     bottom:clamp(12px,4vh,30px)
   }
   body:not(.monthly-cinema) .month-sidebar {padding:7px}
+  body:not(.monthly-cinema) .month-navigation {
+    display:flex!important;flex-direction:column!important;gap:3px!important
+  }
   body:not(.monthly-cinema) .sidebar-heading {
     padding:6px 8px;margin-bottom:5px;font-size:14px
   }
   body:not(.monthly-cinema) .month-tab {
-    flex-basis:26px;min-height:26px;padding:3px 7px;font-size:10px
+    flex:1 1 0!important;min-height:24px!important;height:auto;padding:2px 7px;font-size:10px
   }
   body:not(.monthly-cinema) .sidebar-bottom {display:none}
   body:not(.monthly-cinema) .site-footer {flex-basis:12px;padding-top:2px}
