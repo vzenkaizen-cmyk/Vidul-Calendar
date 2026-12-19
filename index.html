@@ -89,7 +89,7 @@
 <header class="topbar">
 <a class="brand" href="#" id="homeLink" aria-label="Vidullanka calendar cover"><img src="assets/vidullanka-logo.svg" alt="Vidullanka PLC logo"></a>
 <div class="header-title"><strong>VIDULLANKA DIGITAL CALENDAR</strong><span>CREATIVITY FROM EVERY SITE · 2027</span></div>
-<div class="top-actions"><button class="round-control" id="musicToggle" type="button" title="Mute audio" aria-label="Mute audio" aria-pressed="true">♫</button><button class="round-control install-control" id="installBtn" type="button" title="Install calendar app" aria-label="Install calendar app">＋</button><button class="round-control" id="fullBtn" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div>
+<div class="top-actions"><button class="round-control" id="musicToggle" type="button" title="Mute audio" aria-label="Mute audio" aria-pressed="true">♫</button><button class="round-control install-control" id="installBtn" type="button" title="Install calendar app" aria-label="Add calendar to your device">＋</button><button class="round-control" id="fullBtn" type="button" title="Toggle full screen" aria-label="Toggle full screen">⛶</button></div>
 </header>
 <main class="calendar-layout">
 <section class="viewer" aria-live="polite">
@@ -97,6 +97,7 @@
 <section class="cover-page" id="coverPage">
 <div class="cover-art-panel"><video id="coverVideo" autoplay loop playsinline webkit-playsinline preload="auto" aria-label="Vidullanka calendar cover video"><source src="assets/cover-video.mp4" type="video/mp4"></video><span class="art-glow"></span></div>
 <div class="cover-copy-panel"><div class="cover-year">2027</div><p class="eyebrow">VIDULLANKA PLC PRESENTS</p><h1>Creativity <em>from Every Site</em></h1><div class="title-accent"></div><h2>Celebrating Young Artists</h2><p class="cover-theme">Let's Protect the Beauty of Nature</p><p class="cover-description">Featuring creative young voices from the Vidul Art Competition 2026.</p><button class="primary-btn" id="exploreBtn" type="button">View Calendar <span>→</span></button></div>
+<button class="cover-sound-prompt" id="coverSoundPrompt" type="button" hidden>♫ Tap to hear the voice-over</button>
 <div class="cover-leaf leaf-a">✦</div><div class="cover-leaf leaf-b">✧</div>
 </section>
 <section class="artwork-page" id="artworkPage" hidden>
@@ -125,7 +126,7 @@
 <nav id="monthNavigation" class="month-navigation" aria-label="Calendar months"><button class="month-tab cover-tab active" data-page="0" type="button"><span class="tab-icon">⌂</span><span>Cover</span></button></nav>
 <div class="sidebar-bottom"><span class="sidebar-year">2027</span><span>LET'S PROTECT THE BEAUTY OF NATURE</span><button class="sidebar-install" id="sidebarInstallBtn" type="button">＋ Install Calendar</button></div></aside>
 </main>
-<footer class="site-footer">© 2027 Vidullanka PLC · Digital Calendar</footer>
+<footer class="site-footer">© 2027 Vidullanka PLC · Digital Calendar · Created by Samoda De Silva</footer>
 </div>
 <div class="install-modal" id="installModal" hidden><div class="install-dialog" role="dialog" aria-modal="true" aria-labelledby="installTitle">
 <button class="install-close" id="installClose" type="button" aria-label="Close">×</button><div class="install-dialog-icon">＋</div><h2 id="installTitle">Add Vidullanka Calendar to your device</h2>

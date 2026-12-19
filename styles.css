@@ -2268,9 +2268,22 @@ body.monthly-cinema .monthly-leaf {color:#d1ead32a}
   body:not(.monthly-cinema) .site-footer {flex-basis:12px;padding-top:2px}
 }
 
-/* Make the device-install action easy to identify at a glance. */
+/* Keep the device-install hint visible below its control, inside the page. */
+.topbar {position:relative;z-index:25;overflow:visible}
 .install-control {position:relative}
-.install-control::after {content:"↓ Add to device";position:absolute;z-index:70;right:50%;bottom:calc(100% + 3px);transform:translateX(50%);padding:4px 7px;border:1px solid #c9e2d2;border-radius:10px;background:#fff;color:#087d50;font-size:9px;font-weight:700;letter-spacing:0;white-space:nowrap;box-shadow:0 3px 10px #174c3220;pointer-events:none}
+.install-control::after {content:"↑ Add to your device";position:absolute;z-index:70;top:calc(100% + 5px);right:50%;transform:translateX(50%);padding:4px 7px;border:1px solid #c9e2d2;border-radius:10px;background:#fff;color:#087d50;font-size:9px;font-weight:700;letter-spacing:0;white-space:nowrap;box-shadow:0 3px 10px #174c3220;pointer-events:none}
 .install-continue {display:block;width:100%;margin-top:12px;padding:10px 14px;border:1px solid #b8d8c5;border-radius:10px;background:#fff;color:#176b47;font-size:12px;font-weight:700}
 .install-continue:hover {background:#f0f8f1}
 .video-controls #videoSoundToggle {font-size:18px}
+.cover-sound-prompt {position:absolute;z-index:6;left:50%;bottom:clamp(68px,12vh,104px);transform:translateX(-50%);padding:10px 16px;border:1px solid #ffffffa8;border-radius:24px;background:#06271fdc;color:#fff;font-size:12px;font-weight:750;letter-spacing:.02em;box-shadow:0 5px 22px #001b14a6;white-space:nowrap}
+.cover-sound-prompt:hover {background:#07804c}
+.cover-sound-prompt[hidden] {display:none!important}
+@media (max-width:850px) {
+  .sidebar-bottom {display:flex!important;padding-top:7px;margin-top:7px}
+  .sidebar-bottom>span:nth-child(2) {font-size:7px}
+  .sidebar-install {font-size:11px;padding:8px 14px}
+}
+@media (max-width:480px) {
+  .install-control::after {font-size:8px;padding:4px 6px}
+  .cover-sound-prompt {bottom:clamp(62px,11vh,84px);font-size:11px;padding:9px 13px}
+}
