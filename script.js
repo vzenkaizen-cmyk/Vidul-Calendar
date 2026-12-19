@@ -67,6 +67,7 @@ const monthlyVideo=$("monthlyVideo");
 const coverVideo=$("coverVideo");
 const videoPlayToggle=$("videoPlayToggle");
 const musicToggle=$("musicToggle");
+const videoSoundToggle=$("videoSoundToggle");
 
 MONTHS.forEach((month,index)=>{
  const button=document.createElement("button");
@@ -444,6 +445,10 @@ function updateVideoSoundControl(){
  musicToggle.setAttribute("aria-label",isMuted?"Enable audio":"Mute audio");
  musicToggle.title=isMuted?"Enable audio":"Mute audio";
  musicToggle.setAttribute("aria-pressed",String(!isMuted));
+ videoSoundToggle.textContent=isMuted?"♪":"♫";
+ videoSoundToggle.setAttribute("aria-label",isMuted?"Enable audio":"Mute audio");
+ videoSoundToggle.title=isMuted?"Enable audio":"Mute audio";
+ videoSoundToggle.setAttribute("aria-pressed",String(!isMuted));
 }
 async function setVideoSound(enabled){
  const video=activeVideo();
@@ -459,6 +464,7 @@ async function setVideoSound(enabled){
  updateVideoSoundControl();
 }
 musicToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??(localStorage.getItem("vidullanka-calendar-video-sound")==="muted")));
+videoSoundToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??true));
 monthlyVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("ended",()=>{
@@ -508,6 +514,7 @@ async function installCalendar(){
 }
 ["installBtn","sidebarInstallBtn"].forEach(id=>$(id).addEventListener("click",installCalendar));
 $("installClose").addEventListener("click",closeInstallHelp);
+$("installContinue").addEventListener("click",closeInstallHelp);
 installModal.addEventListener("click",event=>{if(event.target===installModal)closeInstallHelp();});
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape")closeInstallHelp();

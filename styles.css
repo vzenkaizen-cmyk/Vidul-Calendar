@@ -2267,3 +2267,10 @@ body.monthly-cinema .monthly-leaf {color:#d1ead32a}
   body:not(.monthly-cinema) .sidebar-bottom {display:none}
   body:not(.monthly-cinema) .site-footer {flex-basis:12px;padding-top:2px}
 }
+
+/* Make the device-install action easy to identify at a glance. */
+.install-control {position:relative}
+.install-control::after {content:"↓ Add to device";position:absolute;z-index:70;right:50%;bottom:calc(100% + 3px);transform:translateX(50%);padding:4px 7px;border:1px solid #c9e2d2;border-radius:10px;background:#fff;color:#087d50;font-size:9px;font-weight:700;letter-spacing:0;white-space:nowrap;box-shadow:0 3px 10px #174c3220;pointer-events:none}
+.install-continue {display:block;width:100%;margin-top:12px;padding:10px 14px;border:1px solid #b8d8c5;border-radius:10px;background:#fff;color:#176b47;font-size:12px;font-weight:700}
+.install-continue:hover {background:#f0f8f1}
+.video-controls #videoSoundToggle {font-size:18px}
