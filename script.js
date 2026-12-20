@@ -43,7 +43,6 @@ const HOLIDAYS = {
 
 let pageIndex=0;
 let deferredInstallPrompt=null;
-let coverAutoplayBlocked=false;
 const $=id=>document.getElementById(id);
 const navigation=$("monthNavigation");
 const TOTAL_PAGES=25;
@@ -263,13 +262,9 @@ function ensureCoverPlayback(){
  if($("coverPage").hidden||document.visibilityState==="hidden")return;
  if(coverVideo.ended)coverVideo.currentTime=0;
  coverVideo.muted=localStorage.getItem("vidullanka-calendar-video-sound")==="muted";
- coverVideo.play().then(()=>{
-  coverAutoplayBlocked=false;
-  updateVideoSoundControl();
- }).catch(async error=>{
+ coverVideo.play().catch(async error=>{
   // Keep the visual autoplay working when mobile browsers block audible autoplay.
-  // Offer a visible voice-over button when audible autoplay is blocked.
-  coverAutoplayBlocked=true;
+  // The audio control remains available if the browser requires a gesture.
   coverVideo.muted=true;
   try{await coverVideo.play();}
   catch(retryError){console.warn("Cover video playback could not be resumed.",retryError);}
@@ -454,7 +449,6 @@ function updateVideoSoundControl(){
  videoSoundToggle.setAttribute("aria-label",isMuted?"Enable audio":"Mute audio");
  videoSoundToggle.title=isMuted?"Enable audio":"Mute audio";
  videoSoundToggle.setAttribute("aria-pressed",String(!isMuted));
- $("coverSoundPrompt").hidden=!(video===coverVideo&&coverAutoplayBlocked&&!$("coverPage").hidden);
 }
 async function setVideoSound(enabled){
  const video=activeVideo();
@@ -462,18 +456,15 @@ async function setVideoSound(enabled){
  if(video){
   video.muted=!enabled;
   if(enabled){
-   try{await video.play();if(video===coverVideo)coverAutoplayBlocked=false;}catch(error){video.muted=true;if(video===coverVideo)coverAutoplayBlocked=true;console.warn("Video sound could not be enabled.",error);}
+   try{await video.play();}catch(error){video.muted=true;console.warn("Video sound could not be enabled.",error);}
   }else if(video===monthlyVideo&&!$("monthPage").hidden){
    video.pause();
-  }else if(video===coverVideo){
-   coverAutoplayBlocked=false;
   }
  }
  updateVideoSoundControl();
 }
 musicToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??(localStorage.getItem("vidullanka-calendar-video-sound")==="muted")));
 videoSoundToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??true));
-$("coverSoundPrompt").addEventListener("click",()=>setVideoSound(true));
 monthlyVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("ended",()=>{

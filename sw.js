@@ -4,7 +4,7 @@
  * Offline fallback is retained for previously cached resources.
  */
 
-const CACHE_NAME = "vidullanka-calendar-2027-v17";
+const CACHE_NAME = "vidullanka-calendar-2027-v18";
 const CACHE_PREFIX = "vidullanka-calendar-";
 
 const APP_FILES = [
