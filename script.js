@@ -465,6 +465,11 @@ async function setVideoSound(enabled){
 }
 musicToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??(localStorage.getItem("vidullanka-calendar-video-sound")==="muted")));
 videoSoundToggle.addEventListener("click",()=>setVideoSound(activeVideo()?.muted??true));
+$("coverPage").addEventListener("pointerup",event=>{
+ if(event.target.closest("button")||!coverVideo.muted)return;
+ if(localStorage.getItem("vidullanka-calendar-video-sound")==="muted")return;
+ setVideoSound(true);
+});
 monthlyVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("volumechange",updateVideoSoundControl);
 coverVideo.addEventListener("ended",()=>{
